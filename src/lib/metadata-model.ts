@@ -2,6 +2,7 @@
 // Adapters depend on this module without loading the active-store facade.
 import "server-only";
 import { randomBytes, randomUUID } from "node:crypto";
+import { parseTagsColumn } from "@/lib/artifact-meta";
 import type {
   AuditAction,
   AuditEntry,
@@ -71,6 +72,9 @@ export function toSite(row: Row): Site {
     anonOwnerId: (row.anon_owner_id as string | null) ?? null,
     // Defaults mirror the DDL so a row read before the migration lands still maps cleanly.
     visibility: ((row.visibility as string | null) ?? "public") as Visibility,
+    sourceAgent: (row.source_agent as string | null) ?? null,
+    summary: (row.summary as string | null) ?? null,
+    tags: parseTagsColumn(row.tags),
   };
 }
 
@@ -266,12 +270,18 @@ export function toSummary(row: Row): SiteSummary {
     createdAt: Number(row.created_at),
     updatedAt: Number(row.updated_at),
     ...("taken_down_at" in row ? { takenDownAt: row.taken_down_at == null ? null : Number(row.taken_down_at) } : {}),
+    ...(row.current_version_id != null ? { currentVersionId: String(row.current_version_id) } : {}),
+    ...(row.source_agent != null ? { sourceAgent: String(row.source_agent) } : {}),
+    ...(row.summary != null ? { summary: String(row.summary) } : {}),
+    ...("tags" in row ? { tags: parseTagsColumn(row.tags) } : {}),
+    ...("unread" in row ? { unread: Boolean(Number(row.unread)) } : {}),
+    ...("open_comment_count" in row ? { openCommentCount: Number(row.open_comment_count ?? 0) } : {}),
   };
 }
 
 // --- backend interface + selection -------------------------------------------
 
-export interface InsertSiteInput { tenantId?: string; id: string; slug: string; title: string; kind: SiteKind; editToken: string; anonOwnerId?: string | null; ownerId?: string | null; visibility: Visibility }
+export interface InsertSiteInput { tenantId?: string; id: string; slug: string; title: string; kind: SiteKind; editToken: string; anonOwnerId?: string | null; ownerId?: string | null; visibility: Visibility; sourceAgent?: string | null; summary?: string | null; tags?: string[] }
 
 /**
  * Who is asking for the site directory — the two ways someone can own a site, mirroring the anon/

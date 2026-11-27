@@ -1,5 +1,6 @@
 import "server-only";
 import { createId, SlugConflictError, toSite, type InsertSiteInput, type InsertVersionInput, type InsertAuditInput } from "@/lib/db";
+import { sanitizeSourceAgent, sanitizeSummary, serializeTagsColumn } from "@/lib/artifact-meta";
 import type { RbacQuery } from "@/lib/rbac-store";
 import type { Site } from "@/lib/types";
 import { publicationPolicy } from "@/lib/publication-policy";
@@ -54,7 +55,25 @@ async function finishPublication(q: RbacQuery, site: Site, version: InsertVersio
 export async function writePublicationCreation(q: RbacQuery, input: InsertSiteInput, version: InsertVersionInput, context: PublicationContext): Promise<void> {
   assertContext(context);
   const now = Date.now();
-  await q("INSERT INTO sites(id,slug,title,kind,current_version_id,created_at,updated_at,edit_token,anon_owner_id,owner_id,visibility,tenant_id) VALUES($1,$2,$3,$4,$5,$6,$6,$7,$8,$9,$10,$11)", [input.id, input.slug, input.title, input.kind, version.id, now, input.editToken, input.anonOwnerId ?? null, input.ownerId ?? null, input.visibility, input.tenantId ?? (input.ownerId ? "init" : "anonymous")]);
+  await q(
+    "INSERT INTO sites(id,slug,title,kind,current_version_id,created_at,updated_at,edit_token,anon_owner_id,owner_id,visibility,tenant_id,source_agent,summary,tags) VALUES($1,$2,$3,$4,$5,$6,$6,$7,$8,$9,$10,$11,$12,$13,$14)",
+    [
+      input.id,
+      input.slug,
+      input.title,
+      input.kind,
+      version.id,
+      now,
+      input.editToken,
+      input.anonOwnerId ?? null,
+      input.ownerId ?? null,
+      input.visibility,
+      input.tenantId ?? (input.ownerId ? "init" : "anonymous"),
+      sanitizeSourceAgent(input.sourceAgent),
+      sanitizeSummary(input.summary),
+      serializeTagsColumn(input.tags),
+    ],
+  );
   await insertVersion(q, input.id, version, now);
   await q("INSERT INTO site_comment_settings(site_id,main_policy,reader_access,updated_at) VALUES($1,'login',1,$2)", [input.id, now]);
   const { initializeSharing } = await import("@/lib/sharing-defaults");

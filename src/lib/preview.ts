@@ -198,6 +198,8 @@ const contentTypes: Record<string, string> = {
   // Document formats. Correct MIME matters twice: the wrapper's PDF.js fetch stays a normal typed
   // response, and a direct open / download carries a type the OS can route to the right app.
   ".pdf": "application/pdf",
+  ".md": "text/markdown; charset=utf-8",
+  ".markdown": "text/markdown; charset=utf-8",
   ".doc": "application/msword",
   ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ".ppt": "application/vnd.ms-powerpoint",

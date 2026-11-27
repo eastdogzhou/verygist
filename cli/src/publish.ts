@@ -250,7 +250,7 @@ export async function updateFromPath(client: ArtifactSiteClient, slug: string, t
       return { ...(await uploadWithRecovery(client, shape.files, { ...opts, slug }, async () => client.replaceWithZip(slug, await zipFiles(shape.files), opts.expectedVersion, opts.official))).result, kind: "folder" } as VersionResult & { kind: SiteKind };
     }
     case "document": {
-      if (shape.type !== "document") throw new Error(`${slug} is a document site: give it a pdf/pptx/ppt/docx/doc file`);
+      if (shape.type !== "document") throw new Error(`${slug} is a document site: give it a md/pdf/pptx/ppt/docx/doc file`);
       if (shape.size > oneShotLimit()) {
         if (!supportsChunkedSingleFile(shape.file)) throw new Error("Office documents over the one-shot limit must be converted to PDF first");
         return { ...(await chunkedCreate(client, [{ relpath: path.basename(shape.file), absPath: shape.file, size: shape.size }], { ...opts, slug })), kind: "document" };

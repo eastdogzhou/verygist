@@ -25,6 +25,7 @@ import { extractDescription } from "@/lib/upload";
 // Same origin resolver the /for-agents surfaces use: ARTIFACT_PUBLIC_URL, else the forwarded Host.
 import { resolvePublicBase } from "@/lib/publish-skill";
 import { canReadVersion, canReadSite, logSiteOpen } from "@/lib/share";
+import { markSiteRead } from "@/lib/site-reads";
 import { resolveSession } from "@/lib/session";
 import { anonIdFromRequest } from "@/lib/anon";
 import { afterResponse } from "@/lib/after-response";
@@ -104,6 +105,9 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   } catch {
     description = null;
   }
+  if (!description && view.site.summary) {
+    description = view.site.summary;
+  }
 
   const url = `${resolvePublicBase(bag)}/s/${slug}`;
   // `description: null`, never an omitted key. Next MERGES metadata with the parent layout, so
@@ -156,6 +160,9 @@ export default async function ViewerPage({
   // a view. And after the RESPONSE: the collapse SELECT + INSERT are bookkeeping, and on a
   // Postgres deployment they were two network round-trips the reader waited on for nothing.
   afterResponse(() => logSiteOpen(request, view.site, session, anonIdFromRequest(request)));
+  if (session?.userId) {
+    afterResponse(() => markSiteRead(session.userId, view.site.id, view.version.id).catch(() => {}));
+  }
 
   if (presentation === "1") return <PresentationViewer title={view.site.title} src={`/api/preview/${slug}/?v=${encodeURIComponent(view.version.id)}`} returnTo={`/s/${slug}${requestedVersion ? `?version=${encodeURIComponent(requestedVersion)}` : ""}`}/>;
 
@@ -189,6 +196,9 @@ export default async function ViewerPage({
         slug={slug}
         title={view.site.title}
         kind={view.site.kind}
+        sourceAgent={view.site.sourceAgent ?? null}
+        summary={view.site.summary ?? null}
+        tags={view.site.tags ?? []}
         published={published === "1"}
         visibility={view.site.visibility}
         permissions={permissions}

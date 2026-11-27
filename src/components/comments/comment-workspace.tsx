@@ -11,6 +11,8 @@ import { Code, Eye as PreviewIcon } from "lucide-react";
 import { CommentResult } from "./comment-result";
 import { CommentDestination } from "./comment-destination";
 import { commentAnchorLabel, commentAnchorSource } from "@/lib/comments/presentation";
+import { buildRevisionPrompt } from "@/lib/comments/revision-prompt";
+import { Sparkles } from "lucide-react";
 
 import {
   useCallback,
@@ -1768,6 +1770,32 @@ function CommentWorkspaceSession(
                   {access?.userId && <button aria-pressed={participatedOnly} onClick={() => { setParticipatedOnly(true); setUnreadOnly(false); }}>{t("I participated")}</button>}
                   {unread.hasUnread && <button onClick={() => void unread.markAllRead().catch(cause => setError(explain(cause)))}>{t("Mark all read")}</button>}
                 </div>
+                {visibleRows.some((row) => row.thread.resolution.status === "open") && (
+                  <div className="comment-revision-bar">
+                    <button
+                      type="button"
+                      className="btn sm comment-revision-btn"
+                      onClick={() => {
+                        const openThreads = visibleRows.filter((row) => row.thread.resolution.status === "open");
+                        const prompt = buildRevisionPrompt({
+                          slug,
+                          versionId: scope.versionId,
+                          url: typeof window !== "undefined" ? window.location.href : undefined,
+                          threads: openThreads,
+                          locale,
+                        });
+                        if (!prompt) return;
+                        void navigator.clipboard.writeText(prompt).then(
+                          () => { showSuccess(t("Revision prompt copied. Paste it into your AI assistant to update this artifact.")); },
+                          () => { setNotice(t("Could not copy revision prompt.")); },
+                        );
+                      }}
+                    >
+                      <Sparkles size={14} aria-hidden="true" />
+                      {t("Copy revision prompt")} ({visibleRows.filter((row) => row.thread.resolution.status === "open").length})
+                    </button>
+                  </div>
+                )}
 
               </>
             )}
@@ -1849,6 +1877,29 @@ function CommentWorkspaceSession(
                   context={props.renderThreadContext?.(selected)}
                 />
                 <CommentResult key={selected.thread.id} detail={selected} endpoint={endpoint} token={shareToken} busy={busy} versions={resultVersions} onChange={() => void load(undefined, true)} onError={cause => setError(explain(cause))} />
+                <div className="comment-revision-bar">
+                  <button
+                    type="button"
+                    className="btn sm comment-revision-btn"
+                    onClick={() => {
+                      const prompt = buildRevisionPrompt({
+                        slug,
+                        versionId: selected.space.versionId || scope.versionId,
+                        url: typeof window !== "undefined" ? window.location.href : undefined,
+                        threads: [selected],
+                        locale,
+                      });
+                      if (!prompt) return;
+                      void navigator.clipboard.writeText(prompt).then(
+                        () => { showSuccess(t("Revision prompt copied. Paste it into your AI assistant to update this artifact.")); },
+                        () => { setNotice(t("Could not copy revision prompt.")); },
+                      );
+                    }}
+                  >
+                    <Sparkles size={14} aria-hidden="true" />
+                    {t("Copy revision prompt")}
+                  </button>
+                </div>
                 {props.locationNotice}
                 {deleting && (
                   <div className="comment-delete-confirm">

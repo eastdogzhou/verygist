@@ -86,15 +86,17 @@ const resolveTarget = cache(async (siteId: string, versionId?: string | null): P
   return version && version.siteId === site.id && await publicationPolicy.allowsVersion(site, version.id) ? { site: external, version } : null;
 });
 
-/** The artifact's own `<meta name="description">`, or null. Best-effort: unreadable storage makes
+/** The artifact's own `<meta name="description">`, or its summary metadata, or null. Best-effort: unreadable storage makes
  *  the card plainer, never breaks the page. */
 async function artifactDescription(site: Site, version: Version): Promise<string | null> {
   try {
     const bytes = await getStorage().read(site.id, version.id, version.entry);
-    return extractDescription(Buffer.from(bytes.slice(0, META_SCAN_BYTES)).toString("utf8"));
+    const extracted = extractDescription(Buffer.from(bytes.slice(0, META_SCAN_BYTES)).toString("utf8"));
+    if (extracted) return extracted;
   } catch {
-    return null;
+    /* ignore and fall back to metadata summary */
   }
+  return site.summary ?? null;
 }
 
 /**
@@ -288,6 +290,9 @@ function reader(t: Translator, site: Site, assistant = false, token = "", versio
           </Link>
           <div className="header-mid">
             <span className="header-title" title={site.title}>{site.title}</span>
+            {site.officialVersionId === version.id && (
+              <span className="official-delivery-badge">{t("Official version")}</span>
+            )}
             <div className="viewer-meta">
               <span className="kind-chip">{site.kind === "single" ? t("Single file") : site.kind === "document" ? t("Document") : t("Folder")}</span>
               <span className="dot" aria-hidden="true" />

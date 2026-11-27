@@ -609,8 +609,8 @@ export class PostgresStore implements MetadataStore {
   async insertSite(input: InsertSiteInput): Promise<void> {
     const now = Date.now();
     await this.pool.query(
-      "INSERT INTO sites (id, slug, title, kind, current_version_id, created_at, updated_at, deleted_at, edit_token, anon_owner_id, visibility) VALUES ($1,$2,$3,$4,NULL,$5,$5,NULL,$6,$7,$8)",
-      [input.id, input.slug, input.title, input.kind, now, input.editToken, input.anonOwnerId ?? null, input.visibility],
+      "INSERT INTO sites (id, slug, title, kind, current_version_id, created_at, updated_at, deleted_at, edit_token, anon_owner_id, visibility, source_agent, summary, tags) VALUES ($1,$2,$3,$4,NULL,$5,$5,NULL,$6,$7,$8,$9,$10,$11)",
+      [input.id, input.slug, input.title, input.kind, now, input.editToken, input.anonOwnerId ?? null, input.visibility, input.sourceAgent ?? null, input.summary ?? null, input.tags?.length ? JSON.stringify(input.tags) : null],
     );
   }
 
@@ -675,7 +675,9 @@ export class PostgresStore implements MetadataStore {
     // stricter ownership predicate for the home shelf without widening visibility.
     const { rows } = await this.pool.query(`
       SELECT s.slug, s.title, s.kind, s.visibility, s.taken_down_at, s.created_at, s.updated_at, s.official_version_id,
+             s.current_version_id, s.source_agent, s.summary, s.tags,
              (SELECT COUNT(*) FROM versions ov WHERE ov.site_id=s.id AND ov.seq <= (SELECT seq FROM versions WHERE id=s.official_version_id)) AS official_version_number,
+             (SELECT COUNT(*) FROM comment_spaces cs JOIN comment_threads ct ON ct.space_id=cs.id WHERE cs.site_id=s.id AND ct.status='open') AS open_comment_count,
              v.entry AS entry,
              ${options?.withViews ? `CASE WHEN (s.owner_id = $1 AND EXISTS (SELECT 1 FROM authorization_tenant_members tm WHERE tm.tenant_id=s.tenant_id AND tm.user_id=s.owner_id)) OR (s.owner_id IS NULL AND s.anon_owner_id = $2) THEN (SELECT COUNT(*) FROM site_views sv WHERE sv.site_id=s.id) + (SELECT COUNT(*) FROM share_views shv WHERE shv.site_id=s.id) + COALESCE((SELECT opens FROM archived_view_counts av WHERE av.site_id=s.id), 0) END AS total_views,` : ""}
              (SELECT COUNT(*) FROM versions vc WHERE vc.site_id = s.id) AS version_count

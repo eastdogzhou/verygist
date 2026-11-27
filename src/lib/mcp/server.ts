@@ -28,15 +28,23 @@ const id = z.string().min(1).max(200);
 const slug = { slug: id.describe("Artifact identifier returned by find/publish, or the slug in its /s/ URL. Not a local path.") };
 const policies = z.enum(["public", "login", "people", "email", "passcode"]);
 const file = z.object({ path: z.string().min(1).max(1024).describe("Relative filename in the published tree."), content: z.string().describe("Complete file contents in the chosen encoding."), encoding: z.enum(["utf8", "base64"]).default("utf8").describe("Use utf8 for text and base64 for binary bytes.") });
-const content = { official: z.boolean().optional().describe("Designate the uploaded version as the only official version; replaces the old designation without deleting contents."), html: z.string().optional().describe("Complete HTML document; exclusive with files/upload_id."), files: z.array(file).min(1).optional().describe("Complete relative file tree with UTF-8 or base64 contents; exclusive with html/upload_id."), title: z.string().min(1).max(500).optional().describe("Display title; does not change the URL.") };
-function uploadBody(args: { html?: string; files?: z.infer<typeof file>[]; title?: string; official?: boolean }) {
+const artifactMeta = {
+  source_agent: z.string().max(64).optional().describe("Optional name of the AI tool that created this artifact (e.g. Workbuddy, Codex, Claude)."),
+  summary: z.string().max(500).optional().describe("Optional one-line summary shown in the library, Read-It-Later queue, and share cards."),
+  tags: z.array(z.string().max(32)).max(10).optional().describe("Optional short tags for filtering and organizing artifacts."),
+};
+const content = { official: z.boolean().optional().describe("Designate the uploaded version as the only official version; replaces the old designation without deleting contents."), html: z.string().optional().describe("Complete HTML document; exclusive with files/upload_id."), files: z.array(file).min(1).optional().describe("Complete relative file tree with UTF-8 or base64 contents; exclusive with html/upload_id."), title: z.string().min(1).max(500).optional().describe("Display title; does not change the URL."), ...artifactMeta };
+function uploadBody(args: { html?: string; files?: z.infer<typeof file>[]; title?: string; official?: boolean; source_agent?: string; summary?: string; tags?: string[] }) {
   if ((args.html !== undefined) === (args.files !== undefined)) throw new BadRequestError("Provide exactly one of html or files");
   if (args.files) for (const item of args.files) safeRelativePath(item.path);
-  if (args.html !== undefined) return { mode: "paste", html: args.html, title: args.title, official: args.official };
+  if (args.html !== undefined) return { mode: "paste", html: args.html, title: args.title, official: args.official, source_agent: args.source_agent, summary: args.summary, tags: args.tags };
   const form = new FormData();
   if (args.official !== undefined) form.set("official", String(args.official));
   form.set("mode", args.files!.length === 1 ? (args.files![0].path.endsWith(".zip") ? "zip" : "file") : "folder");
   if (args.title) form.set("title", args.title);
+  if (args.source_agent) form.set("source_agent", args.source_agent);
+  if (args.summary) form.set("summary", args.summary);
+  if (args.tags?.length) form.set("tags", JSON.stringify(args.tags));
   for (const item of args.files!) {
     const bytes = Buffer.from(item.content, item.encoding === "base64" ? "base64" : "utf8");
     form.append(args.files!.length === 1 ? "file" : "files", new Blob([bytes]), item.path);
@@ -46,8 +54,8 @@ function uploadBody(args: { html?: string; files?: z.infer<typeof file>[]; title
 }
 
 /** A confirmed inline refusal can safely reuse the existing per-file protocol. */
-async function publishContent(request: Request, args: { html?: string; files?: z.infer<typeof file>[]; title?: string; official?: boolean }, targetSlug?: string, expectedVersion?: string) {
-  const packageOptions = args.files && (args.files.length > 1 || archiveFormat(args.files[0].path) || !/\.(html?|pdf|docx?|pptx?)$/i.test(args.files[0].path)) ? (args.files.length === 1 && archiveFormat(args.files[0].path) ? { source: "archive" as const, name: args.files[0].path } : { source: "folder" as const }) : undefined;
+async function publishContent(request: Request, args: { html?: string; files?: z.infer<typeof file>[]; title?: string; official?: boolean; source_agent?: string; summary?: string; tags?: string[] }, targetSlug?: string, expectedVersion?: string) {
+  const packageOptions = args.files && (args.files.length > 1 || archiveFormat(args.files[0].path) || !/\.(html?|pdf|md|markdown|docx?|pptx?)$/i.test(args.files[0].path)) ? (args.files.length === 1 && archiveFormat(args.files[0].path) ? { source: "archive" as const, name: args.files[0].path } : { source: "folder" as const }) : undefined;
   try { if (!packageOptions) return await callApi(request, targetSlug ? "update" : "publish", { slug: targetSlug, query: expectedVersion ? { expected_version: expectedVersion } : undefined, body: uploadBody(args) }); }
   catch (error) {
     const e = error as { statusCode?: number; data?: { code?: string; effect?: string } };
@@ -116,10 +124,11 @@ export function createRemoteMcpServer(request: Request) {
     try { return { ...site, share: await callApi(request, "share", { slug: site.slug, body: { policy: args.share, source: "publish" } }) }; }
     catch { return { ...site, shareError: "Site created; sharing failed. Retry with artifact_site_share." }; }
   });
-  tool("artifact_site_update", "Update a site", "Update an existing remote artifact while keeping its address, or rename its display title. For 'replace this report with the new version', supply exactly one of html/files/upload_id AND expected_version from get_site/export. This replaces ALL contents; omitted files are removed. For 'rename this artifact', supply only slug and title: no content version is created. Do not combine a rename-only request with upload fields. Use edit for one text file. A 409 means someone changed the artifact: inspect it before explicitly choosing what to keep; staged bytes remain available.", { ...slug, ...content, upload_id: uploadId, expected_version: id.optional().describe("Required for content replacement; version ID read before editing. Omit for title-only changes.") }, async ({ slug, expected_version, ...args }, request) => {
+  tool("artifact_site_update", "Update a site", "Update an existing remote artifact while keeping its address, or update its display title and metadata (source_agent, summary, tags). For 'replace this report with the new version', supply exactly one of html/files/upload_id AND expected_version from get_site/export. This replaces ALL contents; omitted files are removed. For metadata-only changes, omit upload fields and supply title, source_agent, summary, or tags: no content version is created. Use edit for one text file. A 409 means someone changed the artifact: inspect it before explicitly choosing what to keep; staged bytes remain available.", { ...slug, ...content, upload_id: uploadId, expected_version: id.optional().describe("Required for content replacement; version ID read before editing. Omit for title/metadata-only changes.") }, async ({ slug, expected_version, ...args }, request) => {
     if (args.html === undefined && args.files === undefined && args.upload_id === undefined) {
-      if (args.title === undefined || expected_version !== undefined || args.official !== undefined) throw new BadRequestError("Title-only update requires title and omits expected_version and official");
-      return callApi(request, "rename", { slug, body: { title: args.title } });
+      const hasMeta = args.title !== undefined || args.source_agent !== undefined || args.summary !== undefined || args.tags !== undefined;
+      if (!hasMeta || expected_version !== undefined || args.official !== undefined) throw new BadRequestError("Metadata-only update requires title/source_agent/summary/tags and omits expected_version and official");
+      return callApi(request, "rename", { slug, body: { ...(args.title !== undefined ? { title: args.title } : {}), ...(args.source_agent !== undefined ? { source_agent: args.source_agent } : {}), ...(args.summary !== undefined ? { summary: args.summary } : {}), ...(args.tags !== undefined ? { tags: args.tags } : {}) } });
     }
     checkSource(args);
     if (!expected_version) throw new BadRequestError("expected_version is required for content replacement");

@@ -38,6 +38,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         {/* Declare the icon before streamed metadata to avoid a root favicon fallback. */}
         <link rel="icon" type="image/png" href={appPath("/icon.png")} />
+        <link rel="apple-touch-icon" href={appPath("/icon.png")} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="verygist" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <script dangerouslySetInnerHTML={{ __html: previewLoadTrackerScript }} />
         <meta name="theme-color" content="#fdfdfd" />
       </head>

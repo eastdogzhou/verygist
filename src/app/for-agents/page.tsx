@@ -34,7 +34,14 @@ export default async function PublishGuide() {
     <AppShell>
       <div className="guide">
         <h1>{t("Let agents publish, find and update work")}</h1>
-        <p className="intro">{t("Choose one way to connect the tools you already use.")}</p>
+        <p className="intro">{t("Connect Workbuddy, Codex Desktop, Claude, Cursor, or ChatGPT with zero terminal setup. Your AI publishes pages, Markdown notes, and documents straight to your library.")}</p>
+        <div className="guide-web-fallback" role="note">
+          <div>
+            <strong>{t("Prefer not to configure MCP or CLI?")}</strong>
+            <p>{t("Drop any HTML, Markdown (.md), PDF, Office file, or folder directly on the home page to publish instantly.")}</p>
+          </div>
+          <Link className="btn" href="/">{t("Upload in browser")} →</Link>
+        </div>
         <AgentConnectionGuide base={base} oidcEnabled={config.oidcEnabled} dcrEnabled={policy.oauth.dcrEnabled} />
         <GuideLinks
           links={[{ id: "connection-help", label: t("Authentication and troubleshooting ↓") }, { id: "full-guide", label: t("Full publishing guide ↓") }, { id: "file-limits", label: t("Supported files and limits ↓") }]}
@@ -49,7 +56,7 @@ export default async function PublishGuide() {
         </details>
         <details id="file-limits">
           <summary>{t("Supported files and limits")}</summary>
-          <p>{t("HTML, folders, ZIP, PDF and Office documents. Sizes, formats and what a hosted page may do at runtime are set out in the full guide below.")}</p>
+          <p>{t("HTML, Markdown (.md / .markdown), folders, ZIP, PDF and Office documents. Sizes, formats and what a hosted page may do at runtime are set out in the full guide below.")}</p>
         </details>
         <p id="full-guide"><Link prefetch={false} href="/for-agents/reference">{t("Full publishing guide")} →</Link></p>
       </div>

@@ -11,6 +11,7 @@ import { appBasePath } from "@/lib/app-path";
 // browser's native viewer because every preview response carries the sandbox CSP, and the sandbox
 // flag disables plugin content — native PDF rendering under that posture is a grey box.
 import type { DocumentFormat, DocumentMeta, UploadFile } from "@/lib/types";
+import { renderMarkdownDocumentPage } from "@/lib/markdown-site";
 
 export const DOCUMENT_ENTRY = "index.html";
 export const ORIGINAL_DIR = "original";
@@ -18,6 +19,8 @@ const PREVIEW_PDF = "preview.pdf";
 
 const EXTENSION_TO_FORMAT: Record<string, DocumentFormat> = {
   ".pdf": "pdf",
+  ".md": "md",
+  ".markdown": "md",
   ".pptx": "pptx",
   ".ppt": "ppt",
   ".docx": "docx",
@@ -26,6 +29,7 @@ const EXTENSION_TO_FORMAT: Record<string, DocumentFormat> = {
 
 const FORMAT_LABEL: Record<DocumentFormat, string> = {
   pdf: "PDF document",
+  md: "Markdown document",
   pptx: "PowerPoint presentation",
   ppt: "PowerPoint presentation (legacy format)",
   docx: "Word document",
@@ -38,9 +42,9 @@ export function documentFormatOf(filename: string): DocumentFormat | null {
   return match ? EXTENSION_TO_FORMAT[match[0]] ?? null : null;
 }
 
-/** Office formats need a server-side pdf conversion before they can be previewed; pdf does not. */
+/** Office formats need a server-side pdf conversion before they can be previewed; pdf and md do not. */
 export function needsConversion(format: DocumentFormat): boolean {
-  return format !== "pdf";
+  return format !== "pdf" && format !== "md";
 }
 
 /**
@@ -76,6 +80,14 @@ export function sniffsAsDocument(format: DocumentFormat, bytes: Uint8Array): boo
   if (format === "pdf") {
     // The spec tolerates junk before the header as long as %PDF- shows up near the start.
     return Buffer.from(bytes.subarray(0, 1024)).toString("latin1").includes("%PDF-");
+  }
+  if (format === "md") {
+    // Reject binary payloads masquerading as Markdown (NUL bytes in the leading window).
+    const sample = bytes.subarray(0, Math.min(bytes.length, 8192));
+    for (let i = 0; i < sample.length; i++) {
+      if (sample[i] === 0) return false;
+    }
+    return true;
   }
   const zip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04; // PK\x03\x04
   if (format === "pptx" || format === "docx") return zip;
@@ -670,7 +682,12 @@ export function buildDocumentWrapperFiles(
   originalByteLength: number,
   previewPdf: Uint8Array | null,
   note: string | null = null,
+  originalBytes?: Uint8Array,
 ): UploadFile[] {
+  if (meta.format === "md") {
+    const markdown = originalBytes ? Buffer.from(originalBytes).toString("utf8") : "";
+    return [{ relpath: DOCUMENT_ENTRY, bytes: encode(renderMarkdownDocumentPage(meta, markdown)) }];
+  }
   if (meta.format === "pdf") {
     return [{ relpath: DOCUMENT_ENTRY, bytes: encode(viewerPage(meta, meta.originalRelpath)) }];
   }
@@ -691,7 +708,7 @@ export function buildDocumentFiles(
 ): UploadFile[] {
   // Same generated wrapper as the stream-through path, plus the original inlined (the whole-file
   // in-memory path: paste/single-file upload and the create-time conversion).
-  const files = buildDocumentWrapperFiles(meta, originalBytes.byteLength, previewPdf, note);
+  const files = buildDocumentWrapperFiles(meta, originalBytes.byteLength, previewPdf, note, originalBytes);
   files.push({ relpath: meta.originalRelpath, bytes: originalBytes });
   return files;
 }

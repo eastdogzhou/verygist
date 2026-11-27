@@ -500,8 +500,8 @@ export class SqliteStore implements MetadataStore {
 
   async insertSite(input: InsertSiteInput): Promise<void> {
     const now = Date.now();
-    this.db.prepare("INSERT INTO sites (id, slug, title, kind, current_version_id, created_at, updated_at, deleted_at, edit_token, anon_owner_id, visibility) VALUES (?, ?, ?, ?, NULL, ?, ?, NULL, ?, ?, ?)")
-      .run(input.id, input.slug, input.title, input.kind, now, now, input.editToken, input.anonOwnerId ?? null, input.visibility);
+    this.db.prepare("INSERT INTO sites (id, slug, title, kind, current_version_id, created_at, updated_at, deleted_at, edit_token, anon_owner_id, visibility, source_agent, summary, tags) VALUES (?, ?, ?, ?, NULL, ?, ?, NULL, ?, ?, ?, ?, ?, ?)")
+      .run(input.id, input.slug, input.title, input.kind, now, now, input.editToken, input.anonOwnerId ?? null, input.visibility, input.sourceAgent ?? null, input.summary ?? null, input.tags?.length ? JSON.stringify(input.tags) : null);
   }
 
   async insertAudit(input: InsertAuditInput): Promise<void> {
@@ -554,7 +554,9 @@ export class SqliteStore implements MetadataStore {
     // degrades to public-only exactly like $1/$2 do.
     const rows = this.db.prepare(`
       SELECT s.slug, s.title, s.kind, s.visibility, s.taken_down_at, s.created_at, s.updated_at, s.official_version_id,
+             s.current_version_id, s.source_agent, s.summary, s.tags,
              (SELECT COUNT(*) FROM versions ov WHERE ov.site_id=s.id AND ov.rowid <= (SELECT rowid FROM versions WHERE id=s.official_version_id)) AS official_version_number,
+             (SELECT COUNT(*) FROM comment_spaces cs JOIN comment_threads ct ON ct.space_id=cs.id WHERE cs.site_id=s.id AND ct.status='open') AS open_comment_count,
              v.entry AS entry,
              ${options?.withViews ? `CASE WHEN (s.owner_id = ? AND EXISTS (SELECT 1 FROM authorization_tenant_members tm WHERE tm.tenant_id=s.tenant_id AND tm.user_id=s.owner_id)) OR (s.owner_id IS NULL AND s.anon_owner_id = ?) THEN (SELECT COUNT(*) FROM site_views sv WHERE sv.site_id=s.id) + (SELECT COUNT(*) FROM share_views shv WHERE shv.site_id=s.id) + COALESCE((SELECT opens FROM archived_view_counts av WHERE av.site_id=s.id), 0) END AS total_views,` : ""}
              (SELECT COUNT(*) FROM versions vc WHERE vc.site_id = s.id) AS version_count

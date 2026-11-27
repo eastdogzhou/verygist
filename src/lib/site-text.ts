@@ -280,9 +280,10 @@ export interface TextSource {
 export async function extractText(source: TextSource): Promise<string> {
   const decode = (b: Uint8Array) => new TextDecoder("utf-8", { fatal: false }).decode(b);
   if (source.kind === "document") {
+    const markdown = source.files.find((f) => /^original\/.*\.(md|markdown)$/i.test(f));
     const pdf = source.files.find((f) => f === "preview.pdf") ?? source.files.find((f) => /^original\/.*\.pdf$/i.test(f));
     const office = source.files.find((f) => /^original\/.*\.(docx|pptx)$/i.test(f));
-    const file = pdf ?? office;
+    const file = markdown ?? pdf ?? office;
     if (!file) return "";
     // A cheap probe first, so a document past the cap is never transferred; the bounded read is the
     // check that holds when the probe cannot answer (it must never widen into a whole-file read).
@@ -290,6 +291,7 @@ export async function extractText(source: TextSource): Promise<string> {
     if (known !== null && known > MAX_DOCUMENT_BYTES) return ""; // the title alone is indexed
     const { bytes, total } = await source.readUpTo(file, MAX_DOCUMENT_BYTES);
     if (total > MAX_DOCUMENT_BYTES) return "";
+    if (markdown) return cap(collapse(decode(bytes)));
     if (pdf) return cap(await pdfToText(bytes));
     return cap(officeToText(bytes, office!.toLowerCase().endsWith(".docx") ? "docx" : "pptx"));
   }

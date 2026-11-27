@@ -7,8 +7,8 @@
 export type SiteKind = "single" | "folder" | "document";
 
 /** The document formats a single-file drop may carry. Office formats get a server-side PDF
- *  conversion when a converter is configured; pdf needs none. */
-export type DocumentFormat = "pdf" | "pptx" | "ppt" | "docx" | "doc";
+ *  conversion when a converter is configured; pdf and md need none. */
+export type DocumentFormat = "pdf" | "md" | "pptx" | "ppt" | "docx" | "doc";
 
 /** What a document upload was, kept on the normalized result so the create path can run the
  *  office→pdf conversion AFTER normalization and rebuild the wrapper with a preview. */
@@ -207,6 +207,12 @@ export interface Site {
    */
   anonOwnerId: string | null;
   visibility: Visibility;
+  /** Optional label of the AI tool that produced this artifact (e.g. "Workbuddy", "Codex"). */
+  sourceAgent?: string | null;
+  /** Optional short summary for library cards, Read-It-Later, and OG fallback. */
+  summary?: string | null;
+  /** Optional lightweight tags for filtering and search. */
+  tags?: string[];
 }
 
 /** An account. Identity normally joins on (authProvider, providerSubject). A temporary OIDC
@@ -413,6 +419,15 @@ export interface SiteSummary {
   updatedAt: number;
   /** Present on owner-scoped lists so "My sites" can mark a taken-down site; absent elsewhere. */
   takenDownAt?: number | null;
+  /** Current version ID, used to compare against read watermarks. */
+  currentVersionId?: string;
+  sourceAgent?: string | null;
+  summary?: string | null;
+  tags?: string[];
+  /** True when the viewer has not yet read the current version. */
+  unread?: boolean;
+  /** Number of open comment threads on this artifact. */
+  openCommentCount?: number;
 }
 
 // --- upload pipeline ----------------------------------------------------------
@@ -424,7 +439,7 @@ export interface UploadFile {
 }
 
 /** The four ways a finished front-end enters the system (POST /api/sites). */
-export type UploadInput = { official?: boolean } & (
+export type UploadInput = { official?: boolean; sourceAgent?: string | null; summary?: string | null; tags?: string[] } & (
   | { mode: "paste"; html: string; title?: string }
   | { mode: "file"; filename: string; bytes: Uint8Array; title?: string }
   | { mode: "folder"; files: UploadFile[]; title?: string }

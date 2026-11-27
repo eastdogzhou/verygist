@@ -70,7 +70,7 @@ export default function AgentConnectionGuide({ base, oidcEnabled, dcrEnabled = t
     </div>
     <section id="agent" role="tabpanel" aria-labelledby="tab-agent" hidden={mode !== "agent"} tabIndex={0}>
       <CommandBlock size="large" command={agentPrompt(base, t)} />
-      <p className="hint">{t("Works with Claude Code, Cursor, Codex and other assistants that can read a URL.")}</p>
+      <p className="hint">{t("Works with Workbuddy, Codex Desktop, Claude, Cursor and other AI assistants that can read a URL.")}</p>
       <ol className="steps">{[
         { icon: ClipboardCopy, title: t("Copy the line"), text: t("Send it to the agent you are working in.") },
         { icon: UserRound, title: t("Approve once"), text: t("If it asks to sign in, approve the terminal session you started yourself.") },
@@ -102,6 +102,7 @@ export default function AgentConnectionGuide({ base, oidcEnabled, dcrEnabled = t
               : <p>{t("Under Client registration choose Client ID Metadata Document (dynamic registration is turned off on this server). This requires that this server can reach chatgpt.com.")}</p>}
             <p>{t("Leave the default scopes empty: this server asks for artifacts:read and artifacts:write itself. Create, then approve the connection in the window ChatGPT opens.")}</p>
           </details>
+          <details><summary>{t("Workbuddy, Codex Desktop and office AI clients")}</summary><p>{t("Open MCP or Connectors settings in your desktop AI app, add a Remote HTTP MCP server with the address above, and sign in in the browser popup. No terminal or Node.js installation is needed.")}</p></details>
           <details><summary>{t("Claude, Cursor and other clients")}</summary><p>{t("Add a custom connector or remote MCP server with the address alone, without a token or header. When the client asks you to sign in, approve the connection in the browser window it opens.")}</p></details>
         </div>}
         {mcpAuth === "token" && <div>

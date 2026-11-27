@@ -88,7 +88,7 @@ export default function VersionUpload({ target, onClose, onPublished }: { target
         {files.length > 0 && <small>{files.slice(0, 3).map(f => f.path).join(" · ")} · {(files.reduce((n,f) => n+f.file.size,0)/1024/1024).toFixed(1)} MB</small>}
         <div><button className="btn" disabled={busy || attempted} onClick={() => picker.current?.click()}>{t("Choose file / ZIP / RAR / 7z / TAR / TAR.GZ / TGZ")}</button>{target.kind !== "document" && <button className="btn" disabled={busy || attempted} onClick={() => folder.current?.click()}>{t("Choose folder")}</button>}</div>
       </div>
-      <input ref={picker} type="file" hidden accept={target.kind === "document" ? ".pdf,.pptx,.ppt,.docx,.doc" : ".html,.htm,.zip,.rar,.7z,.tar,.tar.gz,.tgz"} onChange={e => pick(e.target.files)} />
+      <input ref={picker} type="file" hidden accept={target.kind === "document" ? ".md,.markdown,.pdf,.pptx,.ppt,.docx,.doc" : ".html,.htm,.zip,.rar,.7z,.tar,.tar.gz,.tgz"} onChange={e => pick(e.target.files)} />
       <p>{t("To preserve empty folders reliably, upload an archive.")}</p>
       <input ref={folder} type="file" hidden multiple {...{ webkitdirectory: "" }} onChange={e => pick(e.target.files, true)} />
       <p className="version-replace-note">{t("This replaces the complete content. Old files missing from this upload will not be included.")}</p>

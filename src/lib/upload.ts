@@ -4,6 +4,7 @@ import type { NormalizedUpload, UploadFile, UploadInput, DocumentFormat, SiteKin
 import { limits } from "@/lib/config";
 import { BadRequestError } from "@/lib/errors";
 import { buildDocumentFiles, DOCUMENT_ENTRY, documentFormatOf, documentTitleOf, looksLikeOpcPackage, ORIGINAL_DIR, sniffsAsDocument } from "@/lib/document-site";
+import { extractMarkdownTitle } from "@/lib/markdown-site";
 import { safeRelativePath } from "@/lib/store";
 import { unzipBounded } from "@/lib/unzip";
 
@@ -103,12 +104,12 @@ export function resolveUploadTarget(relpaths: string[]): UploadTarget {
   if (relpaths.length === 1) {
     const relpath = relpaths[0];
     const format = documentFormatOf(relpath);
-    if (format === "pdf") {
+    if (format === "pdf" || format === "md") {
       const name = relpath.split("/").pop() || relpath;
       return { kind: "document", entry: DOCUMENT_ENTRY, document: { format, name, relpath } };
     }
     if (format) {
-      throw new BadRequestError("Chunked upload currently supports a single PDF document only; for Office documents use single-request file mode (within the per-request limit), or convert to PDF first");
+      throw new BadRequestError("Chunked upload currently supports a single PDF or Markdown document only; for Office documents use single-request file mode (within the per-request limit), or convert to PDF first");
     }
   }
   return { kind: "folder", entry: detectEntry(relpaths), document: undefined };
@@ -127,9 +128,9 @@ export function resolveUploadTarget(relpaths: string[]): UploadTarget {
  */
 export function resolveUploadTargetForSite(siteKind: SiteKind, relpaths: string[]): UploadTarget {
   if (siteKind === "document") {
-    const target = resolveUploadTarget(relpaths); // a single Office file gets the "PDF only" hint right here
+    const target = resolveUploadTarget(relpaths); // a single Office file gets the "PDF or Markdown only" hint right here
     if (target.kind !== "document") {
-      throw new BadRequestError("A new version of a document site must still be a single PDF file: upload just that one .pdf in the session, then commit (create a new site for web content)");
+      throw new BadRequestError("A new version of a document site must still be a single PDF or Markdown file: upload just that one .pdf or .md file in the session, then commit (create a new site for web content)");
     }
     return target;
   }
@@ -179,12 +180,13 @@ export function normalizeUpload(input: UploadInput): NormalizedUpload {
         }
         const originalName = input.filename.split("/").pop() || input.filename;
         const meta = { format, originalName, originalRelpath: safeRelativePath(`${ORIGINAL_DIR}/${originalName}`) };
-        const title = input.title?.trim() || documentTitleOf(originalName) || DEFAULT_TITLE;
-        // `files` is the NO-CONVERSION outcome (pdf: viewer over the original; office: download
-        // card). The create path may rebuild them with a preview — see NormalizedUpload.document.
+        const mdTitle = format === "md" ? extractMarkdownTitle(decode(input.bytes)) : null;
+        const title = input.title?.trim() || mdTitle || documentTitleOf(originalName) || DEFAULT_TITLE;
+        // `files` is the NO-CONVERSION outcome (pdf: viewer over the original; md: rendered editorial HTML;
+        // office: download card). The create path may rebuild office uploads with a preview — see NormalizedUpload.document.
         return { kind: "document", entry: DOCUMENT_ENTRY, title, files: buildDocumentFiles(meta, input.bytes, null), document: meta };
       }
-      if (!input.filename.toLowerCase().endsWith(".html")) throw new BadRequestError("A single-file site's entry must be an .html file, or a .pdf / .pptx / .ppt / .docx / .doc document");
+      if (!input.filename.toLowerCase().endsWith(".html")) throw new BadRequestError("A single-file site's entry must be an .html file, or a .md / .pdf / .pptx / .ppt / .docx / .doc document");
       const html = decode(input.bytes);
       const fallback = input.filename.replace(/\.html?$/i, "").split("/").pop();
       const title = input.title?.trim() || extractTitle(html) || fallback || DEFAULT_TITLE;

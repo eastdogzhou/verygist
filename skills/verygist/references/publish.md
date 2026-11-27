@@ -6,7 +6,7 @@
 |---|---|---|
 | A single HTML file | `paste` (JSON) | `{"mode":"paste","html":"…","title":"optional"}` |
 | An existing local .html file | `file` (multipart) | `-F mode=file -F 'file=@index.html'` |
-| **A document: pdf / pptx / ppt / docx / doc** | `file` (multipart) | `-F mode=file -F 'file=@quarterly-report.pptx'` |
+| **A document: md / markdown / pdf / pptx / ppt / docx / doc** | `file` (multipart or JSON `content` for `.md`) | `-F mode=file -F 'file=@quarterly-report.md'` |
 | Multiple files, **all text** | `folder` (JSON) | `{"mode":"folder","files":[{"path":"index.html","content":"…"},{"path":"assets/app.css","content":"…"}]}` |
 | Multiple files, **with binaries such as images/fonts** | `zip` | `-F mode=zip -F 'file=@site.zip'` |
 | **A project over 24MB** (pages with video, large image sets) | chunked upload | See the next section — the one-shot endpoints above accept at most 24MB per request |
@@ -46,9 +46,9 @@ curl -sS -X POST "$BASE/api/uploads/$SID/commit" -H "authorization: Bearer $TOKE
 - A session is valid for 6 hours; when it expires it is reclaimed together with the uploaded bytes. Re-uploading the same file name overwrites; if one file fails, re-upload just that one and leave the others alone.
 - Commit returns the same `slug / url / editToken` as site creation. Ordinary sharing changes main-link visibility (see the sharing topic); in the preview page of a large file, video can be scrubbed and played directly.
 
-### Publishing documents (pdf / office)
+### Publishing documents (markdown / pdf / office)
 
-A single `.pdf` `.pptx` `.ppt` `.docx` `.doc` simply goes through `file` mode and produces a site of `kind:"document"`: visitors open it and **read online** directly (pdf rendered natively; office converted to a PDF layout snapshot on the server, older formats best-effort), and the page has a built-in "download original". Key points:
+A single `.md` `.markdown` `.pdf` `.pptx` `.ppt` `.docx` `.doc` simply goes through `file` mode and produces a site of `kind:"document"`: visitors open it and **read online** directly (Markdown rendered as a responsive editorial reading page with TOC, light/dark toggle, and original `.md` download; pdf rendered natively; office converted to a PDF layout snapshot on the server, older formats best-effort), and the page has a built-in "download original". Optional metadata fields (`source_agent`, `summary`, `tags`) can be passed on `POST /api/sites`, `PATCH /api/sites/<slug>`, or MCP `artifact_site_publish` / `artifact_site_update` to label the originating AI tool and enrich Read-It-Later cards. Key points:
 
 - **Never send pptx/docx through `zip` mode** — they are zip containers themselves, would be unpacked, and get a targeted error.
 - The title defaults to the file name (extension removed); the `title` field overrides it. The file name is kept as is for downloading (non-ASCII names are fine).
