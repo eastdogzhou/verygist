@@ -11,14 +11,14 @@ describe("agent connection commands", () => {
   it("quotes the deployment address without shell expansion", () => {
     const base = "https://example.com/$(touch nope)'";
     const c = guideCommands(base);
-    const args = execFileSync("bash", ["-c", `artifact-site() { printf '%s' "$3"; }; ${c.login}`], { encoding: "utf8" });
+    const args = execFileSync("bash", ["-c", `verygist() { printf '%s' "$3"; }; ${c.login}`], { encoding: "utf8" });
     expect(args).toBe(base);
   });
   it("uses the current server, opts out of public sharing, and emits valid Cursor config", () => {
     const c = guideCommands("https://sites.example:8443");
     expect(c.publish).toContain("--share none");
     expect(c.publish).toContain("https://sites.example:8443");
-    expect(JSON.parse(c.cursor).mcpServers["artifact-site"]).toEqual({ url: "https://sites.example:8443/mcp", headers: { Authorization: "Bearer YOUR_TOKEN" } });
+    expect(JSON.parse(c.cursor).mcpServers["verygist"]).toEqual({ url: "https://sites.example:8443/mcp", headers: { Authorization: "Bearer YOUR_TOKEN" } });
     for (const command of [c.install, c.login, c.token, c.publish, c.verify]) {
       expect(() => execFileSync("bash", ["-n"], { input: command })).not.toThrow();
     }
@@ -27,8 +27,8 @@ describe("agent connection commands", () => {
 
 it("offers device login only when the deployment has OIDC", () => {
   const render = (oidcEnabled: boolean) => renderToStaticMarkup(createElement(AgentConnectionGuide, { base: "https://sites.example", oidcEnabled }));
-  expect(render(true)).toContain("artifact-site login");
-  expect(render(false)).not.toContain("artifact-site login");
+  expect(render(true)).toContain("verygist login");
+  expect(render(false)).not.toContain("verygist login");
   expect(render(false)).toContain("ARTIFACT_SITE_TOKEN");
 });
 it("documents every tool the shipped MCP server registers", () => {
@@ -41,14 +41,14 @@ it("documents every tool the shipped MCP server registers", () => {
 });
 
 it("encodes a supplied token only in the remote authorization header", () => {
-  const config = JSON.parse(guideCommands("https://sites.example", 'secret"token').cursor).mcpServers["artifact-site"];
+  const config = JSON.parse(guideCommands("https://sites.example", 'secret"token').cursor).mcpServers["verygist"];
   expect(config.headers.Authorization).toBe('Bearer secret"token');
   expect(config.url).toBe("https://sites.example/mcp");
   expect(config.command).toBeUndefined();
 });
 
 it("installs the published package, not a checkout", () => {
-  expect(guideCommands("https://sites.example").install).toBe("npm install -g @artifact-site/cli");
+  expect(guideCommands("https://sites.example").install).toBe("npm install -g @verygist/cli");
 });
 
 it("offers sign-in from the client first where OIDC exists, and only the token path without it", () => {
@@ -82,7 +82,7 @@ it("shows an editable plaintext token with a separate disabled-until-filled copy
 it("mentions the CLI's local stdio relay in one sentence, with no second configuration block, and counts the tools", () => {
   // The relay is an option for clients that cannot take a URL, not a second entry point: a sentence, no config with a token in it.
   const tokenMode = renderToStaticMarkup(createElement(AgentConnectionGuide, { base: "https://sites.example", oidcEnabled: false }));
-  expect(tokenMode).toContain("can run artifact-site mcp from the CLI instead");
+  expect(tokenMode).toContain("can run verygist mcp from the CLI instead");
   expect(tokenMode).not.toContain("npx");
   expect(guideCommands("https://sites.example")).not.toHaveProperty("stdio");
   const html = renderToStaticMarkup(createElement(AgentConnectionGuide, { base: "https://sites.example", oidcEnabled: true }));

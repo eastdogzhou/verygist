@@ -1,6 +1,6 @@
 import { installSkill, skillDirectory } from "./skill-package.js";
 import { readSkillDocs } from "./skill-docs.js";
-// `artifact-site` command line. Thin: argument parsing, output formatting, exit codes. All real
+// `verygist` command line. Thin: argument parsing, output formatting, exit codes. All real
 // work is in client.ts / publish.ts / login.ts shared by all CLI commands.
 import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
@@ -62,10 +62,10 @@ function packageVersion(): string {
 }
 
 export function buildProgram(io: Io = defaultIo, makeClient: (base: string, token: string | null) => ArtifactSiteClient = (baseUrl, token) => new ArtifactSiteClient({ baseUrl, token, channel: "cli" })): Command {
-  const program = new Command("artifact-site")
+  const program = new Command("verygist")
     .version(packageVersion(), "-v, --version", "print the CLI version")
-    .description("Manage your remote Artifact Site library of pages, reports, charts and documents: find previous work, read it, publish updates and share links.")
-    .option("--base <url>", "artifact-site base URL (or ARTIFACT_SITE_URL / the stored config)")
+    .description("Manage your remote verygist library of pages, reports, charts and documents: find previous work, read it, publish updates and share links.")
+    .option("--base <url>", "verygist base URL (or VERYGIST_URL / ARTIFACT_SITE_URL / the stored config)")
     .option("--tenant <id>", "destination tenant (or ARTIFACT_SITE_TENANT)")
     .option("--share-token <token>", "share context (or ARTIFACT_SITE_SHARE_TOKEN)")
     .option("--json", "machine-readable output")
@@ -73,31 +73,31 @@ export function buildProgram(io: Io = defaultIo, makeClient: (base: string, toke
     .exitOverride()
     .addHelpText("after", `
 Common tasks:
-  artifact-site login --base https://your-server
-  artifact-site find                              # my published artifacts
-  artifact-site find quarterly report             # mixed results, labeled by relationship
-  artifact-site find --public                     # explicitly browse the public catalog
-  artifact-site folders list                      # my folder IDs and names
-  artifact-site move YOUR_SLUG --folder FOLDER_ID   # file an existing artifact
-  artifact-site read YOUR_SLUG                     # read a report
-  artifact-site publish dist/ --share none         # upload a new artifact
-  artifact-site update YOUR_SLUG --title "Report"  # rename only
-  artifact-site comments list YOUR_SLUG --json     # read feedback before revising
-  artifact-site info YOUR_SLUG                     # version and file names
+  verygist login --base https://your-server
+  verygist find                              # my published artifacts
+  verygist find quarterly report             # mixed results, labeled by relationship
+  verygist find --public                     # explicitly browse the public catalog
+  verygist folders list                      # my folder IDs and names
+  verygist move YOUR_SLUG --folder FOLDER_ID   # file an existing artifact
+  verygist read YOUR_SLUG                     # read a report
+  verygist publish dist/ --share none         # upload a new artifact
+  verygist update YOUR_SLUG --title "Report"  # rename only
+  verygist comments list YOUR_SLUG --json     # read feedback before revising
+  verygist info YOUR_SLUG                     # version and file names
 
 Use --json for agents/scripts and <command> --help for options.
-For MCP, connect to https://your-server/mcp directly, or run "artifact-site mcp" for a local stdio server.`);
+For MCP, connect to https://your-server/mcp directly, or run "verygist mcp" for a local stdio server.`);
 
   const json = () => Boolean(program.opts().json);
   const base = (): string => {
     const b = resolveBaseUrl(program.opts().base);
-    if (!b) throw new CliError("No base URL: pass --base https://your-artifact-site, set ARTIFACT_SITE_URL, or run `artifact-site login --base <url>` once", 2);
+    if (!b) throw new CliError("No base URL: pass --base https://your-verygist, set ARTIFACT_SITE_URL, or run `verygist login --base <url>` once", 2);
     return b;
   };
   const client = (requireAuth = true): ArtifactSiteClient => {
     const b = base();
     const token = readToken(b);
-    if (requireAuth && !token) throw new CliError("This CLI has no personal credential: run `artifact-site login` (or set ARTIFACT_SITE_TOKEN). Browser sign-in does not authenticate the CLI.", 3);
+    if (requireAuth && !token) throw new CliError("This CLI has no personal credential: run `verygist login` (or set ARTIFACT_SITE_TOKEN). Browser sign-in does not authenticate the CLI.", 3);
     return makeClient(b, token).setContext({tenantId:program.opts().tenant ?? process.env.ARTIFACT_SITE_TENANT,shareToken:program.opts().shareToken ?? process.env.ARTIFACT_SITE_SHARE_TOKEN});
   };
   const emit = (data: unknown, human: () => void) => { if (json()) io.out(JSON.stringify(data, null, 2)); else human(); };
@@ -137,8 +137,8 @@ For MCP, connect to https://your-server/mcp directly, or run "artifact-site mcp"
       io.out(`base: ${c.baseUrl}`);
       if (me.user) io.out(`signed in as ${me.user.email ?? me.user.id}`);
       else if (me.operator) io.out("operator credential: connected, but no personal account or folder library");
-      else if (refusal === "token_unknown") io.out("the stored token is not known to this server (it was issued by another deployment): run `artifact-site login --base " + c.baseUrl + "`");
-      else if (refusal === "token_revoked") io.out("the stored token was revoked: run `artifact-site login` again");
+      else if (refusal === "token_unknown") io.out("the stored token is not known to this server (it was issued by another deployment): run `verygist login --base " + c.baseUrl + "`");
+      else if (refusal === "token_revoked") io.out("the stored token was revoked: run `verygist login` again");
       else if (c.authenticated) io.out("no personal account identified; older servers may not identify operator credentials");
       else io.out("this CLI is not signed in; browser sign-in is separate");
     });
@@ -166,7 +166,7 @@ For MCP, connect to https://your-server/mcp directly, or run "artifact-site mcp"
         if (out.share?.url) io.out(`  share: ${out.share.url}${out.share.passcode ? `  (passcode ${out.share.passcode})` : ""}  ← give this one to readers`);
         if ("notice" in out.site && out.site.notice) io.err(`note: ${out.site.notice}`);
       });
-      if (out.shareError) throw new CliError(`The site was created but the share link was not: ${out.shareError}. Create one with: artifact-site share ${out.site.slug}`, 5);
+      if (out.shareError) throw new CliError(`The site was created but the share link was not: ${out.shareError}. Create one with: verygist share ${out.site.slug}`, 5);
     });
 
   program.command("visibility").description("Inspect or change main-link access; independent links are unchanged")

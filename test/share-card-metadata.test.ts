@@ -78,7 +78,7 @@ describe("GET /s/[slug] metadata", () => {
     );
     const m = await meta(site.slug);
 
-    expect(m.title).toBe("Acme Quarterly Review — artifact-site");
+    expect(m.title).toBe("Acme Quarterly Review — verygist");
     expect(m.description).toBe("2026 上半年企业 RSI 指标复盘");
     // og:/twitter: descriptions are left unset so Next derives them from the resolved top-level
     // one — asserted end-to-end on the rendered HTML, which is the only place the merge is visible.
@@ -103,8 +103,8 @@ describe("GET /s/[slug] metadata", () => {
     const m = await meta(site.slug);
     const url = `https://artifacts.example.net/s/${site.slug}`;
 
-    expect(m.openGraph?.title).toBe("看板 — artifact-site");
-    expect(m.openGraph).toMatchObject({ type: "article", siteName: "artifact-site", url });
+    expect(m.openGraph?.title).toBe("看板 — verygist");
+    expect(m.openGraph).toMatchObject({ type: "article", siteName: "verygist", url });
     expect(m.alternates?.canonical).toBe(url);
     expect(m.robots).toEqual({ index: false, follow: false });
   });
@@ -114,12 +114,12 @@ describe("GET /s/[slug] metadata", () => {
     rmSync(process.env.ARTIFACT_DATA_DIR!, { recursive: true, force: true }); // storage yanked away
     const m = await meta(site.slug);
 
-    expect(m.title).toBe("会被弄坏的 — artifact-site"); // title comes from the DB, so the card survives
+    expect(m.title).toBe("会被弄坏的 — verygist"); // title comes from the DB, so the card survives
     expect(m.description).toBeNull();
   });
 
   it("404s with a plain title for an unknown slug", async () => {
-    expect((await meta("no-such-slug")).title).toBe("Site not found — artifact-site");
+    expect((await meta("no-such-slug")).title).toBe("Site not found — verygist");
   });
 });
 
@@ -130,7 +130,7 @@ describe("GET /s/[slug] metadata", () => {
 describe("not-found boundary", () => {
   it("carries its own title and kills the inherited description", async () => {
     const metadata = await (await import("@/app/not-found")).generateMetadata();
-    expect(metadata.title).toBe("Site not found — artifact-site");
+    expect(metadata.title).toBe("Site not found — verygist");
     expect(metadata.description).toBeNull();      // null, not absent — absent means inherit
     expect(metadata.description).not.toBeUndefined();
     expect(JSON.stringify(metadata)).not.toContain(rootMetadata.description);

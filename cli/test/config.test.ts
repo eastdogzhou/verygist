@@ -91,7 +91,7 @@ describe("the previous name (artifact-hub) keeps working", () => {
       await mkdir(path.join(home, "artifact-hub", "tokens"), { recursive: true });
       await writeFile(path.join(home, "artifact-hub", "tokens", host), "ahp_renamed\n");
       expect(readToken("https://hub.example")).toBe("ahp_renamed");
-      expect(await readFile(path.join(home, "artifact-site", "tokens", host), "utf8")).toBe("ahp_renamed");
+      expect(await readFile(path.join(home, "verygist", "tokens", host), "utf8")).toBe("ahp_renamed");
       expect(await readFile(path.join(home, "artifact-hub", "tokens", host), "utf8")).toBe("ahp_renamed\n");
       // Logout must reach the old copy too, or the next command would adopt it again.
       const { clearToken } = await import("../src/config.js");

@@ -15,8 +15,8 @@ npm run lint
 make test-pg      # the Postgres integration suite against a disposable container
 (cd cli && npm ci && npm test)   # the CLI package has its own suite
 # Final image + disposable Postgres + browser/PDF read/search checks (Chrome required):
-docker build -t artifact-site:ci .
-E2E_CHROME=/path/to/chrome bash scripts/test-image.sh artifact-site:ci
+docker build -t verygist:ci .
+E2E_CHROME=/path/to/chrome bash scripts/test-image.sh verygist:ci
 ```
 
 `npm run dev` alone also works if you export `ARTIFACT_DATABASE_URL` yourself.
@@ -51,9 +51,8 @@ git commit -s -m "fix: …"
 ```
 
 That line is the [Developer Certificate of Origin](https://developercertificate.org): you certify
-that you wrote the change, or have the right to submit it, under this project's licenses —
-Apache-2.0 or MIT, at the user's option (see LICENSE-APACHE and LICENSE-MIT). Contributions
-are accepted under both. There is nothing to register and nothing to sign elsewhere; CI checks the trailer on
+that you wrote the change, or have the right to submit it, under this project's license —
+Apache-2.0 (see LICENSE). There is nothing to register and nothing to sign elsewhere; CI checks the trailer on
 every commit of a pull request. Forgot it on a branch? `git rebase --signoff origin/HEAD` (the default branch) adds it to
 every commit at once.
 
@@ -70,5 +69,5 @@ The server and CLI require Node 24 or newer. CI also installs the packed CLI on 
 tests the built container, including its license files and the server-side PDF worker.
 
 Maintainers tag `vX.Y.Z` on `main`. The release workflow builds a multi-arch image and pushes it
-to `ghcr.io/lexmount/artifact-site`. Move the *Unreleased* section of `CHANGELOG.md` under the new
+to `ghcr.io/eastdogzhou/verygist`. Move the *Unreleased* section of `CHANGELOG.md` under the new
 version in the same commit as the tag.

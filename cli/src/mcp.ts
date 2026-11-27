@@ -1,4 +1,4 @@
-// `artifact-site mcp`: a local stdio MCP server that forwards to the deployment's remote `/mcp`.
+// `verygist mcp`: a local stdio MCP server that forwards to the deployment's remote `/mcp`.
 // No tool is implemented here. tools/list, tools/call, resources/list and resources/read go to the
 // remote server with this machine's stored (or environment) credential, and come back unchanged —
 // names, schemas, results and the server instructions. The one local addition is the bundled tool
@@ -42,7 +42,7 @@ export interface LocalMcpOptions {
   requestTimeoutMs?: number;
 }
 
-const SIGN_IN = 'Not signed in. Run "artifact-site login --base <url>" or set ARTIFACT_SITE_URL and ARTIFACT_SITE_TOKEN.';
+const SIGN_IN = 'Not signed in. Run "verygist login --base <url>" or set ARTIFACT_SITE_URL and ARTIFACT_SITE_TOKEN.';
 
 const SHUTTING_DOWN = () => new McpError(ErrorCode.ConnectionClosed, "The local server is shutting down");
 
@@ -62,9 +62,9 @@ class Remote {
     if (this.client) return Promise.resolve(this.client);
     if (this.closed) return Promise.reject(SHUTTING_DOWN());
     this.pending ??= (async () => {
-      const client = new Client({ name: "artifact-site-cli", version: this.o.version });
+      const client = new Client({ name: "verygist-cli", version: this.o.version });
       const transport = new StreamableHTTPClientTransport(new URL(this.endpoint), {
-        requestInit: { headers: { authorization: `Bearer ${this.o.token}`, "user-agent": `artifact-site-cli/${this.o.version} (mcp)` } },
+        requestInit: { headers: { authorization: `Bearer ${this.o.token}`, "user-agent": `verygist-cli/${this.o.version} (mcp)` } },
         ...(this.o.fetch ? { fetch: this.o.fetch } : {}),
       });
       const connecting = new AbortController();
@@ -116,7 +116,7 @@ function httpErrorBody(error: StreamableHTTPError): { error?: string; code?: str
 
 /** A person-readable account of why the remote server could not answer. */
 export function describeRemoteError(error: unknown, baseUrl: string): string {
-  const relogin = `Run "artifact-site login --base ${baseUrl}" again, or set a new ARTIFACT_SITE_TOKEN.`;
+  const relogin = `Run "verygist login --base ${baseUrl}" again, or set a new ARTIFACT_SITE_TOKEN.`;
   if (error instanceof StreamableHTTPError) {
     const body = httpErrorBody(error);
     if (error.code === 403 && body.code === "insufficient_scope") return body.error ?? error.message;
@@ -140,7 +140,7 @@ const toolError = (text: string): CallToolResult => ({ content: [{ type: "text",
 export async function createLocalMcpServer(o: LocalMcpOptions): Promise<{ server: Server; close(): Promise<void> }> {
   const bundled = bundledManifest();
   const signedOut = !o.baseUrl ? (o.baseError ? `${o.baseError}. ${SIGN_IN}` : SIGN_IN)
-    : !o.token ? `Not signed in to ${o.baseUrl}. Run "artifact-site login --base ${o.baseUrl}" or set ARTIFACT_SITE_TOKEN.`
+    : !o.token ? `Not signed in to ${o.baseUrl}. Run "verygist login --base ${o.baseUrl}" or set ARTIFACT_SITE_TOKEN.`
     : null;
   const remote = signedOut ? null : new Remote(o as LocalMcpOptions & { baseUrl: string; token: string });
   const requestTimeout = o.requestTimeoutMs ?? 120_000;
@@ -149,22 +149,22 @@ export async function createLocalMcpServer(o: LocalMcpOptions): Promise<{ server
   if (remote) {
     try {
       instructions = (await remote.connect()).getInstructions() ?? instructions;
-      o.log(`artifact-site mcp: forwarding to ${remote.endpoint}`);
+      o.log(`verygist mcp: forwarding to ${remote.endpoint}`);
     } catch (error) {
-      o.log(`artifact-site mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled tools; calls will retry the connection.`);
+      o.log(`verygist mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled tools; calls will retry the connection.`);
     }
   } else {
-    o.log(`artifact-site mcp: ${signedOut} Listing the bundled tools only.`);
+    o.log(`verygist mcp: ${signedOut} Listing the bundled tools only.`);
   }
 
-  const server = new Server({ name: "artifact-site", version: o.version }, { capabilities: { tools: {}, resources: {} }, instructions });
+  const server = new Server({ name: "verygist", version: o.version }, { capabilities: { tools: {}, resources: {} }, instructions });
 
   server.setRequestHandler(ListToolsRequestSchema, async (request) => {
     if (!remote) return { tools: bundled.tools };
     try {
       return await (await remote.connect()).request({ method: "tools/list", params: request.params }, ListToolsResultSchema, { timeout: requestTimeout });
     } catch (error) {
-      o.log(`artifact-site mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled tools instead.`);
+      o.log(`verygist mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled tools instead.`);
       return { tools: bundled.tools };
     }
   });
@@ -184,7 +184,7 @@ export async function createLocalMcpServer(o: LocalMcpOptions): Promise<{ server
     try {
       return await (await remote.connect()).request({ method: "resources/list", params: request.params }, ListResourcesResultSchema, { timeout: requestTimeout });
     } catch (error) {
-      o.log(`artifact-site mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled resources instead.`);
+      o.log(`verygist mcp: warning: ${describeRemoteError(error, o.baseUrl!)} Listing the bundled resources instead.`);
       return { resources: bundled.resources };
     }
   });

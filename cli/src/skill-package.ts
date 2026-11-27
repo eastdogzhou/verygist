@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const SKILL_RELEASES = "https://github.com/lexmount/artifact-site/releases";
+export const SKILL_RELEASES = "https://github.com/eastdogzhou/verygist/releases";
 export const digest = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 export interface SkillManifest { release: string; version: string; files: { path: string; sha256: string }[] }
 const packagePath = /^(?:SKILL\.md|topics\.json|references\/[a-z][a-z-]*\.md|scripts\/[a-z][a-z-]*\.(?:sh|mjs))$/;
@@ -63,7 +63,7 @@ export function skillDirectory(agent?: string, directory?: string): string {
     }
   }
   if (!Object.hasOwn(roots, agent)) throw new Error(choose);
-  return path.resolve(roots[agent], "skills/artifact-site");
+  return path.resolve(roots[agent], "skills/verygist");
 }
 
 export const bundledSkillDirectory = () => fileURLToPath(new URL("../skill/", import.meta.url));
@@ -160,7 +160,7 @@ export async function installSkill(options: InstallSkillOptions) {
   let staging: string | undefined;
   let backup: string | undefined;
   try {
-    staging = await mkdtemp(path.join(path.dirname(directory), ".artifact-site-stage-"));
+    staging = await mkdtemp(path.join(path.dirname(directory), ".verygist-stage-"));
     for (const file of manifest.files) {
       const content = options.bundled ? await readFile(path.join(bundledSkillDirectory(), file.path), "utf8")
         : await publicText(SKILL_RELEASES + "/download/" + manifest.release + "/skill--" + file.path.replaceAll("/", "--"), fetcher);

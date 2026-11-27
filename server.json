@@ -1,26 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lexmount/artifact-site",
-  "title": "artifact-site",
+  "name": "io.github.eastdogzhou/verygist",
+  "title": "verygist",
   "description": "One place for every AI agent's pages and docs: versioned links to share, search and update.",
   "version": "0.6.1",
-  "websiteUrl": "https://artifact-site.app.lexmount.com",
+  "websiteUrl": "https://github.com/eastdogzhou/verygist",
   "repository": {
-    "url": "https://github.com/lexmount/artifact-site",
+    "url": "https://github.com/eastdogzhou/verygist",
     "source": "github"
   },
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://artifact-site.app.lexmount.com/mcp"
-    }
-  ],
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@artifact-site/cli",
-      "version": "0.6.0",
+      "identifier": "@verygist/cli",
+      "version": "0.6.2",
       "transport": {
         "type": "stdio"
       },
@@ -33,13 +27,13 @@
       "environmentVariables": [
         {
           "name": "ARTIFACT_SITE_URL",
-          "description": "Address of your artifact-site deployment, e.g. https://artifact-site.app.lexmount.com. Optional after `artifact-site login`.",
+          "description": "Address of your verygist deployment, e.g. https://verygist.example.com. Optional after `verygist login`.",
           "isRequired": false,
           "format": "string"
         },
         {
           "name": "ARTIFACT_SITE_TOKEN",
-          "description": "Personal token from /for-agents#mcp on your deployment. Optional after `artifact-site login`; without it the server lists its tools and every call explains how to sign in.",
+          "description": "Personal token from /for-agents#mcp on your deployment. Optional after `verygist login`; without it the server lists its tools and every call explains how to sign in.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

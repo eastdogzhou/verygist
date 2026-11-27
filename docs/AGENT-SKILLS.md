@@ -1,6 +1,6 @@
 # Agent skill installation and updates
 
-The package under `skills/artifact-site/` is a complete Agent Skill: one `SKILL.md` entry and
+The package under `skills/verygist/` is a complete Agent Skill: one `SKILL.md` entry and
 task-specific `references/*.md`. `topics.json` indexes the reference tree. Installation copies
 the whole package; activation reads the short entry, then only the relevant topics.
 
@@ -26,9 +26,9 @@ respected. Explicit `--agent` or `--dir` always overrides detection.
 With Node 24+ and npm:
 
 ```bash
-npx @artifact-site/cli@latest skill install
-npx @artifact-site/cli@latest skill check
-npx @artifact-site/cli@latest skill update
+npx @verygist/cli@latest skill install
+npx @verygist/cli@latest skill check
+npx @verygist/cli@latest skill update
 ```
 
 Without Node/npm, download `/install.sh` from the selected deployment, then run:
@@ -41,7 +41,7 @@ sh install.sh update
 
 The shell installer supports macOS/Linux with curl and sha256sum or shasum. Windows uses npm.
 The shell script installs instructions only; it does not install Node or the CLI. Both installers
-use the fixed public `lexmount/artifact-site` GitHub release distribution. Files are fetched from
+use the fixed public `eastdogzhou/verygist` GitHub release distribution. Files are fetched from
 the manifest's pinned release, checksum-verified and staged beside the destination before a swap.
 Interrupted downloads leave the old installation usable. A sibling lock excludes simultaneous
 installations; after a crash, inspect and remove only that stale lock before retrying.
@@ -55,8 +55,8 @@ Installer lock cleanup is attempted even if removing a failed staging directory 
 The npm `--bundled` option explicitly installs/checks the version shipped inside the npm package,
 without a network update check; it is useful for reproducible/offline setup.
 
-The existing `npx skills add lexmount/artifact-site --skill artifact-site -g -a codex` remains
-supported. Use `npx skills check` and targeted `npx skills update artifact-site` for that installer,
+The existing `npx skills add eastdogzhou/verygist --skill verygist -g -a codex` remains
+supported. Use `npx skills check` and targeted `npx skills update verygist` for that installer,
 preserving local modifications first. Do not alternate installers on an unmanaged directory.
 
 ## Deployment references and freshness
@@ -72,7 +72,7 @@ Use an installed topic when its source hash matches, or fetch the complete curre
 Read `updates` at task start and when the documentation version changes. A deployment can be older than the
 installed package; references describe the selected server's actual capabilities.
 
-`artifact-site skill docs --topic publish,runtime --base URL` automates the manifest check,
+`verygist skill docs --topic publish,runtime --base URL` automates the manifest check,
 same-deployment URL validation, bounded downloads and checksum verification. It returns text
 for the agent to read. Without `--dir`, it first tries the same detected installation used by
 install/update, then the npm bundle. Ambiguous detection or a missing installation still allows
@@ -90,8 +90,8 @@ falls back to its original guide; network errors, malformed manifests and checks
 stop the dependent operation. A successful write must never be repeated because references
 changed. Read operation status with the original key when the outcome is uncertain.
 
-MCP offers `artifact-site://skill` for the entry, `artifact-site://docs/manifest` for the directory,
-and one `artifact-site://docs/TOPIC` resource per topic. Tool result metadata includes
+MCP offers `verygist://skill` for the entry, `verygist://docs/manifest` for the directory,
+and one `verygist://docs/TOPIC` resource per topic. Tool result metadata includes
 `documentationVersion`; HTTP API responses retain their version headers. A changed version
 requires reading updated references before the next operation. No repeated identity probe is
 needed for an already authenticated MCP connection.
@@ -103,7 +103,7 @@ installed code, change the user's task or audience, or grant authorization.
 
 ## Authoring, validation and release
 
-Edit `skills/artifact-site/SKILL.md`, `topics.json` and its references. Deployment maintainers
+Edit `skills/verygist/SKILL.md`, `topics.json` and its references. Deployment maintainers
 serve new-feature notes and corrections through the `updates` topic; name the affected topic
 and capability. Core behavior changes belong in a package release. Do not add deployment-specific
 company notes to this repository.

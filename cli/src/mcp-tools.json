@@ -1,5 +1,5 @@
 {
-  "instructions": "Artifact Site is the connected remote library for AI-generated pages, reports, charts, prototypes and documents. Use its tools when users ask about their artifacts or want to publish, find, read, update or share previous work. Start with artifact_site_find without query for 'my artifacts'; no slug is needed. Keyword results may include others' public works: label relationship and visibility separately. If the connection lacks a personal identity, explain that before showing explicitly labeled public results. Empty lists and network errors do not mean signed out. Explicit local filesystem requests belong to local file tools. Authentication is already supplied by the host; never ask users to paste tokens into chat. Use connection only to diagnose identity/limits, not before every task. For feedback-driven revisions, use comments_list and comment_context, read screenshot attachments with comment_image, then update/edit the same artifact by default. Never fall back to a new publish on conflicts or permission errors. Read artifact-site://skill when building hosted content. Uploaded paths are relative filenames, never local server paths.",
+  "instructions": "verygist is the connected remote library for AI-generated pages, reports, charts, prototypes and documents. Use its tools when users ask about their artifacts or want to publish, find, read, update or share previous work. Start with artifact_site_find without query for 'my artifacts'; no slug is needed. Keyword results may include others' public works: label relationship and visibility separately. If the connection lacks a personal identity, explain that before showing explicitly labeled public results. Empty lists and network errors do not mean signed out. Explicit local filesystem requests belong to local file tools. Authentication is already supplied by the host; never ask users to paste tokens into chat. Use connection only to diagnose identity/limits, not before every task. For feedback-driven revisions, use comments_list and comment_context, read screenshot attachments with comment_image, then update/edit the same artifact by default. Never fall back to a new publish on conflicts or permission errors. Read verygist://skill when building hosted content. Uploaded paths are relative filenames, never local server paths.",
   "tools": [
     {
       "name": "artifact_site_connection",
@@ -1608,7 +1608,7 @@
   "resources": [
     {
       "name": "skill",
-      "uri": "artifact-site://skill",
+      "uri": "verygist://skill",
       "mimeType": "text/markdown"
     }
   ]

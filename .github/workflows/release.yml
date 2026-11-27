@@ -1,6 +1,6 @@
-# Tag `vX.Y.Z` → multi-arch image on GHCR (`make pull` with ARTIFACT_IMAGE=ghcr.io/<owner>/artifact-site:X.Y.Z
+# Tag `vX.Y.Z` → multi-arch image on GHCR (`make pull` with ARTIFACT_IMAGE=ghcr.io/<owner>/verygist:X.Y.Z
 # then runs it without a local build) and, when cli/package.json carries a version npm does not have yet,
-# `@artifact-site/cli` on npm — via npm's trusted publishing (this repository + this workflow file are
+# `@verygist/cli` on npm — via npm's trusted publishing (this repository + this workflow file are
 # registered as the package's publisher on npmjs.com), so no token is stored here.
 name: Release
 
@@ -21,7 +21,7 @@ jobs:
   image:
     name: image on GHCR
     needs: skills
-    if: ${{ github.event_name == 'push' && !cancelled() && (needs.skills.result == 'success' || github.repository != 'lexmount/artifact-site') }}
+    if: ${{ github.event_name == 'push' && !cancelled() && (needs.skills.result == 'success' || github.repository != 'eastdogzhou/verygist') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,9 +51,9 @@ jobs:
           cache-to: type=gha,mode=max
 
   npm:
-    name: "@artifact-site/cli on npm"
+    name: "@verygist/cli on npm"
     # Tags are pushed in the public repository; a matching tag here must not attempt a publish.
-    if: github.event_name == 'push' && github.repository == 'lexmount/artifact-site'
+    if: github.event_name == 'push' && github.repository == 'eastdogzhou/verygist'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -73,7 +73,7 @@ jobs:
   skills:
     name: Complete agent skill distribution
     needs: npm
-    if: github.event_name == 'push' && github.repository == 'lexmount/artifact-site'
+    if: github.event_name == 'push' && github.repository == 'eastdogzhou/verygist'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -91,7 +91,7 @@ jobs:
 
   distribution:
     name: Publish CLI and skills without a server image
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'lexmount/artifact-site'
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'eastdogzhou/verygist'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

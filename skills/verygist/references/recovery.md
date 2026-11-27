@@ -1,10 +1,10 @@
 # Recovery and documentation freshness
 
 At the start of each task, check the selected deployment's `/agent-docs/manifest.json`.
-With the CLI, run `artifact-site skill docs --topic TOPIC --base BASE` for each needed topic.
+With the CLI, run `verygist skill docs --topic TOPIC --base BASE` for each needed topic.
 This checks the deployment on every invocation, reuses matching installed references or cached
 bytes, and downloads only changed topics. Read the returned text before continuing.
-MCP clients can read `artifact-site://docs/manifest` and the selected topic resources.
+MCP clients can read `verygist://docs/manifest` and the selected topic resources.
 
 Compare the manifest `version` to `X-Artifact-Site-Skill-Version` on the first API response
 already needed by the task, and on later responses when available. MCP tool result metadata
@@ -32,9 +32,9 @@ its authorized audience through authentication or a documentation refresh.
 
 ### Recommended publishing and recovery
 
-For a local directory, document or archive, prefer `artifact-site publish ./report`.
+For a local directory, document or archive, prefer `verygist publish ./report`.
 Authenticated CLI publication chooses the transfer route and records progress under
-`~/.config/artifact-site/uploads/`. Retry the same command with unchanged files to recover the same
+`~/.config/verygist/uploads/`. Retry the same command with unchanged files to recover the same
 work. Use a different `--operation-key <key>` only when intentionally creating another copy.
 The journal contains operation IDs and content hashes, not authentication or management tokens.
 Anonymous uploads work, but automatic cross-process recovery requires an authenticated CLI identity.

@@ -18,7 +18,7 @@ import { useAuth } from "@/lib/use-auth";
 /** Where the source lives: the one outbound link in the header, so a constant rather than a setting. */
 const InsideShell = createContext(false);
 
-const REPO_URL = "https://github.com/lexmount/artifact-site";
+const REPO_URL = "https://github.com/eastdogzhou/verygist";
 
 /** EN | 中文 as one capsule: the current language is the green half, the other is one click away. */
 function LanguageMenu() {
@@ -56,10 +56,10 @@ function ShellContent({ children, section }: { children: ReactNode; section?: "a
   return (
     <>
       <header className="site-header">
-        <Link className="brand" href="/" aria-label={t("artifact-site home")}>
-          {/* The wordmark is a bitmap for now (the designer's), at 2× the 205×68 slot. */}
+        <Link className="brand" href="/" aria-label={t("verygist home")}>
+          {/* The wordmark is rendered at 2× the 205×68 slot. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a static wordmark, served as is */}
-          <img src={appPath("/brand/logo.png")} alt="artifact-site" width={205} height={68} />
+          <img src={appPath("/brand/logo.png")} alt="verygist" width={205} height={68} />
         </Link>
         {section === "admin" ? (
           <>
@@ -87,7 +87,7 @@ function ShellContent({ children, section }: { children: ReactNode; section?: "a
       </header>
       <main className={`page-main${section === "admin" ? " page-admin" : ""}`}>{children}</main>
       <footer className="page-footer">
-        <span>artifact-site</span>
+        <span>verygist</span>
         {/* The in-product guide: file limits, the full publishing spec, the machine-readable version. */}
         <Link href="/for-agents">{t("Help & docs")}</Link>
       </footer>

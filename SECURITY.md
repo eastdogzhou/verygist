@@ -2,14 +2,15 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems. Email **security@lexmount.com** with a
+Please do not open a public issue for security problems. Report vulnerabilities privately via
+[GitHub Security Advisories](https://github.com/eastdogzhou/verygist/security/advisories/new) with a
 description, steps to reproduce, and the version (or commit) you tested. We aim to acknowledge
 within 3 business days and to ship a fix or a documented mitigation within 30 days for
 confirmed issues. Credit is given in the release notes unless you prefer otherwise.
 
 ## What this project protects against
 
-artifact-site hosts **untrusted HTML uploaded by users** and serves it to other users. The threat
+verygist hosts **untrusted HTML uploaded by users** and serves it to other users. The threat
 model is: an uploader is hostile; a viewer must not be harmed by opening a link.
 
 - **Every artifact renders inside a sandboxed iframe without `allow-same-origin`.** The preview

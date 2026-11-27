@@ -7,7 +7,7 @@
 # deployment is fully described by that one file.
 services:
   app:
-    image: ${ARTIFACT_IMAGE:-artifact-site:local}
+    image: ${ARTIFACT_IMAGE:-verygist:local}
     build:
       context: .
       args:
@@ -16,7 +16,7 @@ services:
         ARTIFACT_BASE_PATH: ${ARTIFACT_BASE_PATH:-}
         NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
         NPM_REGISTRY: ${NPM_REGISTRY:-}
-    container_name: artifact-site
+    container_name: verygist
     restart: unless-stopped
     ports:
       # Loopback only by default: the rate limiter trusts X-Forwarded-For / X-Real-IP from the

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 
-const SOCIAL_IMAGE_PATH = "/brand/artifact-site-social.png";
+const SOCIAL_IMAGE_PATH = "/brand/verygist-social.png";
 
 const ogLocale: Record<Locale, string> = {
   en: "en_US",
@@ -32,12 +32,12 @@ export function marketingMetadata({
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      siteName: "artifact-site",
+      siteName: "verygist",
       title,
       description,
       url,
       locale: ogLocale[locale],
-      images: [{ url: image, width: 2000, height: 1000, alt: "artifact-site" }],
+      images: [{ url: image, width: 2000, height: 1000, alt: "verygist" }],
     },
     twitter: {
       card: "summary_large_image",

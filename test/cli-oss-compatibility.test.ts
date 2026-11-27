@@ -52,9 +52,9 @@ it("keeps CLI API paths and bundled skill tools within the public server surface
 
   const manifest = JSON.parse(await readFile("cli/src/mcp-tools.json", "utf8"));
   const names = new Set(manifest.tools.map((tool: { name: string }) => tool.name));
-  const topics = JSON.parse(await readFile("skills/artifact-site/topics.json", "utf8")) as { id: string }[];
+  const topics = JSON.parse(await readFile("skills/verygist/topics.json", "utf8")) as { id: string }[];
   for (const { id } of topics) {
-    const reference = await readFile(`skills/artifact-site/references/${id}.md`, "utf8");
+    const reference = await readFile(`skills/verygist/references/${id}.md`, "utf8");
     for (const name of reference.matchAll(/\bartifact_site_[a-z_]+\b/g)) expect(names.has(name[0]), `${id}: ${name[0]}`).toBe(true);
   }
   expect(topics.map(topic => topic.id)).not.toContain("records");

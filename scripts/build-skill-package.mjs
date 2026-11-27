@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const skill = path.join(root, 'skills/artifact-site');
+const skill = path.join(root, 'skills/verygist');
 const topics = JSON.parse(readFileSync(path.join(skill, 'topics.json'), 'utf8'));
 const files = ['SKILL.md', 'topics.json', ...topics.map(t => `references/${t.id}.md`)];
 const hash = text => createHash('sha256').update(text).digest('hex');
@@ -19,7 +19,7 @@ if (process.argv.includes('--npm') || releaseAt >= 0) {
   if (!/^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(release)) throw new Error('Invalid release tag');
   manifest = `format\t1\nrelease\t${release}\nversion\t${version}\n` + rows.map(r => `file\t${r.sha256}\t${r.file}\n`).join('');
 }
-const frontmatter = '---\nname: publish-to-artifact-site\ndescription: Publish and manage work on Yours (artifact-site). Complete compatibility reference generated from the installable skill.\n---\n\n';
+const frontmatter = '---\nname: publish-to-verygist\ndescription: Publish and manage work on verygist. Complete compatibility reference generated from the installable skill.\n---\n\n';
 const full = frontmatter + topics.map(t => readFileSync(path.join(skill, `references/${t.id}.md`), 'utf8').trim()).join('\n\n') + '\n';
 const fullPath = path.join(root, 'src/content/publish-skill.md');
 if (process.argv.includes('--check')) {

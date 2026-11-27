@@ -4,7 +4,7 @@
 services:
   caddy:
     image: ${CADDY_IMAGE:-caddy:2}
-    container_name: artifact-site-caddy
+    container_name: verygist-caddy
     restart: unless-stopped
     ports:
       - "80:80"

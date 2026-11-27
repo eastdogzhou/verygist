@@ -965,12 +965,12 @@ it("forwards the CLI's local stdio server (artifact-site mcp) to the real /mcp h
     return { c, close: async () => { await c.close(); await close(); } };
   };
   const { c, close } = await open(a.token);
-  expect(c.getInstructions()).toMatch(/^Artifact Site is the connected remote library/);
+  expect(c.getInstructions()).toMatch(/^verygist is the connected remote library/);
   expect((await c.listTools()).tools.map(t => t.name).sort()).toEqual(mcpTools.map(([name]) => name).sort());
   const created = await call(c, "publish", { html: "<html><body>Local MCP</body></html>", share: false });
   expect(created.error).toBe(false);
   expect((await call(c, "find")).data.owned.some((s: { slug: string }) => s.slug === created.data.slug)).toBe(true);
-  expect(JSON.stringify((await c.readResource({ uri: "artifact-site://skill" })).contents[0])).toContain(origin);
+  expect(JSON.stringify((await c.readResource({ uri: "verygist://skill" })).contents[0])).toContain(origin);
   expect(seen.length).toBeGreaterThan(0); expect(seen.every(h => h === `Bearer ${a.token}`)).toBe(true);
   await close();
   // A revoked token: a tool error that says to sign in again, not a crashed server.
@@ -978,7 +978,7 @@ it("forwards the CLI's local stdio server (artifact-site mcp) to the real /mcp h
   const revoked = await open(a.token);
   const refused = await revoked.c.callTool({ name: "artifact_site_find", arguments: {} });
   expect(refused.isError).toBe(true);
-  expect((refused.content as { text: string }[])[0].text).toMatch(/rejected the token.*artifact-site login/);
+  expect((refused.content as { text: string }[])[0].text).toMatch(/rejected the token.*verygist login/);
   await revoked.close();
 });
 

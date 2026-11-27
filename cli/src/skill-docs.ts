@@ -85,7 +85,7 @@ export async function readSkillDocs(options: ReadSkillDocsOptions): Promise<{ ve
         // An unreadable local copy is a miss; every fallback still needs matching hashes.
         const installed = await maybeRead(path.join(directory, "references", id + ".md")).catch(() => undefined);
         if (installed === undefined || digest(installed) !== topic.sourceSha256) continue;
-        const text = installed.split("https://artifact-site.example.com").join(base).split("{{BASE_URL}}").join(base);
+        const text = installed.split("https://verygist.example.com").join(base).split("https://artifact-site.example.com").join(base).split("{{BASE_URL}}").join(base);
         if (digest(text) === topic.sha256) { local = { id, text, source: "installed" }; break; }
       }
     }

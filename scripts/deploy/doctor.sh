@@ -60,11 +60,11 @@ fi
 
 # Next embeds the mount at build time; changing only the runtime URL cannot move it.
 mount="${ARTIFACT_BASE_PATH:-}"
-if ! [[ "$mount" =~ ^(/[a-zA-Z0-9_-]+)*$ ]]; then err "ARTIFACT_BASE_PATH must be empty or a path such as /artifact-site, with no trailing slash."; fi
+if ! [[ "$mount" =~ ^(/[a-zA-Z0-9_-]+)*$ ]]; then err "ARTIFACT_BASE_PATH must be empty or a path such as /verygist, with no trailing slash."; fi
 mount_root="${mount#/}"; mount_root="${mount_root%%/*}"
 # Read the same list used by next.config.ts and the boot check; no host Node/jq dependency.
 while IFS= read -r reserved; do
-  if [ "$mount_root" = "$reserved" ]; then err "ARTIFACT_BASE_PATH starts with a reserved application route: /$reserved. Use a distinct prefix such as /artifact-site."; fi
+  if [ "$mount_root" = "$reserved" ]; then err "ARTIFACT_BASE_PATH starts with a reserved application route: /$reserved. Use a distinct prefix such as /verygist."; fi
 done < <(sed -n 's/^[[:space:]]*"\([^"]*\)".*/\1/p' "$ROOT/config/reserved-base-paths.json")
 url_path="${url#*://}"; url_path="${url_path#${url_path%%/*}}"
 if [ "$url_path" != "$mount" ]; then err "ARTIFACT_PUBLIC_URL path must match ARTIFACT_BASE_PATH. Build a matching image before starting."; fi
@@ -218,7 +218,7 @@ port_busy() {
   else return 1; fi
 }
 # A port held by one of OUR containers (a previous `make up`) is fine; anything else gets a warning.
-ours_port() { docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^artifact-site(-postgres|-caddy)? ' | grep -qE "[:.]$1->"; }
+ours_port() { docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^verygist(-postgres|-caddy)? ' | grep -qE "[:.]$1->"; }
 for p in "${ARTIFACT_PORT:-4300}" $(bundled_postgres && echo "${POSTGRES_PORT:-55432}") $(bundled_caddy && echo "80 443"); do
   if port_busy "$p" && ! ours_port "$p"; then wrn "Port $p is already in use by another process."; fi
 done

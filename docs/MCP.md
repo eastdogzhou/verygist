@@ -4,7 +4,7 @@ CLI and MCP offer the same artifact operations. Choose either; MCP never shells 
 the CLI and never reads a path on the server's filesystem supplied by a caller.
 
 MCP is served by the deployment at `https://your-server/mcp`. A client that only starts local
-commands can run the CLI's `artifact-site mcp` instead: a relay to that same endpoint, not a second
+commands can run the CLI's `verygist mcp` instead: a relay to that same endpoint, not a second
 implementation; see [Local MCP (stdio)](#local-mcp-stdio).
 
 ## Connect
@@ -28,7 +28,7 @@ window ChatGPT opens. Claude, Cursor and other clients: add the server by addres
 approve the sign-in when prompted. A JSON-configured client needs only:
 
 ```json
-{ "mcpServers": { "artifact-site": { "url": "https://your-server/mcp" } } }
+{ "mcpServers": { "verygist": { "url": "https://your-server/mcp" } } }
 ```
 
 Requires OIDC sign-in on the deployment (there is nobody to sign in otherwise) and
@@ -49,7 +49,7 @@ Example user-level Cursor configuration (merge with existing `mcpServers`):
 ```json
 {
   "mcpServers": {
-    "artifact-site": {
+    "verygist": {
       "url": "https://your-server/mcp",
       "headers": { "Authorization": "Bearer YOUR_TOKEN" }
     }
@@ -71,18 +71,18 @@ an operator token before connecting MCP. No token is embedded in a URL.
 
 ### Local MCP (stdio)
 
-`artifact-site mcp` (from `@artifact-site/cli`) serves MCP over stdio and forwards `tools/list`,
+`verygist mcp` (from `@verygist/cli`) serves MCP over stdio and forwards `tools/list`,
 `tools/call`, `resources/list` and `resources/read` to `<base>/mcp` with `Authorization: Bearer
 <token>`; tool names, schemas, results and the server instructions are passed through unchanged.
 Address: `--base` > `ARTIFACT_SITE_URL` > the CLI's saved config. Token: `ARTIFACT_SITE_TOKEN` >
-`~/.config/artifact-site/tokens/<host>`. Create a personal token at `/for-agents#mcp`.
+`~/.config/verygist/tokens/<host>`. Create a personal token at `/for-agents#mcp`.
 
 ```json
 {
   "mcpServers": {
-    "artifact-site": {
+    "verygist": {
       "command": "npx",
-      "args": ["-y", "@artifact-site/cli", "mcp"],
+      "args": ["-y", "@verygist/cli", "mcp"],
       "env": {
         "ARTIFACT_SITE_URL": "https://your-server",
         "ARTIFACT_SITE_TOKEN": "ahp_..."
@@ -211,7 +211,7 @@ and permission or mutation boundaries. The connection also supplies server instr
 | `comments list <slug>` | `artifact_site_comments_list` |
 | `comments read <slug> <thread-id>` | `artifact_site_comment_read` |
 | `comments context <slug> <thread-id>` | `artifact_site_comment_context` |
-| `skill` | `artifact-site://skill` resource (not an additional tool) |
+| `skill` | `verygist://skill` resource (not an additional tool) |
 
 Inline publish accepts HTML or `files` containing `path`, `content`, and `encoding` (`utf8` or
 `base64`); a single document/ZIP is supported too. Alternatively supply a completed `upload_id`.
@@ -271,9 +271,9 @@ An inaccessible snapshot returns 404; do not silently substitute the latest vers
 
 ## Migration and verification
 
-A stdio configuration (`command: artifact-site`, `args: [mcp]`) works again from CLI 0.4.0:
-`artifact-site mcp` is now a relay to the remote `/mcp` (see [Local MCP](#local-mcp-stdio)), so it
-needs a token — `ARTIFACT_SITE_TOKEN` or a saved `artifact-site login` — besides the address.
+A stdio configuration (`command: verygist`, `args: [mcp]`) works again from CLI 0.4.0:
+`verygist mcp` is now a relay to the remote `/mcp` (see [Local MCP](#local-mcp-stdio)), so it
+needs a token — `ARTIFACT_SITE_TOKEN` or a saved `verygist login` — besides the address.
 Local saved CLI tokens are not read by a remote (URL) client: supply a personal token explicitly.
 
 Clients must refresh tool discovery after upgrading from the 24-tool release. Old MCP tool

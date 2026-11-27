@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/artifact-site-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/artifact-site-banner.png">
-    <img src="docs/assets/artifact-site-banner.png" alt="artifact-site — A shared home for AI-generated pages and documents, on your own server. Open source, self-hosted, agent-ready." width="1000">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/verygist-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/verygist-banner.png">
+    <img src="docs/assets/verygist-banner.png" alt="verygist — A shared home for AI-generated pages and documents, on your own server. Open source, self-hosted, agent-ready." width="1000">
   </picture>
 </p>
 
-<h1 align="center">artifact-site</h1>
+<h1 align="center">verygist</h1>
 
 <p align="center">
   <strong>English</strong> |
@@ -18,28 +18,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml"><img src="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg" alt="License: Apache-2.0 OR MIT"></a>
+  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
   <a href=".nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
   <a href="ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="Roadmap"></a>
-  <a href="https://www.npmjs.com/package/@artifact-site/cli"><img src="https://img.shields.io/npm/v/@artifact-site/cli" alt="npm"></a>
-  <a href="https://github.com/lexmount/artifact-site/releases/latest"><img src="https://img.shields.io/github/v/release/lexmount/artifact-site" alt="GitHub Release"></a>
+  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
+  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
 </p>
 
 There are now so many AI agents to choose from, but their output is scattered across your computer, chat histories and different platforms’ clouds, making it hard to organize, share and revisit.
 
-**artifact-site is a self-hosted workspace for individuals and teams, similar to Claude Artifacts or OpenAI Sites.** Your various agents create the work; artifact-site brings it together, turning pages and documents into links for sharing, comments and feedback, access control and version history. The agents you already use can keep editing, publishing, searching and updating that work through the CLI or MCP.
+**verygist is a self-hosted workspace for individuals and teams, similar to Claude Artifacts or OpenAI Sites.** Your various agents create the work; verygist brings it together, turning pages and documents into links for sharing, comments and feedback, access control and version history. The agents you already use can keep editing, publishing, searching and updating that work through the CLI or MCP.
 
-You can self-host artifact-site or use the cloud version hosted by Lexmount.
-
-> **[Use the cloud version](https://yours.lexmount.com/artifact-site)** — hosted by Lexmount, with no deployment required. Drag and drop a file to publish it and get a shareable link. Upload without signing in, or **sign in with Google or GitHub** to keep your sites, organize them in folders and control who can open each link.
->
-> Anonymous uploads expire after a few days.
-
-<p align="center"><img src="docs/assets/demo.gif" alt="Dropping an HTML dashboard onto artifact-site: it becomes a link within seconds, renders in a sandboxed frame, and the sharing panel copies the link" width="820"></p>
-<p align="center"><sub><b>Drop a file, get a link, share it.</b> View your published work online and choose who can open it in the sharing settings.</sub></p>
-
-## Why artifact-site
+## Why verygist
 
 - **Keep work in one place.** Organize pages and documents in folders and find them with full-text search, including Chinese. Team members and agents can find the work they have permission to access.
 - **Drop it in and share it.** Upload HTML, a build folder, a ZIP or a document to get a link. Large sites upload in chunks. Share with everyone, signed-in users, named people or passcode holders.
@@ -48,16 +39,16 @@ You can self-host artifact-site or use the cloud version hosted by Lexmount.
 
 ## How it compares
 
-| For your team | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites (OpenAI) | artifact-site |
+| For your team | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites (OpenAI) | verygist |
 | --- | --- | --- | --- |
 | Hosting | Anthropic-managed | OpenAI-managed | **Your server**, with local or S3-compatible file storage |
 | Publishing workflow | Within Claude / Claude Code | Within ChatGPT Sites | **Any tool** via file upload, CLI or remote MCP |
 | Content focus | Interactive artifacts | Hosted websites and apps | Static HTML, build folders, ZIPs, PDF and Office documents¹ |
 | Identity | Claude accounts | ChatGPT accounts | **Your OIDC provider**, such as Google, Keycloak or Okta |
 
-¹ Office online preview requires Gotenberg. artifact-site hosts finished files; it does not run application backends or build jobs.
+¹ Office online preview requires Gotenberg. verygist hosts finished files; it does not run application backends or build jobs.
 
-Claude Artifacts and ChatGPT Sites combine creation and hosted sharing. artifact-site complements those workflows with a shared home on your own infrastructure for pages and documents produced by different tools.
+Claude Artifacts and ChatGPT Sites combine creation and hosted sharing. verygist complements those workflows with a shared home on your own infrastructure for pages and documents produced by different tools.
 
 Product scope and sharing vary by plan and evolve; see the official [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) and [ChatGPT Sites](https://learn.chatgpt.com/docs/sites) guides.
 
@@ -86,10 +77,10 @@ Hosted pages run in a sandbox and cannot use the platform's login session. Exter
 
 ## Quick start (local deployment)
 
-You can use the [cloud version](https://yours.lexmount.com/artifact-site) without installing anything. To deploy locally, run the three commands below. You need Git, Make, Bash, Docker 24+ and the Compose plugin 2.24+. On macOS, use Docker Desktop; on Windows, run the commands inside WSL2 with Docker Desktop’s WSL integration enabled. No Node installation, domain or identity provider is needed.
+To deploy locally, run the three commands below. You need Git, Make, Bash, Docker 24+ and the Compose plugin 2.24+. On macOS, use Docker Desktop; on Windows, run the commands inside WSL2 with Docker Desktop’s WSL integration enabled. No Node installation, domain or identity provider is needed.
 
 ```bash
-git clone https://github.com/lexmount/artifact-site.git && cd artifact-site
+git clone https://github.com/eastdogzhou/verygist.git && cd verygist
 cp .env.example .env
 make build up
 ```
@@ -102,10 +93,10 @@ The first run downloads dependencies and builds the image, then starts the app a
 <summary>Need a file to try? Create a sample page</summary>
 
 ```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, artifact-site!</h1>' > hello.html
+printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
 ```
 
-Drop `hello.html` onto the home page (or choose **Upload**). You should see “Hello, artifact-site!”. Copy a link from the sharing settings; local-deployment links only open on the same machine.
+Drop `hello.html` onto the home page (or choose **Upload**). You should see “Hello, verygist!”. Copy a link from the sharing settings; local-deployment links only open on the same machine.
 
 </details>
 
@@ -113,28 +104,25 @@ Drop `hello.html` onto the home page (or choose **Upload**). You should see “H
 
 Choose the entry point that fits your agent:
 
-- **Skill**: `npx skills add lexmount/artifact-site` — install the [agent skill](skills/artifact-site/SKILL.md) and give your agent your server URL.
-- **CLI**: `npm install -g @artifact-site/cli` — requires Node 24+; use the commands below.
-- **MCP**: `https://your-server/mcp` — connect ChatGPT, Claude or another MCP client through the server’s OAuth sign-in; no CLI installation required. A client that only starts local MCP servers can run the CLI’s `artifact-site mcp` instead.
+- **Skill**: `npx skills add eastdogzhou/verygist` — install the [agent skill](skills/verygist/SKILL.md) and give your agent your server URL.
+- **CLI**: `npm install -g @verygist/cli` — requires Node 24+; use the commands below.
+- **MCP**: `https://your-server/mcp` — connect ChatGPT, Claude or another MCP client through the server’s OAuth sign-in; no CLI installation required. A client that only starts local MCP servers can run the CLI’s `verygist mcp` instead.
 
-**CLI and MCP create private artifacts by default, without independent share links.** Use `artifact-site visibility <slug> unlisted` or MCP `artifact_site_set_visibility` when the user asks to share the main link.
-
-<p align="center"><img src="docs/assets/agent.gif" alt="A coding agent publishes a build folder with the artifact-site CLI and hands back the share link" width="820"></p>
-<p align="center"><sub><b>Or let your coding agent do it.</b> With the agent guide (<code>/for-agents.md</code>), the CLI or the MCP server, "publish this and give me a link" is one instruction — and the site can be updated, searched and read the same way.</sub></p>
+**CLI and MCP create private artifacts by default, without independent share links.** Use `verygist visibility <slug> unlisted` or MCP `artifact_site_set_visibility` when the user asks to share the main link.
 
 Give this instruction to Claude Code, Cursor, Codex or another coding agent that can read URLs, using a server address it can reach. The home page also provides a copy button with your server address filled in:
 
 ```text
-Publish this project's output to artifact-site. Publishing guide: https://your-server/for-agents.md
+Publish this project's output to verygist. Publishing guide: https://your-server/for-agents.md
 ```
 
 CLI examples (`login` requires OIDC):
 
 ```bash
-artifact-site login --base https://your-server        # one-time device sign-in
-artifact-site publish dist/ --title "Q3 dashboard"    # publish and return links
-artifact-site find "quota"                           # search by content
-artifact-site read YOUR_SITE_SLUG                    # replace with a site slug to read its text
+verygist login --base https://your-server        # one-time device sign-in
+verygist publish dist/ --title "Q3 dashboard"    # publish and return links
+verygist find "quota"                            # search by content
+verygist read YOUR_SITE_SLUG                     # replace with a site slug to read its text
 ```
 
 <details>
@@ -199,20 +187,17 @@ make dev          # start a disposable Postgres and the development server
 npm test          # unit tests, no external services needed
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process, DCO sign-off and CI requirements. Report bugs and ideas in [issues](https://github.com/lexmount/artifact-site/issues); ask questions in [discussions](https://github.com/lexmount/artifact-site/discussions).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process, DCO sign-off and CI requirements. Report bugs and ideas in [issues](https://github.com/eastdogzhou/verygist/issues); ask questions in [discussions](https://github.com/eastdogzhou/verygist/discussions).
 
-If artifact-site is useful to you, a ⭐ helps others find it. Using it with your team? Say hi in [Discussions](https://github.com/lexmount/artifact-site/discussions) — we’d love to list you.
+If verygist is useful to you, a ⭐ helps others find it. Using it with your team? Say hi in [Discussions](https://github.com/eastdogzhou/verygist/discussions) — we’d love to list you.
 
 ## License
 
-Licensed under either of
+Licensed under the Apache License, Version 2.0 ([LICENSE](LICENSE)).
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-- MIT license ([LICENSE-MIT](LICENSE-MIT))
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you shall be licensed under Apache-2.0, without any additional terms or conditions.
 
-at your option. Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you shall be dual-licensed as above, without any additional terms or conditions.
-
-© 2025–2026 LexMount. Third-party components are listed in [NOTICE](NOTICE).
+© 2026 Victor Zhou. Based on [artifact-site](https://github.com/lexmount/artifact-site) (© 2025–2026 LexMount, Apache-2.0). Third-party components and attribution notices are listed in [NOTICE](NOTICE).
 
 ### File packages
 

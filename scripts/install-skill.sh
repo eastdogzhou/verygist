@@ -39,10 +39,10 @@ if [ -z "$destination" ]; then
     agent=$candidate
   fi
   case "$agent" in
-    codex) destination="$codex_root/skills/artifact-site" ;;
-    claude-code) destination="$claude_root/skills/artifact-site" ;;
-    cursor) destination="$cursor_root/skills/artifact-site" ;;
-    opencode) destination="$opencode_root/skills/artifact-site" ;;
+    codex) destination="$codex_root/skills/verygist" ;;
+    claude-code) destination="$claude_root/skills/verygist" ;;
+    cursor) destination="$cursor_root/skills/verygist" ;;
+    opencode) destination="$opencode_root/skills/verygist" ;;
     *) usage >&2; fail 'Choose the current agent with --agent codex|claude-code|cursor|opencode, or supply --dir' ;;
   esac
 fi
@@ -55,8 +55,8 @@ if command -v sha256sum >/dev/null 2>&1; then
 elif command -v shasum >/dev/null 2>&1; then
   checksum() { shasum -a 256 "$1" | awk '{print $1}'; }
 else fail 'sha256sum or shasum is required'; fi
-releases=https://github.com/lexmount/artifact-site/releases
-work=$(mktemp -d "${TMPDIR:-/tmp}/artifact-site-install.XXXXXXXX")
+releases=https://github.com/eastdogzhou/verygist/releases
+work=$(mktemp -d "${TMPDIR:-/tmp}/verygist-install.XXXXXXXX")
 staging=
 backup=
 locked=
@@ -127,7 +127,7 @@ parent=$(dirname "$destination")
 mkdir -p "$parent"
 mkdir "$destination.install-lock" 2>/dev/null || fail "Another installation is active; inspect $destination.install-lock"
 locked="$destination.install-lock"
-staging=$(mktemp -d "$parent/.artifact-site-stage.XXXXXXXX")
+staging=$(mktemp -d "$parent/.verygist-stage.XXXXXXXX")
 while IFS="$(printf '\t')" read -r kind hash file || [ -n "$kind" ]; do
   [ "$kind" = file ] || continue
   mkdir -p "$staging/$(dirname "$file")"

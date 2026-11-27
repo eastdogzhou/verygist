@@ -26,7 +26,7 @@ cli
 
 # Docker meta itself.
 Dockerfile
-Dockerfile.artifact-site
+Dockerfile.verygist
 .dockerignore
 docker-compose.yml
 

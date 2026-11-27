@@ -1,8 +1,8 @@
-# Publishing artifacts to artifact-site
+# Publishing artifacts to verygist
 
 Help the user host an artifact and collaborate around it through a `/s/<slug>` link. The user may have existing work, an idea, or only this copied prompt. **There is no build step** — the artifact is uploaded as is and served as is; the platform does not rewrite your code.
 
-**Base URL**: written as `$BASE` below. The default is `https://artifact-site.example.com` (the platform rewrites it to its own address when it serves this file; if you still see example.com, this file did not come from the platform — ask the user for the address). If the user explicitly gives another address, use the user's. Strip the trailing `/` before calling the API or building share links, to avoid double slashes.
+**Base URL**: written as `$BASE` below. The default is `https://verygist.example.com` (the platform rewrites it to its own address when it serves this file; if you still see example.com, this file did not come from the platform — ask the user for the address). If the user explicitly gives another address, use the user's. Strip the trailing `/` before calling the API or building share links, to avoid double slashes.
 
 ## Start with the user's intent
 
@@ -36,7 +36,7 @@ Creating an artifact does not authorize sharing it. Web, CLI and MCP default to 
 | Separate customer review / password / expiry | Explicit advanced share; its comments stay isolated |
 | Stop all external sharing | Set private, list independent shares and revoke the applicable links too |
 
-MCP: `artifact_site_publish` no longer auto-shares. Use `artifact_site_get_visibility` and `artifact_site_set_visibility`. CLI: `artifact-site visibility <slug> [private|unlisted|public]`. HTTP: `GET/PUT /api/sites/<slug>/sharing`, body `{"visibility":"unlisted"}` for ordinary sharing. Only sharing managers may change access.
+MCP: `artifact_site_publish` no longer auto-shares. Use `artifact_site_get_visibility` and `artifact_site_set_visibility`. CLI: `verygist visibility <slug> [private|unlisted|public]`. HTTP: `GET/PUT /api/sites/<slug>/sharing`, body `{"visibility":"unlisted"}` for ordinary sharing. Only sharing managers may change access.
 
 If creation succeeds but changing access fails, report the existing artifact and retry the state change; never publish a duplicate. Updating content preserves access. Copying a URL never changes access. `unlisted` works are absent from unrelated users' searches and Explore; owners and authorized collaborators can still find their work. Knowing or opening a share link does not make its private artifact discoverable.
 

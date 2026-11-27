@@ -30,7 +30,7 @@ All four "database × files" combinations are valid. **Postgres is the only meta
 ## First deployment
 
 ```bash
-git clone https://github.com/lexmount/artifact-site.git && cd artifact-site
+git clone https://github.com/eastdogzhou/verygist.git && cd verygist
 cp .env.example .env
 ${EDITOR:-vi} .env    # at minimum: ARTIFACT_PUBLIC_URL, ARTIFACT_CREATE_POLICY (an empty database password is generated automatically)
 make doctor           # see what it complains about
@@ -47,13 +47,13 @@ The three decisions that matter most in `.env`:
 
 ## Where the image comes from
 
-`make up` needs the image `ARTIFACT_IMAGE` (default `artifact-site:local`) to already exist on this machine. Three ways:
+`make up` needs the image `ARTIFACT_IMAGE` (default `verygist:local`) to already exist on this machine. Three ways:
 
 | Situation | What to do |
 | --- | --- |
 | The server can reach Docker Hub and npm | `make build` (build arguments come from `NODE_IMAGE` / `NPM_REGISTRY` in .env and can point at a mirror) |
 | The server's outbound network is unreliable (common in mainland China) | `make image` on a dev machine (linux/amd64 by default) → copy `dist/*.tar.gz` to the server → `make load FILE=…` |
-| You have an image registry | `ARTIFACT_IMAGE=registry.example.com/artifact-site:1.2.3` in `.env` → `make pull` |
+| You have an image registry | `ARTIFACT_IMAGE=registry.example.com/verygist:1.2.3` in `.env` → `make pull` |
 
 `make image` requires the dev machine's Docker to be able to build amd64 (Docker Desktop / colima can by default).
 
@@ -201,7 +201,7 @@ Then upload an HTML file in the browser (logging in first, or carrying a token, 
 
 `make upgradecn` switches only Debian package downloads during the build; GitHub, Node image
 and npm downloads keep their existing configuration. It preserves APT signature verification
-and the `.env` subpath settings, including `/artifact-site`, without patching deployment files.
+and the `.env` subpath settings, including `/verygist`, without patching deployment files.
 Mirrored security updates may lag behind the official source. `make upgrade` keeps the default sources.
 
 If the server cannot build the image, upgrading is: `make image` on the dev machine → copy the bundle → `make load FILE=…` → `make up`. The image name for that version must match `ARTIFACT_IMAGE` in `.env`.
@@ -531,33 +531,33 @@ Authenticated visitors who comment or explicitly follow using a verified share l
 ## Domain and subpath migration
 
 Each image runs one standalone Next.js process at one canonical address. Root deployments
-remain the default. To deploy at `https://new.example.net/artifact-site`, build the path into
+remain the default. To deploy at `https://new.example.net/verygist`, build the path into
 the image and set its complete public address at runtime:
 
 ```sh
-docker build --build-arg ARTIFACT_BASE_PATH=/artifact-site -t artifact-site:subpath .
+docker build --build-arg ARTIFACT_BASE_PATH=/verygist -t verygist:subpath .
 ```
 
 ```dotenv
-ARTIFACT_PUBLIC_URL=https://new.example.net/artifact-site
-ARTIFACT_BASE_PATH=/artifact-site
+ARTIFACT_PUBLIC_URL=https://new.example.net/verygist
+ARTIFACT_BASE_PATH=/verygist
 ```
 
 `make build` and `make image` pass `ARTIFACT_BASE_PATH` from `.env` as a build argument.
 It is **not a runtime switch**: setting it on an already-built root image cannot add a prefix.
-For platforms without working build-argument support, select `Dockerfile.artifact-site`
+For platforms without working build-argument support, select `Dockerfile.verygist`
 as the Dockerfile (keep the repository root as the build context). It fixes the compiled
-path at `/artifact-site` without requiring any build arguments:
+path at `/verygist` without requiring any build arguments:
 
 ```sh
-docker build -f Dockerfile.artifact-site -t artifact-site:subpath .
+docker build -f Dockerfile.verygist -t verygist:subpath .
 ```
 
-Set runtime `ARTIFACT_PUBLIC_URL=https://new.example.net/artifact-site`, then build and
+Set runtime `ARTIFACT_PUBLIC_URL=https://new.example.net/verygist`, then build and
 deploy the new image. The normal `Dockerfile` still defaults to the root path; other
 components can keep using it. For a different prefix, build and publish an image with
 the normal Dockerfile and the appropriate build argument.
-Local development uses `ARTIFACT_BASE_PATH=/artifact-site npm run dev`.
+Local development uses `ARTIFACT_BASE_PATH=/verygist npm run dev`.
 The server refuses to start if the public URL's path does not match its compiled path.
 The image health check automatically uses the compiled path plus `/api/auth/me`.
 
@@ -566,7 +566,7 @@ prefixes are slash-separated ASCII letters, digits, `_` and `-`, with no trailin
 The first prefix segment must not reuse an application route or asset directory (for example
 `/api`, `/s`, `/oauth`, `/me`, `/v`, `/brand`, `/vendor` or `/_next`), including nested prefixes
 such as `/api/sites`. Build, startup and `make doctor` reject these ambiguous mounts. The full
-reserved list is in `config/reserved-base-paths.json`; `/artifact-site` is supported.
+reserved list is in `config/reserved-base-paths.json`; `/verygist` is supported.
 A public address must have no credentials, query or fragment. All generated links, callbacks,
 agent instructions, OAuth issuer and MCP resource use this single address, regardless of the
 incoming host. No domain allowlist, second app process or internal routing proxy is needed.
@@ -577,8 +577,8 @@ Configure these at the HTTP gateway, not in DNS:
 
 | Incoming address | Gateway action |
 | --- | --- |
-| `https://new.example.net/` (exact root only) | 302 to `https://new.example.net/artifact-site/`, preserving query |
-| `/artifact-site` and `/artifact-site/*` on the new host | Forward unchanged to app port 4300 |
+| `https://new.example.net/` (exact root only) | 302 to `https://new.example.net/verygist/`, preserving query |
+| `/verygist` and `/verygist/*` on the new host | Forward unchanged to app port 4300 |
 | Old host's browser pages | 302 to the new base plus original path and query |
 | Old API, MCP, OAuth and login callback routes | Retire; clients must change their configured address |
 
@@ -599,9 +599,9 @@ Every deployment serves three English documents without authentication:
 | `/for-agents.md` | Complete, versioned publishing and runtime contract |
 
 The application substitutes its complete public address into these documents, including the
-compiled prefix. For example, `ARTIFACT_PUBLIC_URL=https://new.example.net/artifact-site`
-serves them at `/artifact-site/llms.txt`, `/artifact-site/AGENTS.md` and
-`/artifact-site/for-agents.md`. Keep these exact document routes outside gateway sign-in
+compiled prefix. For example, `ARTIFACT_PUBLIC_URL=https://new.example.net/verygist`
+serves them at `/verygist/llms.txt`, `/verygist/AGENTS.md` and
+`/verygist/for-agents.md`. Keep these exact document routes outside gateway sign-in
 requirements; both GET and HEAD must work without cookies or credentials. They do not grant
 access to private artifacts or management APIs.
 
@@ -611,19 +611,19 @@ already serves these paths and needs no aliases:
 
 | Incoming path | GET/HEAD redirect target (302) |
 | --- | --- |
-| `/AGENTS.md` | `https://new.example.net/artifact-site/AGENTS.md` |
-| `/llms.txt` | `https://new.example.net/artifact-site/llms.txt` |
+| `/AGENTS.md` | `https://new.example.net/verygist/AGENTS.md` |
+| `/llms.txt` | `https://new.example.net/verygist/llms.txt` |
 
 For Nginx, add the following to the same server block as the existing application proxy:
 
 ```nginx
 location = /AGENTS.md {
     if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-    return 302 https://new.example.net/artifact-site/AGENTS.md;
+    return 302 https://new.example.net/verygist/AGENTS.md;
 }
 location = /llms.txt {
     if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-    return 302 https://new.example.net/artifact-site/llms.txt;
+    return 302 https://new.example.net/verygist/llms.txt;
 }
 ```
 
@@ -634,7 +634,7 @@ X-Forwarded-Proto; preserve these response headers and overwrite client-supplied
 headers at the gateway. Verify the actual gateway after deployment:
 
 ```sh
-BASE=https://new.example.net/artifact-site
+BASE=https://new.example.net/verygist
 curl -fsS "$BASE/llms.txt"
 curl -fsSI "$BASE/AGENTS.md"
 curl -fsSL https://new.example.net/AGENTS.md
@@ -647,19 +647,19 @@ Standard OAuth discovery also needs four **exact path rewrites** on the new host
 
 | Public path | Path forwarded to the app |
 | --- | --- |
-| `/.well-known/oauth-authorization-server/artifact-site` | `/artifact-site/.well-known/oauth-authorization-server` |
-| `/.well-known/openid-configuration/artifact-site` | `/artifact-site/.well-known/openid-configuration` |
-| `/.well-known/oauth-protected-resource/artifact-site` | `/artifact-site/.well-known/oauth-protected-resource` |
-| `/.well-known/oauth-protected-resource/artifact-site/mcp` | `/artifact-site/.well-known/oauth-protected-resource/mcp` |
+| `/.well-known/oauth-authorization-server/verygist` | `/verygist/.well-known/oauth-authorization-server` |
+| `/.well-known/openid-configuration/verygist` | `/verygist/.well-known/openid-configuration` |
+| `/.well-known/oauth-protected-resource/verygist` | `/verygist/.well-known/oauth-protected-resource` |
+| `/.well-known/oauth-protected-resource/verygist/mcp` | `/verygist/.well-known/oauth-protected-resource/mcp` |
 
 These return JSON directly, without a 302. Forwarding the original discovery path unchanged
-is insufficient: the Next app is mounted under `/artifact-site`. Reserve only these exact
+is insufficient: the Next app is mounted under `/verygist`. Reserve only these exact
 routes; the app does not need the entire host root or all `/.well-known` paths.
 For example, an Nginx gateway can implement one discovery mapping as:
 
 ```nginx
-location = /.well-known/oauth-authorization-server/artifact-site {
-    proxy_pass http://app:4300/artifact-site/.well-known/oauth-authorization-server;
+location = /.well-known/oauth-authorization-server/verygist {
+    proxy_pass http://app:4300/verygist/.well-known/oauth-authorization-server;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Forwarded-For $remote_addr;
@@ -679,7 +679,7 @@ and auth routes. Adjust trusted-proxy handling if there is another load balancer
    S3 bucket, or transfer/reattach its local volume, stopping old writes during the handoff.
    A new empty local volume cannot serve existing uploads. Other independent deployments
    need no changes. Old-address redirects belong at the gateway (or a redirect-only component).
-2. Register `https://new.example.net/artifact-site/api/auth/callback` with the existing IdP
+2. Register `https://new.example.net/verygist/api/auth/callback` with the existing IdP
    client (or append the configured `ARTIFACT_OIDC_REDIRECT_PATH`). Preserve the IdP identity
    configuration so existing accounts and permissions remain the same.
 3. Deploy the matching image and gateway routes. Verify browser navigation/API paths,
@@ -698,9 +698,9 @@ transferred to the new issuer, and anonymous ownership/cookies are not migrated.
 same origin; uploaded content stays in its sandbox. Changing the path requires an image rebuild;
 changing only the hostname does not. There is no schema migration or extra application process.
 
-CI tests the default root image separately from a `/artifact-site` image. The subpath acceptance
+CI tests the default root image separately from a `/verygist` image. The subpath acceptance
 suite uses a disposable test gateway, Postgres, signed mock IdP, Chrome and a real MCP SDK client;
-run it locally with `E2E_CHROME=/path/to/chrome node scripts/test-subpath.mjs artifact-site:subpath`.
+run it locally with `E2E_CHROME=/path/to/chrome node scripts/test-subpath.mjs verygist:subpath`.
 The test gateway is not shipped in the runtime image. Verify the real gateway's redirects,
 rewrites, TLS and IdP registration again before a production cutover.
 

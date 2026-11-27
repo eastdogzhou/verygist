@@ -1,11 +1,11 @@
-# artifact-site CLI
+# verygist CLI
 
 Publish, update, search, read, share, export and manage sites from a terminal. This client targets the public
-[lexmount/artifact-site](https://github.com/lexmount/artifact-site) HTTP API documented at `/for-agents.md` and stores personal credentials per server in
-`~/.config/artifact-site/tokens/<host>`.
+[eastdogzhou/verygist](https://github.com/eastdogzhou/verygist) HTTP API documented at `/for-agents.md` and stores personal credentials per server in
+`~/.config/verygist/tokens/<host>`.
 
 Remote MCP offers the same artifact operations directly from the platform, without installing
-this binary (`artifact-site mcp` also serves them locally over stdio, see [Local MCP](#local-mcp-stdio)). Clients that implement MCP authorization (ChatGPT, Claude) sign in through the
+this binary (`verygist mcp` also serves them locally over stdio, see [Local MCP](#local-mcp-stdio)). Clients that implement MCP authorization (ChatGPT, Claude) sign in through the
 server's own OAuth consent page; others configure its URL and a Bearer credential; see
 [MCP setup](../docs/MCP.md).
 
@@ -14,14 +14,14 @@ The deployment's `/for-agents#cli` and `/for-agents#mcp` pages provide copyable 
 ## Install
 
 ```bash
-npm install -g @artifact-site/cli        # Node 24+
-artifact-site login --base https://your-artifact-site.example
+npm install -g @verygist/cli        # Node 24+
+verygist login --base https://your-verygist.example
 ```
 
 If the global install fails with `EACCES`, use a user-writable prefix instead:
 
 ```bash
-npm_config_prefix="$HOME/.local" npm install -g @artifact-site/cli
+npm_config_prefix="$HOME/.local" npm install -g @verygist/cli
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
@@ -52,10 +52,10 @@ JSON compatibility: `whoami --json` now returns `tokenStatus: "unidentified"` (p
 Node 24+ is required. These commands do not need an account token:
 
 ```bash
-artifact-site skill install
-artifact-site skill check
-artifact-site skill update
-artifact-site skill docs --topic publish,runtime --base https://your-server
+verygist skill install
+verygist skill check
+verygist skill update
+verygist skill docs --topic publish,runtime --base https://your-server
 ```
 
 The installer detects the running Codex, Claude Code or Cursor session, falling back to a single
@@ -83,12 +83,12 @@ Every call includes the verified supplements so a fresh task cannot miss notes c
 Use `--dir` to select another installed reference tree. Cache keys include the full server URL
 and mount. Missing legacy manifests fall back to `/for-agents.md`; failures never silently use
 stale data. These commands return reference data, which the agent must read before continuing.
-The unqualified `artifact-site skill --base URL` still prints the deployment's entry guide.
+The unqualified `verygist skill --base URL` still prints the deployment's entry guide.
 
 ## Commands
 
 A generated slug may begin with `-`. Put options before `--` and positional arguments after
-it when passing such identifiers, for example `artifact-site --json read -- -YOUR_SLUG`.
+it when passing such identifiers, for example `verygist --json read -- -YOUR_SLUG`.
 
 | Command | What it does |
 | --- | --- |
@@ -121,9 +121,9 @@ not establish login state.
 File a newly published or existing artifact with:
 
 ```bash
-artifact-site folders list --json
-artifact-site move --folder fld_EXAMPLE -- YOUR_SLUG
-artifact-site move --unfiled -- YOUR_SLUG
+verygist folders list --json
+verygist move --folder fld_EXAMPLE -- YOUR_SLUG
+verygist move --unfiled -- YOUR_SLUG
 ```
 
 Reuse a saved folder ID on the same server/account. Unknown or inaccessible targets fail explicitly.
@@ -148,9 +148,9 @@ hidden files. Known OS metadata is filtered; symlinks and special entries are no
 Archives retain their original bytes regardless of directory-walk filtering.
 
 ```bash
-artifact-site publish dist/ --title "Q3 dashboard"        # → prints the private site URL and access state
-artifact-site export k4wey6sCyFcm -o source.zip              # → version ver_… to build on
-artifact-site update k4wey6sCyFcm dist/ --expected-version ver_…
+verygist publish dist/ --title "Q3 dashboard"        # → prints the private site URL and access state
+verygist export k4wey6sCyFcm -o source.zip              # → version ver_… to build on
+verygist update k4wey6sCyFcm dist/ --expected-version ver_…
 ```
 
 ## Remote MCP
@@ -163,19 +163,19 @@ on your deployment to create a personal token and copy the remote configuration.
 
 ## Local MCP (stdio)
 
-For clients and directories that only start local MCP servers, `artifact-site mcp` runs one over
+For clients and directories that only start local MCP servers, `verygist mcp` runs one over
 stdio. It implements no tools itself: every request is forwarded to your server's `/mcp` with this
 CLI's credential, and tool names, schemas, results and server instructions come back unchanged.
 
 ```bash
-artifact-site mcp [--base <url>]
-npx -y @artifact-site/cli mcp
+verygist mcp [--base <url>]
+npx -y @verygist/cli mcp
 ```
 
 The server address and token are resolved like every other command: `--base` >
 `ARTIFACT_SITE_URL` > the address saved by `login`; `ARTIFACT_SITE_TOKEN` >
-`~/.config/artifact-site/tokens/<host>`. Create a personal token at `/for-agents#mcp` on your
-deployment, or run `artifact-site login` once on this machine.
+`~/.config/verygist/tokens/<host>`. Create a personal token at `/for-agents#mcp` on your
+deployment, or run `verygist login` once on this machine.
 
 Without an address or token the server still starts and lists its bundled tools (a copy bundled with
 the package); each call then returns a tool error explaining how to sign in. A rejected token
@@ -187,11 +187,11 @@ Claude Desktop (`claude_desktop_config.json`) and Cursor (`~/.cursor/mcp.json`):
 ```json
 {
   "mcpServers": {
-    "artifact-site": {
+    "verygist": {
       "command": "npx",
-      "args": ["-y", "@artifact-site/cli", "mcp"],
+      "args": ["-y", "@verygist/cli", "mcp"],
       "env": {
-        "ARTIFACT_SITE_URL": "https://artifact-site.example.com",
+        "ARTIFACT_SITE_URL": "https://verygist.example.com",
         "ARTIFACT_SITE_TOKEN": "ahp_..."
       }
     }
@@ -229,11 +229,11 @@ read permissions. Public sharing creates a reader URL without changing site visi
 ## Official versions
 
 ```sh
-artifact-site publish report.pdf --official
-artifact-site update SLUG report.pdf --expected-version BASELINE --official
-artifact-site official set SLUG VERSION_ID
-artifact-site official clear SLUG
-artifact-site info SLUG
+verygist publish report.pdf --official
+verygist update SLUG report.pdf --expected-version BASELINE --official
+verygist official set SLUG VERSION_ID
+verygist official clear SLUG
+verygist info SLUG
 ```
 
 There is at most one official version. Designating a current or historical version replaces
@@ -244,7 +244,7 @@ and refuse concurrent changes. `info` and `--json` include official version meta
 
 ## Recoverable publishing
 
-`artifact-site publish ./report --share none` accepts an HTML file, a directory or a ZIP.
+`verygist publish ./report --share none` accepts an HTML file, a directory or a ZIP.
 On legacy servers, large ZIPs are extracted into a private temporary directory and uploaded file by file. Extraction
 rejects unsafe paths, duplicates and expanded content over the deployment limits advertised by
 `GET /api/auth/me` (`uploadLimits`). Older servers fall back to 300 MiB / 250 MiB per file /
@@ -276,14 +276,14 @@ Cached publication results are checked against the server before reuse. If the a
 ## Revise an artifact from feedback
 
 ```bash
-artifact-site comments list SLUG --status open --json
-artifact-site comments list SLUG --aggregate --all-versions --json
-artifact-site comments context SLUG THREAD --json
-artifact-site comments read SLUG THREAD --json
-artifact-site comments read SLUG THREAD --cursor CURSOR --limit 30 --json
-artifact-site read SLUG --version-id ORIGINAL --file index.html --json
-artifact-site export SLUG --version-id BASELINE --out source.zip --json
-artifact-site update SLUG ./output --expected-version BASELINE --operation-key feedback-fix-001 --json
+verygist comments list SLUG --status open --json
+verygist comments list SLUG --aggregate --all-versions --json
+verygist comments context SLUG THREAD --json
+verygist comments read SLUG THREAD --json
+verygist comments read SLUG THREAD --cursor CURSOR --limit 30 --json
+verygist read SLUG --version-id ORIGINAL --file index.html --json
+verygist export SLUG --version-id BASELINE --out source.zip --json
+verygist update SLUG ./output --expected-version BASELINE --operation-key feedback-fix-001 --json
 ```
 
 Comments commands return JSON (pretty-printed without `--json`). Lists default to the current
@@ -302,7 +302,7 @@ fixed-version shares continue to show their selected version.
 
 ### Main-link access
 
-`artifact-site visibility <slug>` reads access; append `private`, `unlisted` or `public` to change it. `unlisted` opens the same main link without exposing the work to unrelated users through discovery. `public` additionally enables public discovery. Changing to private does not revoke independent links. Ordinary sharing uses this command; `share` creates an advanced isolated discussion. Creation and copying alone never authorize sharing.
+`verygist visibility <slug>` reads access; append `private`, `unlisted` or `public` to change it. `unlisted` opens the same main link without exposing the work to unrelated users through discovery. `public` additionally enables public discovery. Changing to private does not revoke independent links. Ordinary sharing uses this command; `share` creates an advanced isolated discussion. Creation and copying alone never authorize sharing.
 
 ### Directory-first file packages
 

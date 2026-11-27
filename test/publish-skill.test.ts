@@ -13,7 +13,7 @@ describe("publish skill source", () => {
   it("is byte-for-byte the installed SKILL.md content", () => {
     const onDisk = readFileSync(path.join(process.cwd(), "src/content/publish-skill.md"), "utf8");
     expect(getSkillMarkdown()).toBe(onDisk);
-    expect(onDisk).toContain("name: publish-to-artifact-site"); // frontmatter is preserved
+    expect(onDisk).toContain("name: publish-to-verygist"); // frontmatter is preserved
   });
 
   // The rewrite is a plain find-and-replace, so if the committed markdown ever spells its address
@@ -25,10 +25,10 @@ describe("publish skill source", () => {
 
   it("parseSkill splits frontmatter from body", () => {
     const { meta, body } = parseSkill(DEFAULT_BASE);
-    expect(meta.name).toBe("publish-to-artifact-site");
+    expect(meta.name).toBe("publish-to-verygist");
     expect(meta.description).toBeTruthy();
-    expect(meta.description).toContain("artifact-site");
-    expect(body.startsWith("# Publishing artifacts to artifact-site")).toBe(true);
+    expect(meta.description).toContain("verygist");
+    expect(body.startsWith("# Publishing artifacts to verygist")).toBe(true);
     expect(body).not.toContain("---\nname:"); // body must not carry the frontmatter
   });
 
@@ -45,7 +45,7 @@ describe("base URL rewriting", () => {
     expect(out).not.toContain(DEFAULT_BASE);
     expect(out).toContain("https://sites.acme.internal");
     // Only the host changes — the document is otherwise untouched, frontmatter included.
-    expect(out.startsWith("---\nname: publish-to-artifact-site")).toBe(true);
+    expect(out.startsWith("---\nname: publish-to-verygist")).toBe(true);
     expect(out.split("https://sites.acme.internal").length)
       .toBe(getSkillMarkdown().split(DEFAULT_BASE).length);
   });
@@ -103,7 +103,7 @@ describe("GET /for-agents.md", () => {
     expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
     expect(res.headers.get("vary")).toBe("Host, X-Forwarded-Proto");
     const text = await res.text();
-    expect(text.startsWith("---\nname: publish-to-artifact-site")).toBe(true); // installable as-is
+    expect(text.startsWith("---\nname: publish-to-verygist")).toBe(true); // installable as-is
     expect(text).toContain("https://sites.acme.internal");
     expect(text).not.toContain(DEFAULT_BASE);
   });
@@ -136,8 +136,8 @@ describe("skill version — the staleness check", () => {
     expect(getSkillMarkdown()).not.toContain("skill_version:");
     for (const base of [DEFAULT_BASE, "https://sites.acme.internal"]) {
       const served = getSkillForBase(base);
-      expect(served).toMatch(new RegExp(`^---\\nname: publish-to-artifact-site\\nskill_version: ${getSkillVersion()}\\n`));
-      expect(parseSkill(base).meta.name).toBe("publish-to-artifact-site"); // the parser still finds its keys
+      expect(served).toMatch(new RegExp(`^---\\nname: publish-to-verygist\\nskill_version: ${getSkillVersion()}\\n`));
+      expect(parseSkill(base).meta.name).toBe("publish-to-verygist"); // the parser still finds its keys
     }
   });
   it("/for-agents.md and every API JSON answer carry the same header, and the guide tells agents to compare them", async () => {

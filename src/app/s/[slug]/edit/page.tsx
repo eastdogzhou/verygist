@@ -93,9 +93,9 @@ async function contextFor(slug: string, sp: EditSearchParams = {}) {
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<EditSearchParams> }): Promise<Metadata> {
   const { slug } = await params;
   const [context, t] = await Promise.all([contextFor(slug, await searchParams), getT()]);
-  const title = !context ? t("Site not found — artifact-site")
-    : context.allowed ? t("Edit {title} — artifact-site", { title: context.presentation.title })
-    : t("Access denied — artifact-site");
+  const title = !context ? t("Site not found — verygist")
+    : context.allowed ? t("Edit {title} — verygist", { title: context.presentation.title })
+    : t("Access denied — verygist");
   return { title, description: null, robots: { index: false, follow: false } };
 }
 

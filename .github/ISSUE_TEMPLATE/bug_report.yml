@@ -10,8 +10,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: Image tag, git commit, or `npm ls` line for `@artifact-site/cli`
-      placeholder: ghcr.io/lexmount/artifact-site:0.4.0
+      description: Image tag, git commit, or `npm ls` line for `@verygist/cli`
+      placeholder: ghcr.io/eastdogzhou/verygist:0.6.1
     validations:
       required: true
   - type: dropdown
@@ -35,7 +35,7 @@ body:
       label: Steps to reproduce
       description: What you did, what you expected, what happened. For uploads, the artifact's shape (single html / directory / zip / document) and size matter.
       placeholder: |
-        1. artifact-site publish dist/
+        1. verygist publish dist/
         2. open the share link
         3. blank page; console shows …
     validations:

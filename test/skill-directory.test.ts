@@ -50,13 +50,13 @@ describe("npm and shell skill destination selection", () => {
   ])("uses the current %s session even when several clients are installed", async (key, value, directory) => {
     for (const config of [".codex", ".claude", ".cursor", ".config/opencode"]) await mkdir(path.join(home.directory, config), { recursive: true });
     set(key, value);
-    await target(path.join(home.directory, directory, "skills/artifact-site"));
+    await target(path.join(home.directory, directory, "skills/verygist"));
     expect(await readdir(path.join(home.directory, directory))).toEqual([]);
   });
 
   it.each([".codex", ".claude", ".cursor", ".config/opencode"])("uses the sole installed client at %s without session markers", async directory => {
     await mkdir(path.join(home.directory, directory), { recursive: true });
-    await target(path.join(home.directory, directory, "skills/artifact-site"));
+    await target(path.join(home.directory, directory, "skills/verygist"));
   });
 
   it.each([
@@ -68,13 +68,13 @@ describe("npm and shell skill destination selection", () => {
     set(key, config);
     if (marker) set(marker, value);
     else await mkdir(path.join(config, suffix), { recursive: true });
-    await target(path.join(config, suffix, "skills/artifact-site"));
+    await target(path.join(config, suffix, "skills/verygist"));
   });
 
   it("keeps explicit overrides and rejects unknown agents", async () => {
     set("CODEX_THREAD_ID", "session");
     set("CLAUDECODE", "1");
-    await target(path.join(home.directory, ".cursor/skills/artifact-site"), "cursor");
+    await target(path.join(home.directory, ".cursor/skills/verygist"), "cursor");
     await target(path.join(root, "explicit destination"), undefined, path.join(root, "explicit destination"));
     expect(() => skillDirectory("constructor")).toThrow(/Choose the current agent/);
     await expect(shell("--agent", "constructor")).rejects.toThrow(/Choose the current agent/);
@@ -92,7 +92,7 @@ describe("npm and shell skill destination selection", () => {
 
   it("preserves an unmanaged installation rather than choosing another client", async () => {
     set("CODEX_THREAD_ID", "session");
-    const destination = path.join(home.directory, ".codex/skills/artifact-site");
+    const destination = path.join(home.directory, ".codex/skills/verygist");
     await mkdir(destination, { recursive: true });
     await writeFile(path.join(destination, "SKILL.md"), "my local skill");
     expect(skillDirectory()).toBe(destination);

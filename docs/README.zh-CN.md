@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/artifact-site-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/artifact-site-banner.png">
-    <img src="assets/artifact-site-banner.png" alt="artifact-site：给 AI 生成的网页和文档一个集中管理、分享和持续更新的地方，部署在你自己的服务器上。开源、自托管、适配 agent。" width="1000">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/verygist-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/verygist-banner.png">
+    <img src="assets/verygist-banner.png" alt="verygist：给 AI 生成的网页和文档一个集中管理、分享和持续更新的地方，部署在你自己的服务器上。开源、自托管、适配 agent。" width="1000">
   </picture>
 </p>
 
-<h1 align="center">artifact-site</h1>
+<h1 align="center">verygist（非常吉思特）</h1>
 
 <p align="center">
   <a href="../README.md">English</a> |
@@ -18,30 +18,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml"><img src="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#协议"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg" alt="协议：Apache-2.0 OR MIT"></a>
+  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="#协议"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="协议：Apache-2.0"></a>
   <a href="../.nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
   <a href="../ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="路线图"></a>
-  <a href="https://www.npmjs.com/package/@artifact-site/cli"><img src="https://img.shields.io/npm/v/@artifact-site/cli" alt="npm"></a>
-  <a href="https://github.com/lexmount/artifact-site/releases/latest"><img src="https://img.shields.io/github/v/release/lexmount/artifact-site" alt="GitHub Release"></a>
+  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
+  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
 </p>
 
 <p align="center"><sub>本文档与 <a href="../README.md">英文版</a> 同步维护；如有出入，以英文版为准。</sub></p>
 
 现在有太多 AI Agent 可以选择，产物却散落在电脑、聊天记录和各个平台的云端，难以统一管理、分享和回顾。
 
-**artifact-site 是个人/团队自托管的作品空间，类似 Claude Artifacts 或 OpenAI Sites。** 你的各种 Agent 负责创作，artifact-site 负责集中管理：把网页和文档变成链接，方便分享、评论反馈、控制访问和保留版本；你原有的Agent 也能通过 CLI 或 MCP 继续编辑、发布、检索和更新作品。
+**verygist（非常吉思特）是个人/团队自托管的作品空间，类似 Claude Artifacts 或 OpenAI Sites。** 你的各种 Agent 负责创作，verygist 负责集中管理：把网页和文档变成链接，方便分享、评论反馈、控制访问和保留版本；你原有的 Agent 也能通过 CLI 或 MCP 继续编辑、发布、检索和更新作品。
 
-你可以自行部署 artifact-site，也可以直接使用由 Lexmount 托管的云端版。
-
-> **[使用云端版](https://yours.lexmount.com/artifact-site)** — 由 Lexmount 托管，无需自行部署。拖入文件即可发布并获取分享链接。你可以免登录上传，也可以**使用 Google 或 GitHub 登录**，长期保留作品、用文件夹整理，并控制谁能打开每个链接。
->
-> 匿名发布的内容会在几天后过期。
-
-<p align="center"><img src="assets/demo.zh-CN.gif" alt="把一个 HTML 仪表盘拖进 artifact-site：几秒后变成链接，在沙箱里渲染，分享面板一键复制链接" width="820"></p>
-<p align="center"><sub><b>拖进来，拿链接，分享出去。</b>在线查看刚发布的作品，通过分享设置决定谁能打开。</sub></p>
-
-## 为什么使用 artifact-site
+## 为什么使用 verygist
 
 - **把作品集中起来。** 用文件夹整理网页和文档，通过全文搜索找回内容，中文也能搜。团队成员和 agent 都能找到自己有权访问的作品。
 - **拖进来，就能分享。** 上传 HTML、构建目录、ZIP 或文档，获得一个链接；大站点支持分块上传。可以分享给任何人、登录用户、指定的人，或持有访问码的人。
@@ -50,16 +41,16 @@
 
 ## 与托管产品的比较
 
-| 团队关注点 | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites（OpenAI） | artifact-site |
+| 团队关注点 | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites（OpenAI） | verygist |
 | --- | --- | --- | --- |
 | 托管位置 | Anthropic 托管 | OpenAI 托管 | **自己的服务器**，文件存于本地或 S3 兼容存储 |
 | 发布方式 | 通过 Claude / Claude Code | 通过 ChatGPT Sites | **任意工具**，通过文件上传、CLI 或远程 MCP 接入 |
 | 主要内容 | 交互式作品 | 托管网站和应用 | 静态 HTML、构建目录、ZIP、PDF 和 Office 文档¹ |
 | 身份体系 | Claude 账号 | ChatGPT 账号 | **自己的 OIDC 身份源**，如 Google、Keycloak 或 Okta |
 
-¹ Office 在线预览需要 Gotenberg。artifact-site 托管已经生成的文件，不运行应用后端或构建任务。
+¹ Office 在线预览需要 Gotenberg。verygist 托管已经生成的文件，不运行应用后端或构建任务。
 
-Claude Artifacts 和 ChatGPT Sites 将创作与托管分享结合起来。artifact-site 为这些流程提供补充：把不同工具生成的网页和文档集中在自己的基础设施上，供团队共享。
+Claude Artifacts 和 ChatGPT Sites 将创作与托管分享结合起来。verygist 为这些流程提供补充：把不同工具生成的网页和文档集中在自己的基础设施上，供团队共享。
 
 产品能力和分享方式因套餐而异，也会持续变化；请参阅官方 [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) 和 [ChatGPT Sites](https://learn.chatgpt.com/docs/sites) 指南。
 
@@ -88,10 +79,10 @@ Claude Artifacts 和 ChatGPT Sites 将创作与托管分享结合起来。artifa
 
 ## 快速开始（本地部署）
 
-也可以直接使用[云端版](https://yours.lexmount.com/artifact-site)，无需安装。本地部署执行下面三条命令，需要 Git、Make、Bash、Docker 24+ 和 Compose 插件 2.24+。macOS 可使用 Docker Desktop；Windows 请在 WSL2 中执行，并启用 Docker Desktop 的 WSL 集成。无需安装 Node，也无需配置域名或登录服务。
+本地部署执行下面三条命令，需要 Git、Make、Bash、Docker 24+ 和 Compose 插件 2.24+。macOS 可使用 Docker Desktop；Windows 请在 WSL2 中执行，并启用 Docker Desktop 的 WSL 集成。无需安装 Node，也无需配置域名或登录服务。
 
 ```bash
-git clone https://github.com/lexmount/artifact-site.git && cd artifact-site
+git clone https://github.com/eastdogzhou/verygist.git && cd verygist
 cp .env.example .env
 make build up
 ```
@@ -104,10 +95,10 @@ make build up
 <summary>手边没有文件？生成一个示例页面</summary>
 
 ```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, artifact-site!</h1>' > hello.html
+printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
 ```
 
-将 `hello.html` 拖入首页（或点**上传作品**），应看到“Hello, artifact-site!”。在分享设置中复制链接；本地部署的链接只能在同一台机器上打开。
+将 `hello.html` 拖入首页（或点**上传作品**），应看到“Hello, verygist!”。在分享设置中复制链接；本地部署的链接只能在同一台机器上打开。
 
 </details>
 
@@ -115,28 +106,25 @@ printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, arti
 
 选择适合你的 agent 的入口：
 
-- **Skill**: `npx skills add lexmount/artifact-site` — 安装 [agent skill](../skills/artifact-site/SKILL.md)，并告诉 agent 你的服务器地址。
-- **CLI**: `npm install -g @artifact-site/cli` — 需要 Node 24+，示例命令见下方。
-- **MCP**: `https://your-server/mcp` — ChatGPT、Claude 等 MCP 客户端通过服务器的 OAuth 登录连接，无需安装 CLI。只能启动本地 MCP 服务的客户端，可改用 CLI 的 `artifact-site mcp`。
+- **Skill**: `npx skills add eastdogzhou/verygist` — 安装 [agent skill](../skills/verygist/SKILL.md)，并告诉 agent 你的服务器地址。
+- **CLI**: `npm install -g @verygist/cli` — 需要 Node 24+，示例命令见下方。
+- **MCP**: `https://your-server/mcp` — ChatGPT、Claude 等 MCP 客户端通过服务器的 OAuth 登录连接，无需安装 CLI。只能启动本地 MCP 服务的客户端，可改用 CLI 的 `verygist mcp`。
 
-**CLI 和 MCP 默认创建私有作品，不自动生成独立分享链接。** 用户要求分享时，使用 `artifact-site visibility <slug> unlisted` 或 MCP `artifact_site_set_visibility` 开放主链接。
-
-<p align="center"><img src="assets/agent.zh-CN.gif" alt="coding agent 用 artifact-site 的 CLI 发布构建目录并交回分享链接" width="820"></p>
-<p align="center"><sub><b>或者交给你的 coding agent。</b>有了 agent 指南（<code>/for-agents.md</code>）、CLI 或 MCP 服务，"把这个发布了给我个链接"就是一句话的事——之后的更新、搜索、读取也一样。</sub></p>
+**CLI 和 MCP 默认创建私有作品，不自动生成独立分享链接。** 用户要求分享时，使用 `verygist visibility <slug> unlisted` 或 MCP `artifact_site_set_visibility` 开放主链接。
 
 把下面这句交给 Claude Code、Cursor、Codex 或其他能读取 URL 的 coding agent，替换成它可以访问的服务器地址。首页也提供填好地址的复制按钮：
 
 ```text
-请把当前项目的产物发布到 artifact-site，发布手册：https://你的服务器/for-agents.md
+请把当前项目的产物发布到 verygist，发布手册：https://你的服务器/for-agents.md
 ```
 
 CLI 示例（`login` 需要 OIDC）：
 
 ```bash
-artifact-site login --base https://your-server        # 一次性设备登录
-artifact-site publish dist/ --title "Q3 dashboard"    # 发布并返回链接
-artifact-site find "quota"                           # 按内容搜索
-artifact-site read YOUR_SITE_SLUG                    # 替换为作品标识，读取正文
+verygist login --base https://your-server        # 一次性设备登录
+verygist publish dist/ --title "Q3 dashboard"    # 发布并返回链接
+verygist find "quota"                            # 按内容搜索
+verygist read YOUR_SITE_SLUG                     # 替换为作品标识，读取正文
 ```
 
 <details>
@@ -197,20 +185,17 @@ make dev          # 启动临时 Postgres 和开发服务器
 npm test          # 单元测试，不依赖外部服务
 ```
 
-提交流程、DCO 签名和 CI 要求见 [CONTRIBUTING.md](../CONTRIBUTING.md)。Bug 和建议提交到 [issues](https://github.com/lexmount/artifact-site/issues)，使用问题到 [discussions](https://github.com/lexmount/artifact-site/discussions)。
+提交流程、DCO 签名和 CI 要求见 [CONTRIBUTING.md](../CONTRIBUTING.md)。Bug 和建议提交到 [issues](https://github.com/eastdogzhou/verygist/issues)，使用问题到 [discussions](https://github.com/eastdogzhou/verygist/discussions)。
 
-如果 artifact-site 对你有用，一颗 ⭐ 可以帮助更多人发现它。团队正在使用？欢迎到 [Discussions](https://github.com/lexmount/artifact-site/discussions) 打个招呼，我们很乐意将你们列为使用者。
+如果 verygist 对你有用，一颗 ⭐ 可以帮助更多人发现它。团队正在使用？欢迎到 [Discussions](https://github.com/eastdogzhou/verygist/discussions) 打个招呼，我们很乐意将你们列为使用者。
 
 ## 协议
 
-以下两种协议任选其一：
+本项目采用 Apache License 2.0 协议（[LICENSE](../LICENSE)）。
 
-- Apache License 2.0（[LICENSE-APACHE](../LICENSE-APACHE)）
-- MIT License（[LICENSE-MIT](../LICENSE-MIT)）
+除非你另有声明，你有意提交给本项目的任何贡献均按 Apache-2.0 协议授权，不附加其他条款。
 
-除非你另有声明，你有意提交给本项目的任何贡献都按上述双协议授权，不附加其他条款。
-
-© 2025–2026 LexMount。第三方组件见 [NOTICE](../NOTICE)。
+© 2026 Victor Zhou。基于 [artifact-site](https://github.com/lexmount/artifact-site)（© 2025–2026 LexMount，Apache-2.0）衍生开发。第三方组件与声明见 [NOTICE](../NOTICE)。
 
 ### 文件包
 

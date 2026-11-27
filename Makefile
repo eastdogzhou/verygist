@@ -9,7 +9,7 @@ DEPLOY  := scripts/deploy
 COMPOSE := $(DEPLOY)/compose.sh
 
 # Image name/tag the stack runs. Override in .env (ARTIFACT_IMAGE) or on the command line.
-IMAGE   ?= $(shell $(DEPLOY)/env-get.sh ARTIFACT_IMAGE artifact-site:local)
+IMAGE   ?= $(shell $(DEPLOY)/env-get.sh ARTIFACT_IMAGE verygist:local)
 # Target platform for `make image` — the server's, not the laptop's.
 PLATFORM ?= linux/amd64
 DIST    := dist
@@ -30,8 +30,8 @@ up: doctor ## Pre-flight, then start/update the whole stack (.env decides whethe
 	@$(COMPOSE) up -d --remove-orphans
 	@echo; echo "Waiting for the app to become ready…"
 	@s=; for i in $$(seq 1 60); do \
-	  s=$$(docker inspect -f '{{.State.Health.Status}}' artifact-site 2>/dev/null); \
-	  st=$$(docker inspect -f '{{.State.Status}}' artifact-site 2>/dev/null); \
+	  s=$$(docker inspect -f '{{.State.Health.Status}}' verygist 2>/dev/null); \
+	  st=$$(docker inspect -f '{{.State.Status}}' verygist 2>/dev/null); \
 	  if [ "$$s" = healthy ]; then break; fi; \
 	  if [ "$$st" = exited ] || [ "$$st" = restarting ] || [ "$$st" = dead ]; then \
 	    echo "The app failed to start (status $$st); recent logs:"; $(COMPOSE) logs --no-log-prefix --tail=30 app; \
@@ -98,7 +98,7 @@ test: ## Unit tests (SQLite-backed; no external services needed)
 	npm test
 
 test-pg: ## Run the integration tests against a real Postgres (throwaway container, removed afterwards)
-	@set -e; name=artifact-site-testpg-$$$$; port=$$((20000 + RANDOM % 20000)); \
+	@set -e; name=verygist-testpg-$$$$; port=$$((20000 + RANDOM % 20000)); \
 	  docker run -d --rm --tmpfs /var/lib/postgresql --name $$name -e POSTGRES_USER=t -e POSTGRES_PASSWORD=t -e POSTGRES_DB=t -p 127.0.0.1:$$port:5432 $$($(DEPLOY)/env-get.sh POSTGRES_IMAGE postgres:18-alpine) >/dev/null; \
 	  trap "docker stop $$name >/dev/null" EXIT; \
 	  for i in $$(seq 1 30); do docker exec $$name pg_isready -U t -d t >/dev/null 2>&1 && break; sleep 1; done; \

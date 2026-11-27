@@ -57,7 +57,7 @@ const META_SCAN_BYTES = 64 * 1024;
  *
  * A translation key (rendered through t() at the use site), like every other string on this page.
  */
-const DEAD_TITLE = "This link is no longer valid — artifact-site";
+const DEAD_TITLE = "This link is no longer valid — verygist";
 
 /**
  * What a protected link's preview card says.
@@ -69,9 +69,9 @@ const DEAD_TITLE = "This link is no longer valid — artifact-site";
  * by definition has no gate, lets the artifact describe itself.
  */
 const PROTECTED_DESCRIPTION: Record<Exclude<SharePolicy, "public">, string> = {
-  login: "Protected content, visible after signing in · artifact-site",
-  people: "Protected content, visible to invited members only · artifact-site",
-  passcode: "Protected content, passcode required · artifact-site",
+  login: "Protected content, visible after signing in · verygist",
+  people: "Protected content, visible to invited members only · verygist",
+  passcode: "Protected content, passcode required · verygist",
 };
 
 /**
@@ -119,7 +119,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   const target = await resolveTarget(share.siteId,share.versionId);
   if (!target) return { title: t(DEAD_TITLE), description: null };
 
-  const title = `${target.site.title} — artifact-site`;
+  const title = `${target.site.title} — verygist`;
   const description = share.policy === "public"
     ? await artifactDescription(target.site, target.version)
     : t(PROTECTED_DESCRIPTION[share.policy]);
@@ -131,7 +131,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
     // og:/twitter: descriptions are left unset ON PURPOSE so Next derives them from the resolved
     // top-level one above — neither accepts null, and spelling `undefined` would read as "unset",
     // which inherits. Same reasoning as /s/[slug].
-    openGraph: { type: "article", siteName: "artifact-site", title, url },
+    openGraph: { type: "article", siteName: "verygist", title, url },
     twitter: { card: "summary", title },
     alternates: { canonical: url },
     // Share links are for recipients, not search results. Public affects access, not indexing.
@@ -283,7 +283,7 @@ function reader(t: Translator, site: Site, assistant = false, token = "", versio
     <SharedCommentShell comments={{ slug: site.slug, scope: { siteId: site.id, versionId, entry: { kind: "share", shareId } }, filePath: version.entry, packagePaths: Boolean(version.packageMeta), shareToken: token }} header={
         <header className="app-header fs-bar" aria-label={t("Shared output")}>
           <div className="fs-bar-glass" aria-hidden="true" />
-          <Link className="brand" href="/" aria-label={t("artifact-site home")}>
+          <Link className="brand" href="/" aria-label={t("verygist home")}>
             <ViewerBrand />
           </Link>
           <div className="header-mid">

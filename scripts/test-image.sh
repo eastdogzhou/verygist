@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Exercise the final image with disposable Postgres and content, never a developer's .env/data.
-# Usage: E2E_CHROME=/path/to/chrome bash scripts/test-image.sh artifact-site:ci
+# Usage: E2E_CHROME=/path/to/chrome bash scripts/test-image.sh verygist:ci
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-image="${1:-artifact-site:ci}"
+image="${1:-verygist:ci}"
 suffix="$$"
 network="artifact-test-$suffix"
 pg="artifact-test-pg-$suffix"
@@ -19,7 +19,7 @@ trap cleanup EXIT
 # Inspect what the runtime actually contains, rather than checking Dockerfile text.
 docker run --rm --entrypoint node "$image" -e '
   const fs = require("node:fs");
-  for (const file of ["LICENSE-APACHE", "LICENSE-MIT", "NOTICE"]) {
+  for (const file of ["LICENSE", "NOTICE"]) {
     if (!fs.readFileSync(file, "utf8").trim()) throw new Error(`Missing license text: ${file}`);
   }
 '

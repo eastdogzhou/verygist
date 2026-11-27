@@ -44,7 +44,7 @@ export const admin: Messages = {
   // Shell and navigation
   "Admin": "管理",
   "Administration": "管理",
-  "Administration — artifact-site": "管理 — artifact-site",
+  "Administration — verygist": "管理 — verygist",
   "Administration views": "管理视图",
   "Overview": "总览",
   "Users": "用户",

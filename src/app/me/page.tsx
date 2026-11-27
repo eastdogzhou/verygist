@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("My sites — artifact-site") };
+  return { title: t("My sites — verygist") };
 }
 
 export default async function Me({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {

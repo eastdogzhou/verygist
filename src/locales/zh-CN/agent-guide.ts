@@ -1,7 +1,7 @@
 import type { Messages } from "@/lib/i18n";
 
 export const agentGuide: Messages = {
-  "Read {url} and help me host and share artifacts with artifact-site. First use this conversation to identify what I want to host; if it is not clear, ask me what I have or would like to create. If authorization is needed, show me the authorization link and continue the requested task after I approve.": "请阅读 {url} 并帮助我通过 artifact-site 托管和分享产物。先结合当前对话确认要处理的内容；如果尚未明确，请友好询问我已有的产物或想创作的内容。需要登录授权时，请提供授权链接，并在我授权后继续完成当前任务。",
+  "Read {url} and help me host and share artifacts with verygist. First use this conversation to identify what I want to host; if it is not clear, ask me what I have or would like to create. If authorization is needed, show me the authorization link and continue the requested task after I approve.": "请阅读 {url} 并帮助我通过 verygist 托管和分享产物。先结合当前对话确认要处理的内容；如果尚未明确，请友好询问我已有的产物或想创作的内容。需要登录授权时，请提供授权链接，并在我授权后继续完成当前任务。",
 
   "Revoke an independent share": "撤销独立分享",
   "Get access settings": "查看访问设置",
@@ -44,7 +44,7 @@ export const agentGuide: Messages = {
   "The configuration contains your token. Keep it in your client's private user settings, outside repositories. If your client asks for separate fields, use the server address and Authorization: Bearer token.": "配置包含你的 Token，请保存在客户端的私有用户设置中，不要提交到仓库。若客户端分字段填写，请使用服务地址及 Authorization: Bearer token。",
   "Client-specific instructions": "客户端配置说明",
   "For Cursor, merge this entry into mcpServers in ~/.cursor/mcp.json. Other clients may use different configuration keys; choose Streamable HTTP and supply the same Authorization header.": "Cursor 可将此条目合并到 ~/.cursor/mcp.json 的 mcpServers 中。其他客户端的字段可能不同；请选择 Streamable HTTP，并配置相同的 Authorization 请求头。",
-  "A client that only starts local MCP commands can run artifact-site mcp from the CLI instead: it forwards to this server with the same token.": "只能启动本地 MCP 命令的客户端，可改用 CLI 的 artifact-site mcp：它会带同一个令牌转发到本服务器。",
+  "A client that only starts local MCP commands can run verygist mcp from the CLI instead: it forwards to this server with the same token.": "只能启动本地 MCP 命令的客户端，可改用 CLI 的 verygist mcp：它会带同一个令牌转发到本服务器。",
   "Reload the client and check that {count} tools are available. Ask “What artifacts have I published?” without naming MCP. Then publish a test file, read it back and delete it. Use artifact_site_connection to diagnose identity or limits.": "重新加载客户端，确认有 {count} 个工具。不提 MCP，直接问「我发布过哪些作品？」。再发布测试文件、读取后删除，验收完整流程。需要检查身份或限制时，使用 artifact_site_connection。",
   "The CLI provides all operations from your terminal. MCP connects remotely without installing it.": "CLI 可在终端完成全部操作。MCP 直接远程连接，无需安装 CLI。",
   "Open the verification page, sign in and approve the session you started. The CLI saves this personal credential on this machine.": "打开验证页面，登录并批准你发起的会话。CLI 将个人凭据保存在当前机器。",
@@ -65,7 +65,7 @@ export const agentGuide: Messages = {
   "Copy configuration": "复制配置",
   "View installation steps": "查看安装步骤",
   "Requires Node 24+ and npm on the machine running your CLI or agent.": "运行 CLI 或 agent 的机器上需要 Node 24+ 和 npm。",
-  "If artifact-site is not found, check npm's global bin directory is on PATH, then restart your terminal or agent client. If npm reports EACCES, use a user-writable npm prefix; see the CLI README for commands.": "如果找不到 artifact-site 命令，请确认 npm 全局命令目录已加入 PATH，再重启终端或 agent 客户端。若 npm 报 EACCES，请改用当前用户可写的 npm 安装目录，具体命令见 CLI README。",
+  "If verygist is not found, check npm's global bin directory is on PATH, then restart your terminal or agent client. If npm reports EACCES, use a user-writable npm prefix; see the CLI README for commands.": "如果找不到 verygist 命令，请确认 npm 全局命令目录已加入 PATH，再重启终端或 agent 客户端。若 npm 报 EACCES，请改用当前用户可写的 npm 安装目录，具体命令见 CLI README。",
   "Authentication method": "认证方式",
   "Browser sign-in": "浏览器登录",
   "Use a token": "使用 Token",
@@ -87,7 +87,7 @@ export const agentGuide: Messages = {
   "Publish and update · Search and read · List and share": "发布与更新 · 搜索与读取 · 列出与分享",
   "All tools and parameters": "全部工具与参数",
   "Your MCP client discovers each tool's parameter schema automatically. Export, rollback and delete are also available; confirm destructive actions before use.": "MCP 客户端会自动获取各工具的参数定义。也支持导出、回滚和删除；执行破坏性操作前请确认。",
-  "The artifact-site://skill resource provides the publishing contract and runtime limits. Full HTTP API details remain in the publishing guide below.": "artifact-site://skill 资源提供发布约定和运行限制。完整 HTTP API 说明见下方发布指南。",
+  "The verygist://skill resource provides the publishing contract and runtime limits. Full HTTP API details remain in the publishing guide below.": "verygist://skill 资源提供发布约定和运行限制。完整 HTTP API 说明见下方发布指南。",
   "Publish a site": "发布作品",
   "Update a site": "更新作品",
   "Get a site": "获取作品详情",

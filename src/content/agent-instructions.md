@@ -1,6 +1,6 @@
-# Using artifact-site
+# Using verygist
 
-Instructions for agents using this artifact-site deployment.
+Instructions for agents using this verygist deployment.
 
 Base URL: {{BASE_URL}}
 MCP endpoint: {{BASE_URL}}/mcp

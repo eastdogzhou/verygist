@@ -9,7 +9,7 @@ import { getT } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: t("Publish the page you are looking at — artifact-site"),
+    title: t("Publish the page you are looking at — verygist"),
     description: t("Drag a button to your bookmarks bar; after that any page (including local file:// files) can be published as a shareable link in one click."),
   };
 }

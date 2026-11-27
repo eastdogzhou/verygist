@@ -1,7 +1,7 @@
-# Fixed /artifact-site build for platforms that cannot pass Docker build arguments.
+# Fixed /verygist build for platforms that cannot pass Docker build arguments.
 # Keep stages in sync with Dockerfile; only the compiled path differs.
-# Build: docker build -f Dockerfile.artifact-site -t artifact-site:subpath .
-# Runtime: ARTIFACT_PUBLIC_URL=https://your-host.example/artifact-site
+# Build: docker build -f Dockerfile.verygist -t verygist:subpath .
+# Runtime: ARTIFACT_PUBLIC_URL=https://your-host.example/verygist
 
 # Optional registry overrides; the fixed URL prefix does not depend on build arguments.
 #   NODE_IMAGE     base image for all three stages (e.g. a mirror of node:24-bookworm-slim)
@@ -30,7 +30,7 @@ RUN if [ -n "$NPM_REGISTRY" ]; then npm config set registry "$NPM_REGISTRY"; fi 
 # ─────────────────────────────────────────────────────────────
 FROM ${NODE_IMAGE} AS builder
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1 ARTIFACT_BASE_PATH=/artifact-site
+ENV NEXT_TELEMETRY_DISABLED=1 ARTIFACT_BASE_PATH=/verygist
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build \
@@ -64,7 +64,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=archive-reader --chown=nextjs:nodejs /build/dist-archive ./dist-archive
 COPY --from=builder --chown=nextjs:nodejs /app/base-path.json ./base-path.json
-COPY LICENSE-APACHE LICENSE-MIT NOTICE ./
+COPY LICENSE NOTICE ./
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

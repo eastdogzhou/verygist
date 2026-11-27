@@ -40,7 +40,7 @@ describe.skipIf(!base || !token)("production publication recovery", () => {
   });
   afterAll(async () => { if (proxy) { proxy.closeAllConnections(); await new Promise<void>(resolve => proxy.close(() => resolve())); } if (dir) await rm(dir, { recursive: true, force: true }); });
   const run = () => new Promise<{ error: Error | null; stdout: string; stderr: string }>(resolve => {
-    execFile(process.execPath, ["cli/bin/artifact-site.js", "--json", "publish", path.join(dir, "site"), "--share", "none"], {
+    execFile(process.execPath, ["cli/bin/verygist.js", "--json", "publish", path.join(dir, "site"), "--share", "none"], {
       env: { ...process.env, ARTIFACT_SITE_URL: proxyUrl, ARTIFACT_SITE_TOKEN: token, ARTIFACT_SITE_CONFIG_DIR: path.join(dir, "config") }, timeout: 90000, encoding: "utf8",
     }, (error, stdout, stderr) => resolve({ error, stdout, stderr }));
   });

@@ -7,7 +7,7 @@ import ViewerBrand from "@/components/viewer-brand";
 it("uses the actual product asset and one decorative return icon", () => {
   const html = renderToStaticMarkup(createElement(ViewerBrand));
   expect(html).toContain('src="/brand/logo.png"');
-  expect(html).toContain('alt="artifact-site"');
+  expect(html).toContain('alt="verygist"');
   expect(html).toContain('aria-hidden="true"');
   expect(html).toContain('class="viewer-brand-logo"');
 });

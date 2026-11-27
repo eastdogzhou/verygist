@@ -1,11 +1,11 @@
 ---
-name: artifact-site
-description: Publish, find, update and share HTML pages, static sites, PDFs and Office documents on Artifact Site. Use for work in the user's remote library and revisions at the same link.
+name: verygist
+description: Publish, find, update and share HTML pages, static sites, PDFs and Office documents on verygist. Use for work in the user's remote library and revisions at the same link.
 metadata:
   version: "1.0.0"
 ---
 
-# Work with Artifact Site
+# Work with verygist
 
 This directory contains the complete reference. Read only topics relevant to the current request.
 Installation provides instructions; authentication separately connects an account.
@@ -25,35 +25,35 @@ never default to a demo. A cloud agent cannot reach localhost on the user's comp
 - Reuse a connected remote MCP for supported operations. The host supplies authentication;
   `artifact_site_connection` is optional identity/limits diagnostics, not a task prerequisite.
 - Prefer CLI for local files with terminal access. It handles transfer, preflight and recovery.
-  Install/update with `npm install -g @artifact-site/cli@latest` (Node 24+).
+  Install/update with `npm install -g @verygist/cli@latest` (Node 24+).
 - Use HTTP when these interfaces are unavailable, following this deployment's reference.
   If tools or documentation cannot be reached, explain the actual missing capability.
 
 CLI/HTTP reuse and verify credentials for this deployment. Only missing or invalid identity
-starts device authorization: `artifact-site login --base BASE`. Show its browser link, ask the
+starts device authorization: `verygist login --base BASE`. Show its browser link, ask the
 user to sign in and approve this connection, wait, then resume the same task. Native MCP uses
 its host's OAuth flow. Browser sign-in alone does not authenticate CLI. Never ask for passwords
 or tokens in chat or silently fall back to anonymous publication. See [auth](references/auth.md).
 
 ## Check updates once per task
 
-Check the installed package with `artifact-site skill check`; apply an available
-update with `artifact-site skill update`. These require the upgraded CLI.
+Check the installed package with `verygist skill check`; apply an available
+update with `verygist skill update`. These require the upgraded CLI.
 Without Node/npm, use the official `install.sh check` / `update`. Both installers detect the
 current client. If detection is ambiguous or this skill uses a custom directory, use `--dir`
 with this skill's actual installed directory. Do not select a different client's copy.
 The deployment's `/for-agents.md` supplies its API reference. Preserve
 local modifications and use the same installer for subsequent updates. For `npx skills add`
-installations, use `npx skills check` and targeted `npx skills update artifact-site`, preserving
+installations, use `npx skills check` and targeted `npx skills update verygist`, preserving
 local edits before updating. Do not update unrelated skills.
 After an update, read the new `SKILL.md` and needed references before continuing this task;
 do not assume the host has reloaded instructions already in the conversation.
 
-Check `BASE/agent-docs/manifest.json` or MCP `artifact-site://docs/manifest` for deployment
+Check `BASE/agent-docs/manifest.json` or MCP `verygist://docs/manifest` for deployment
 references. Use matching installed topics; otherwise fetch only needed complete replacements.
 Read the `updates` topic at task start and when the documentation version changes. CLI always
 includes the verified supplements, reusing cached bytes when unchanged:
-`artifact-site skill docs --topic publish --base BASE`. A legacy 404/410 falls back to
+`verygist skill docs --topic publish --base BASE`. A legacy 404/410 falls back to
 `BASE/for-agents.md`. Required refresh failures pause dependent writes; already saved work is
 still delivered. See [freshness and recovery](references/recovery.md).
 
@@ -64,7 +64,7 @@ updates do not replace the installed package.
 
 ## Open-source compatibility
 
-This package targets the public `lexmount/artifact-site` server. It provides static artifacts,
+This package targets the public `eastdogzhou/verygist` server. It provides static artifacts,
 versioned files and collaboration. It does not provide hosted JSON datasets, record collections,
 form persistence or offline data snapshots. Embed data in the uploaded files and update the
 artifact with an expected version, or use an explicitly configured external backend.
