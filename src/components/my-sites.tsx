@@ -536,7 +536,7 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
             </div>
           </div>
           <div className="read-later-filters">
-            <div className="sharing-filter-group" role="group" aria-label={t("Reading queue")}>
+            <div className="read-later-filter-group" role="group" aria-label={t("Reading queue")}>
               {([
                 ["all", "All"],
                 ["unread", "Unread (Read later)"],
