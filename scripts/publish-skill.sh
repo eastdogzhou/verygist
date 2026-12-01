@@ -41,7 +41,7 @@ while IFS= read -r file; do files+=("$file"); done <<< "$asset_list"
 prerelease=false
 if [[ "$tag" == *-* ]]; then prerelease=true; fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/artifact-site-release.XXXXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/verygist-release.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 diagnose_starter() {
   local name=$1 starter_id

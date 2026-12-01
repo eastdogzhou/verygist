@@ -12,7 +12,7 @@ import { getT } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("Administration — artifact-site"), robots: { index: false, follow: false } };
+  return { title: t("Administration — verygist"), robots: { index: false, follow: false } };
 }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

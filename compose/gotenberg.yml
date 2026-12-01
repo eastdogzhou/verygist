@@ -4,7 +4,7 @@
 services:
   gotenberg:
     image: ${GOTENBERG_IMAGE:-gotenberg/gotenberg:8}
-    container_name: artifact-site-gotenberg
+    container_name: verygist-gotenberg
     restart: unless-stopped
     # Stateless. Only the app may reach it: no ports are published.
 

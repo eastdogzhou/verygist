@@ -6,6 +6,7 @@ import { limits } from "@/lib/config";
 import { CommentImageError, BadRequestError, QuotaExceededError, UploadConflictError } from "@/lib/errors";
 import { InsufficientScopeError, TokenRejectedError } from "@/lib/auth";
 import { getSkillVersion, LEGACY_SKILL_VERSION_HEADER, SKILL_VERSION_HEADER } from "@/lib/publish-skill";
+import { sanitizeSourceAgent, sanitizeSummary, sanitizeTags } from "@/lib/artifact-meta";
 import type { UploadFile, UploadInput } from "@/lib/types";
 
 /** JSON response with a status code. Every answer carries the version of the agent guide this
@@ -238,19 +239,43 @@ async function fromForm(form: FormData): Promise<UploadInput> {
   }
 }
 
+const metaSchema = z.object({
+  official: z.boolean().optional(),
+  source_agent: z.string().max(120).optional(),
+  sourceAgent: z.string().max(120).optional(),
+  summary: z.string().max(1000).optional(),
+  tags: z.union([z.array(z.string()), z.string()]).optional(),
+});
+
 /** Parse POST /api/sites body (json or multipart) into an UploadInput for createSite. */
 export async function parseUploadInput(request: Request): Promise<UploadInput> {
   const contentType = request.headers.get("content-type") || "";
   if (contentType.includes("application/json")) {
     const body = await (await readBodyWithinUploadLimit(request)).json();
-    const { official } = z.object({ official: z.boolean().optional() }).parse(body);
-    return { ...fromJson(body), official };
+    const meta = metaSchema.parse(body);
+    return {
+      ...fromJson(body),
+      official: meta.official,
+      sourceAgent: sanitizeSourceAgent(meta.source_agent ?? meta.sourceAgent),
+      summary: sanitizeSummary(meta.summary),
+      tags: sanitizeTags(meta.tags),
+    };
   }
   if (contentType.includes("multipart/form-data")) {
     const form = await (await readBodyWithinUploadLimit(request)).formData();
     const flag = form.get("official");
     if (flag !== null && flag !== "true" && flag !== "false") throw new BadRequestError("official must be true or false");
-    return { ...await fromForm(form), official: flag === "true" };
+    const rawTags = form.getAll("tags").filter((v): v is string => typeof v === "string");
+    const parsedTags = rawTags.length === 1 && rawTags[0].trim().startsWith("[")
+      ? (() => { try { return JSON.parse(rawTags[0]) as unknown; } catch { return rawTags[0]; } })()
+      : rawTags.length > 1 ? rawTags : rawTags[0];
+    return {
+      ...await fromForm(form),
+      official: flag === "true",
+      sourceAgent: sanitizeSourceAgent(formString(form, "source_agent") ?? formString(form, "sourceAgent")),
+      summary: sanitizeSummary(formString(form, "summary")),
+      tags: sanitizeTags(parsedTags),
+    };
   }
   throw new BadRequestError("Unsupported Content-Type: application/json or multipart/form-data is required");
 }

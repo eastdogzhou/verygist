@@ -190,5 +190,8 @@ export const comments: Messages = {
   "Adjusted version": "调整版本",
   "No linked version": "未关联版本",
   "The original discussion stays on its version and remains open until explicitly ended.": "原讨论仍保留在原版本，关联版本不会自动结束讨论。",
-  "Dismiss": "关闭"
+  "Dismiss": "关闭",
+  "Copy revision prompt": "复制改稿指令",
+  "Revision prompt copied. Paste it into your AI assistant to update this artifact.": "已复制改稿指令，可直接粘贴给你的 AI 助手原地更新作品。",
+  "Could not copy revision prompt.": "复制改稿指令失败，请重试。"
 };

@@ -18,7 +18,7 @@ export const DEFAULT_INLINE_BODY_MAX_BYTES = 24 * MiB;
  */
 export const BROWSER_INLINE_PAYLOAD_MAX_BYTES = 20 * MiB;
 
-export const DOCUMENT_EXTENSIONS = new Set([".pdf", ".pptx", ".ppt", ".docx", ".doc"]);
+export const DOCUMENT_EXTENSIONS = new Set([".pdf", ".md", ".markdown", ".pptx", ".ppt", ".docx", ".doc"]);
 export type UploadFileKind = "html" | "document" | "zip";
 export function uploadFileKind(name: string): UploadFileKind | undefined {
   const extension = /\.[^./\\]+$/.exec(name)?.[0].toLowerCase();
@@ -27,9 +27,9 @@ export function uploadFileKind(name: string): UploadFileKind | undefined {
   if (extension === ".zip") return "zip";
 }
 
-/** Chunked commit accepts HTML trees and single PDFs, not Office conversion or legacy .htm. */
+/** Chunked commit accepts HTML trees and single PDF or Markdown files, not Office conversion or legacy .htm. */
 export function supportsChunkedSingleFile(name: string): boolean {
-  return /\.(html|pdf)$/i.test(name);
+  return /\.(html|pdf|md|markdown)$/i.test(name);
 }
 
 /** A gateway's generic 413 does not prove publication had no effect. */

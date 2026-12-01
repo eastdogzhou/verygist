@@ -1,4 +1,4 @@
-# artifact-site
+# verygist
 
 > Publish, version, and share HTML websites, PDFs, and Office documents.
 > Manage access and collaborate around a stable artifact URL.

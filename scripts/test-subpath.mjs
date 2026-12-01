@@ -1,5 +1,5 @@
 // Real image + browser + signed mock IdP + MCP SDK. No production services or credentials.
-// E2E_CHROME=/path/to/chrome node scripts/test-subpath.mjs artifact-site:ci
+// E2E_CHROME=/path/to/chrome node scripts/test-subpath.mjs verygist:ci
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { Readable } from 'node:stream';
@@ -16,7 +16,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 const exec = promisify(execFile);
 const docker = async (...args) => { const result=await exec('docker', args, {maxBuffer:4*1024*1024}); return (result.stdout+(args[0]==='logs'?result.stderr:'')).trim(); };
 const suffix=String(process.pid), network=`migration-${suffix}`, pg=`migration-pg-${suffix}`, app=`migration-app-${suffix}`, volume=`migration-data-${suffix}`;
-const image=process.argv[2] || 'artifact-site:ci';
+const image=process.argv[2] || 'verygist:ci';
 const chrome=process.env.E2E_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const keys=await generateKeyPair('RS256'), jwk=await exportJWK(keys.publicKey);
@@ -87,10 +87,10 @@ async function localFetch(input,init){
 
 // Test-only gateway: production routing belongs to the deployment platform, not the image.
 const discoveryRoutes = new Map([
- ['/.well-known/oauth-authorization-server/artifact-site', '/artifact-site/.well-known/oauth-authorization-server'],
- ['/.well-known/openid-configuration/artifact-site', '/artifact-site/.well-known/openid-configuration'],
- ['/.well-known/oauth-protected-resource/artifact-site', '/artifact-site/.well-known/oauth-protected-resource'],
- ['/.well-known/oauth-protected-resource/artifact-site/mcp', '/artifact-site/.well-known/oauth-protected-resource/mcp'],
+ ['/.well-known/oauth-authorization-server/verygist', '/verygist/.well-known/oauth-authorization-server'],
+ ['/.well-known/openid-configuration/verygist', '/verygist/.well-known/openid-configuration'],
+ ['/.well-known/oauth-protected-resource/verygist', '/verygist/.well-known/oauth-protected-resource'],
+ ['/.well-known/oauth-protected-resource/verygist/mcp', '/verygist/.well-known/oauth-protected-resource/mcp'],
 ]);
 const gateway = http.createServer((req,res) => {
  const url = new URL(req.url, `http://${req.headers.host}`);
@@ -106,7 +106,7 @@ const gateway = http.createServer((req,res) => {
  }
  const rewritten = discoveryRoutes.get(url.pathname);
  if (rewritten) discoveryRequests.add(url.pathname);
- if (!rewritten && url.pathname !== '/artifact-site' && !url.pathname.startsWith('/artifact-site/')) { res.writeHead(404); return res.end(); }
+ if (!rewritten && url.pathname !== '/verygist' && !url.pathname.startsWith('/verygist/')) { res.writeHead(404); return res.end(); }
  const upstream = http.request({hostname:'127.0.0.1',port:appPort,path:(rewritten||url.pathname)+url.search,method:req.method,
   headers:{...req.headers,'x-forwarded-proto':'http','x-forwarded-for':req.socket.remoteAddress}}, response => {
    res.writeHead(response.statusCode,response.headers); response.pipe(res);
@@ -122,7 +122,7 @@ async function start(){
   '-e','ARTIFACT_CREATE_POLICY=login','-e','ARTIFACT_DEFAULT_VISIBILITY=private','-e','ARTIFACT_RATE_LIMIT=off',image);
  appPort=Number((await docker('port',app,'4300/tcp')).split(':').at(-1));
  for(let i=0;i<90;i++){
-  if(await fetch(`http://127.0.0.1:${appPort}/artifact-site/api/auth/me`).then(r=>r.ok).catch(()=>false))return;
+  if(await fetch(`http://127.0.0.1:${appPort}/verygist/api/auth/me`).then(r=>r.ok).catch(()=>false))return;
   await sleep(1000);
  }
  throw new Error('Container did not become healthy');
@@ -180,7 +180,7 @@ function pdf(){
 try {
  console.log('Starting disposable Postgres, image and signed IdP');
  await new Promise(resolve=>gateway.listen(0,'127.0.0.1',resolve));port=gateway.address().port;
- A=`http://a.test:${port}`;B=`http://b.test:${port}/artifact-site`;
+ A=`http://a.test:${port}`;B=`http://b.test:${port}/verygist`;
  await mkdir('test-results',{recursive:true});
  await docker('network','create',network);await docker('volume','create',volume);
  await docker('run','-d','--name',pg,'--network',network,'--tmpfs','/var/lib/postgresql','-e','POSTGRES_USER=test','-e','POSTGRES_PASSWORD=test','-e','POSTGRES_DB=test','postgres:18-alpine');
@@ -190,7 +190,7 @@ try {
  const icon=await localFetch(B+'/icon.png',{signal:AbortSignal.timeout(30000)});
  assert.equal(icon.status,200,'The mounted source icon must be accessible');
  assert.match(icon.headers.get('content-type')??'',/^image\/png/,'The mounted source icon must have a PNG content type');await icon.arrayBuffer();
- const optimized=await localFetch(B+'/_next/image?url=%2Fartifact-site%2Ficon.png&w=640&q=75',{signal:AbortSignal.timeout(30000)});
+ const optimized=await localFetch(B+'/_next/image?url=%2Fverygist%2Ficon.png&w=640&q=75',{signal:AbortSignal.timeout(30000)});
  assert.equal(optimized.status,404,'The mounted image optimizer must return 404');await optimized.arrayBuffer();
  browser=await puppeteer.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP a.test 127.0.0.1, MAP b.test 127.0.0.1, MAP idp.test 127.0.0.1']});
  console.log('Checking anonymous agent documents and exact root aliases');
@@ -213,7 +213,7 @@ try {
  await documentPage.close();
  const page=await browser.newPage();page.setDefaultTimeout(20000);
  const escaped=[],pageErrors=[];
- page.on('request',req=>{const u=new URL(req.url());if(u.hostname==='b.test'&&!u.pathname.startsWith('/artifact-site')&&!u.pathname.startsWith('/.well-known/')){ escaped.push(u.href); console.error('Escaped mount request', {url:u.href, document:req.frame()?.url(), type:req.resourceType(), initiator:req.initiator()}); }});
+ page.on('request',req=>{const u=new URL(req.url());if(u.hostname==='b.test'&&!u.pathname.startsWith('/verygist')&&!u.pathname.startsWith('/.well-known/')){ escaped.push(u.href); console.error('Escaped mount request', {url:u.href, document:req.frame()?.url(), type:req.resourceType(), initiator:req.initiator()}); }});
  page.on('pageerror',error=>pageErrors.push(error.message));
  console.log('Checking gateway redirects and exact discovery rewrites');
  const root = await localFetch(`http://b.test:${port}/?from=root`);
@@ -234,7 +234,7 @@ try {
  // Chrome can request /favicon.ico when streamed metadata arrives after the shell.
  const shell = await localFetch(B, {headers:{'user-agent':await browser.userAgent()}});
  const initialHead = (await shell.text()).split('</head>')[0];
- assert.match(initialHead, /<link(?=[^>]*rel="icon")(?=[^>]*href="\/artifact-site\/icon\.png")[^>]*>/, 'Initial head must contain the explicit mounted favicon independently of generated metadata');
+ assert.match(initialHead, /<link(?=[^>]*rel="icon")(?=[^>]*href="\/verygist\/icon\.png")[^>]*>/, 'Initial head must contain the explicit mounted favicon independently of generated metadata');
  console.log('Checking first-time MCP authorization with a fresh browser context');
  for(const base of [B]){
   console.log(`First-time OAuth: ${base}`);
@@ -246,7 +246,7 @@ try {
    console.error('First-time OAuth failed',base,fresh.url(),await fresh.$eval('body',el=>el.innerText),requests);throw error;
   }
   assert(requests.some(url=>url.startsWith(base+'/api/auth/login?')),'OAuth must pass through login');
-  assert(!requests.some(url=>url.includes('/artifact-site/artifact-site/')),'Doubled base path');
+  assert(!requests.some(url=>url.includes('/verygist/verygist/')),'Doubled base path');
   await fresh.goto(base+'/me',{waitUntil:'domcontentloaded'});
   assert((await api(fresh,base,'/api/auth/me')).user);
   await context.close();
@@ -294,7 +294,7 @@ try {
     await tab.setRequestInterception(true);tab.on('request',intercept);
     await link.click();await tab.waitForSelector('.auth-menu [role="alert"]');
     await tab.setRequestInterception(false);tab.off('request',intercept);
-    assert.equal(new URL(tab.url()).pathname,'/artifact-site/me','Failed logout must not start authorization');
+    assert.equal(new URL(tab.url()).pathname,'/verygist/me','Failed logout must not start authorization');
     assert.equal((await api(tab,B,'/api/auth/me')).user.id,accountA.id);
     await tab.click('.auth-chip > button[title]');
     return;
@@ -484,7 +484,7 @@ try {
  await archivePicker.uploadFile(new URL('../test-results/subpath.zip',import.meta.url).pathname);
  await page.waitForSelector('dialog[open]');
  await page.$eval('dialog[open] button.primary, dialog[open] button.solid',button=>button.click());
- await page.waitForSelector('.package-upload-hint a[href="/artifact-site/me?tab=uploads"]');
+ await page.waitForSelector('.package-upload-hint a[href="/verygist/me?tab=uploads"]');
  assert.equal(await page.$('.package-tasks'),null);
  await page.setViewport({width:1280,height:900});
  await page.screenshot({path:'test-results/upload-hint-desktop.png',fullPage:true});
@@ -492,7 +492,7 @@ try {
  await page.screenshot({path:'test-results/upload-hint-mobile.png',fullPage:true});
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Upload hint must fit narrow screens');
  await page.setViewport({width:1280,height:900});
- await page.click('.package-upload-hint a[href="/artifact-site/me?tab=uploads"]');
+ await page.click('.package-upload-hint a[href="/verygist/me?tab=uploads"]');
  await page.waitForSelector('#me-tab-uploads[aria-selected="true"]');
 
  console.log('Checking upload task tabs, unread receipts, retries and responsive layout');
@@ -583,8 +583,8 @@ try {
  await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('#account-1')]);
  assert.equal((await api(page,B,'/api/auth/me')).user.id,user);
  assert.deepEqual(escaped,[],'B requests escaped its mount');assert.deepEqual(pageErrors,[],'Browser JavaScript errors');
- assert(discoveryRequests.has('/.well-known/oauth-authorization-server/artifact-site'));
- assert.equal((await fetch(`http://127.0.0.1:${appPort}/artifact-site/api/auth/me`)).status,200);
+ assert(discoveryRequests.has('/.well-known/oauth-authorization-server/verygist'));
+ assert.equal((await fetch(`http://127.0.0.1:${appPort}/verygist/api/auth/me`)).status,200);
  console.log('PASS: canonical subpath, gateway redirects, login, edit/download, share unlock, UI upload/PDF, async archive preview/original, SDK OAuth/refresh and old-entry removal');
 }finally{
  for(const client of clients)await client.close().catch(()=>{});

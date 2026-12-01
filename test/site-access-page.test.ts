@@ -44,7 +44,7 @@ it("offers login for a private site without exposing its title or content", asyn
   expect(html).toContain("Access denied");
   expect(html).toContain("Sign in and retry");
   expect(html).not.toContain("Confidential title"); expect(html).not.toContain("Secret bytes");
-  expect((await generateMetadata(args(site.slug))).title).toBe("Access denied — artifact-site");
+  expect((await generateMetadata(args(site.slug))).title).toBe("Access denied — verygist");
 });
 it("asks an authenticated stranger to obtain authorization and offers account switching", async () => {
   const site = await publish(); await updateSiteVisibility(site.id, "private");
@@ -61,7 +61,7 @@ it("lets guests view public sites and distinguishes missing versions", async () 
   expect((await Page(args(site.slug))).type).not.toBe("main");
   const html = renderToStaticMarkup(await Page(args(site.slug, { version: "missing" })));
   expect(html).toContain("Version not found");
-  expect((await generateMetadata(args(site.slug, { version: "missing" }))).title).toBe("Version not found — artifact-site");
+  expect((await generateMetadata(args(site.slug, { version: "missing" }))).title).toBe("Version not found — verygist");
 });
 it("rechecks access after the owner grants it", async () => {
   const site = await publish(); await updateSiteVisibility(site.id, "private");
@@ -113,7 +113,7 @@ it.each(["ownerSession", "memberSession"] as const)("lets a logged-out %s sign i
   expect(html).not.toContain("Confidential title");
   expect(html).not.toContain("Secret bytes");
   expect(html.indexOf("Sign in and retry")).toBeGreaterThan(html.indexOf("</form>"));
-  expect((await generateMetadata(args(f.site.slug))).title).toBe("Access denied — artifact-site");
+  expect((await generateMetadata(args(f.site.slug))).title).toBe("Access denied — verygist");
   context.headers.set("cookie", f[account].cookie.split(";")[0]);
   expect((await Page(args(f.site.slug, { version: f.version.id }))).type).not.toBe(MainPasscodeEntry);
   expect((await generateMetadata(args(f.site.slug))).title).toContain("Confidential title");
@@ -148,7 +148,7 @@ it("does not claim a restricted version or an upstream failure is a missing site
   const site = await publish();
   vi.spyOn(sharing, "canReadVersion").mockResolvedValue(false);
   expect(renderToStaticMarkup(await Page(args(site.slug)))).toContain("Access denied");
-  expect((await generateMetadata(args(site.slug))).title).toBe("Access denied — artifact-site");
+  expect((await generateMetadata(args(site.slug))).title).toBe("Access denied — verygist");
   vi.spyOn(sites, "getSiteView").mockRejectedValue(new Error("database unavailable"));
   await expect(Page(args(site.slug))).rejects.toThrow("database unavailable");
 });

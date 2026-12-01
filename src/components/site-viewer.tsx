@@ -24,7 +24,8 @@ import VisibilityChip from "@/components/visibility-chip";
 import Link from "next/link";
 import ViewerBrand from "@/components/viewer-brand";
 import type { Visibility } from "@/lib/types";
-import { Pencil, ExternalLink, Monitor, Tablet, Smartphone, Copy, FileUp, Loader2, Share2, ChevronDown, ChevronUp, MousePointer2, MousePointerClick, Pin } from "lucide-react";
+import { Pencil, ExternalLink, Monitor, Tablet, Smartphone, Copy, FileUp, Loader2, Share2, ChevronDown, ChevronUp, MousePointer2, MousePointerClick, Pin, Bookmark, Sparkles } from "lucide-react";
+import { markLocalRead, markLocalUnread } from "@/lib/read-watermarks";
 import { Dwell, hoverArmsReveal, leaveSchedulesHide, modeAutoHides, barModeStore, barPinnedStore } from "@/lib/bar-mode";
 import OfficialVersion, { OFFICIAL_CHANGED } from "@/components/official-version";
 import VersionUpload from "@/components/version-upload";
@@ -105,6 +106,7 @@ export default function SiteViewer(props: {
   visibility: Visibility;
   permissions: SitePermissions;
   slug: string; title: string; kind: "single" | "folder" | "document"; published?: boolean;
+  sourceAgent?: string | null; summary?: string | null; tags?: string[];
   /** Non-null when an administrator took the site down: this viewer can still see it (owner, collaborator, admin) and is told why. */
   takenDownReason?: string | null;
   /** For the anonymous creator: when this unclaimed site will be removed. Null when owned, or when expiry is off. */
@@ -185,6 +187,30 @@ export default function SiteViewer(props: {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(props.title);
   const [forking, setForking] = useState(false);
+  const [markedUnread, setMarkedUnread] = useState(false);
+
+  // Sync browser-local Read-It-Later watermark when the viewer opens a version.
+  useEffect(() => {
+    markLocalRead(slug, viewedVersion);
+  }, [slug, viewedVersion]);
+
+  async function toggleReadLater() {
+    try {
+      const nextUnread = !markedUnread;
+      const res = await fetch(`/api/sites/${slug}/read`, {
+        method: nextUnread ? "DELETE" : "POST",
+        headers: nextUnread ? {} : { "content-type": "application/json" },
+        body: nextUnread ? undefined : JSON.stringify({ versionId: viewedVersion }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      if (nextUnread) markLocalUnread(slug);
+      else markLocalRead(slug, viewedVersion);
+      setMarkedUnread(nextUnread);
+      flash(nextUnread ? t("Saved to Read later (Unread)") : t("Marked as read"));
+    } catch {
+      flash(t("Request failed"));
+    }
+  }
 
   // A local anonymous receipt is submitted to the server; it never enables UI actions by itself.
   const editToken = useStoredToken(slug);
@@ -500,6 +526,7 @@ export default function SiteViewer(props: {
             <div className="viewer-meta">
               <span className="kind-chip">{kind === "single" ? t("Single file") : kind === "document" ? t("Document") : t("Folder")}</span>
               {props.mainAudience === "tenant" || props.mainAudience === "login" || props.mainAudience === "passcode" ? <span className="kind-chip">{t(AUDIENCE_LABELS[props.mainAudience])}</span> : <VisibilityChip visibility={props.visibility} />}
+              {props.sourceAgent && <span className="kind-chip agent-chip"><Sparkles size={11} aria-hidden="true" /> {props.sourceAgent}</span>}
               <span className="dot" aria-hidden="true" />
             </div>
             <OfficialVersion slug={slug} versionId={viewedVersion} onStatus={officialStatus} onOpenChange={onVersionsOpen} />
@@ -554,6 +581,9 @@ export default function SiteViewer(props: {
               {canDownload && <SiteDownload label={props.packageMode ? t("Download package") : undefined} slug={slug} versionId={commentVersion || props.pinnedVersionId || props.versionId} editToken={editToken} onOpenChange={onDownloadOpen} />}
               {/* Reading history needs no identity — the versions API is open, and only rollback is gated. */}
               <VersionHistory initialPermissions={permissions} onUpload={permissions.canEditContent ? openUpload : undefined} variant="menu-item" canDownload={canDownload} slug={slug} editToken={editToken} onBeforeRollback={() => window.dispatchEvent(new Event("artifact:before-comment-scope-change", { cancelable: true }))} onRolledBack={onRolledBack} onOpenChange={onHistoryOpen} />
+              <button type="button" role="menuitem" className="menu-item" onClick={() => void toggleReadLater()}>
+                <Bookmark size={14} aria-hidden="true" /> {markedUnread ? t("Mark as read") : t("Save for later (Mark unread)")}
+              </button>
               <button type="button" role="menuitem" className="menu-item" onClick={fork} disabled={forking || !permissions.canReadSource} title={t("Copy into a separate new site")}>
                 {forking ? <Loader2 size={14} className="spin" /> : <Copy size={14} aria-hidden="true" />} {t(commentVersion && commentVersion !== latestVersion ? "Save latest version as new site" : "Save as new site")}
               </button>

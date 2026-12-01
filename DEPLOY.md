@@ -70,11 +70,11 @@ ARTIFACT_OIDC_CLIENT_ID=<…>.apps.googleusercontent.com
 ARTIFACT_OIDC_CLIENT_SECRET=<client secret>
 ```
 
-Accounts are keyed by Google's stable subject id, so a user who changes their email keeps their sites. Google sends no `sid` claim and no back-channel logout, so signing out of Google does not end an artifact-site session; the app's own logout does.
+Accounts are keyed by Google's stable subject id, so a user who changes their email keeps their sites. Google sends no `sid` claim and no back-channel logout, so signing out of Google does not end a verygist session; the app's own logout does.
 
 #### An identity platform you already run
 
-Logto, Keycloak, Authentik, Okta, Auth0, Microsoft Entra ID and similar all expose the same OIDC contract: register a web application, allow the callback, and set the three values. Point `ARTIFACT_OIDC_ISSUER` at the exact issuer the platform advertises (the app compares it with the discovery document, so a trailing path or a different host is rejected; for Entra ID use the tenant-specific issuer, not `common`). Such a platform can also offer Google or GitHub buttons on *its* sign-in page while artifact-site only ever talks to the platform.
+Logto, Keycloak, Authentik, Okta, Auth0, Microsoft Entra ID and similar all expose the same OIDC contract: register a web application, allow the callback, and set the three values. Point `ARTIFACT_OIDC_ISSUER` at the exact issuer the platform advertises (the app compares it with the discovery document, so a trailing path or a different host is rejected; for Entra ID use the tenant-specific issuer, not `common`). Such a platform can also offer Google or GitHub buttons on *its* sign-in page while verygist only ever talks to the platform.
 
 ---
 
@@ -137,7 +137,7 @@ Three things that are easy to get wrong:
 
 ## 3. Deploy the component
 
-Run the image (`ghcr.io/lexmount/artifact-site`, or a build of the root `Dockerfile`) on your platform — Kubernetes, Docker, a PaaS — with port `4300` exposed. In multi-replica mode these items differ from a single replica:
+Run the image (`ghcr.io/eastdogzhou/verygist`, or a build of the root `Dockerfile`) on your platform — Kubernetes, Docker, a PaaS — with port `4300` exposed. In multi-replica mode these items differ from a single replica:
 
 | Item | Multi-replica requirement |
 | --- | --- |
@@ -209,7 +209,7 @@ Expect `200 text/markdown; charset=utf-8`. This also verifies that the publish s
 curl -sS "$BASE/for-agents.md" | grep -m1 'Base URL'
 ```
 
-The address in the output must be your own domain. **If `artifact-site.example.com` appears, `ARTIFACT_PUBLIC_URL` did not take effect** (misspelt, or not restarted) and agents get a bogus address.
+The address in the output must be your own domain. **If `verygist.example.com` appears, `ARTIFACT_PUBLIC_URL` did not take effect** (misspelt, or not restarted) and agents get a bogus address.
 
 ---
 

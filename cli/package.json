@@ -1,20 +1,21 @@
 {
-  "name": "@artifact-site/cli",
+  "name": "@verygist/cli",
   "version": "0.6.2",
-  "mcpName": "io.github.lexmount/artifact-site",
-  "description": "Command-line client for artifact-site: publish, update, search, share and export sites.",
-  "license": "(Apache-2.0 OR MIT)",
+  "mcpName": "io.github.eastdogzhou/verygist",
+  "description": "Command-line client for verygist: publish, update, search, share and export sites.",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lexmount/artifact-site.git",
+    "url": "https://github.com/eastdogzhou/verygist.git",
     "directory": "cli"
   },
-  "homepage": "https://github.com/lexmount/artifact-site/tree/main/cli#readme",
+  "homepage": "https://github.com/eastdogzhou/verygist/tree/main/cli#readme",
   "bugs": {
-    "url": "https://github.com/lexmount/artifact-site/issues"
+    "url": "https://github.com/eastdogzhou/verygist/issues"
   },
   "keywords": [
-    "artifact-site",
+    "verygist",
+    "artifacts",
     "mcp",
     "cli",
     "static-hosting",
@@ -23,15 +24,15 @@
   ],
   "type": "module",
   "bin": {
-    "artifact-site": "./bin/artifact-site.js"
+    "verygist": "./bin/verygist.js"
   },
   "files": [
     "bin",
     "dist",
     "src/mcp-tools.json",
     "README.md",
-    "LICENSE-APACHE",
-    "LICENSE-MIT",
+    "LICENSE",
+    "NOTICE",
     "skill"
   ],
   "publishConfig": {

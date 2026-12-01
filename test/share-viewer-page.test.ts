@@ -166,7 +166,7 @@ describe("generateMetadata — the card for each of the four policies", () => {
     const { token } = await shareOf(site, "public");
     const m = await meta(token);
 
-    expect(m.title).toBe("季度经营分析 — artifact-site");
+    expect(m.title).toBe("季度经营分析 — verygist");
     expect(m.description).toBe("2026 上半年 RSI 复盘");
     // og/twitter descriptions are left unset so Next derives them from the one above — they do not accept null.
     expect(m.openGraph?.description).toBeUndefined();
@@ -189,16 +189,16 @@ describe("generateMetadata — the card for each of the four policies", () => {
   it("the three protected policies: the title is still given, the description describes the gate rather than the artifact", async () => {
     const site = await publish();
     const expected: Record<string, string> = {
-      login: "Protected content, visible after signing in · artifact-site",
-      people: "Protected content, visible to invited members only · artifact-site",
-      passcode: "Protected content, passcode required · artifact-site",
+      login: "Protected content, visible after signing in · verygist",
+      people: "Protected content, visible to invited members only · verygist",
+      passcode: "Protected content, passcode required · verygist",
     };
 
     for (const policy of ["login", "people", "passcode"] as const) {
       const { token } = await shareOf(site, policy);
       const m = await meta(token);
 
-      expect(m.title).toBe("季度经营分析 — artifact-site");
+      expect(m.title).toBe("季度经营分析 — verygist");
       expect(m.description).toBe(expected[policy]);
       // The crawler fetching the preview is anonymous; not one word of the artifact's own description may reach this card.
       expect(JSON.stringify(m)).not.toContain("2026 上半年 RSI 复盘");
@@ -218,7 +218,7 @@ describe("generateMetadata — the card for each of the four policies", () => {
 
     for (const token of [revoked.token, expired.token, orphan.token, "never-existed"]) {
       const m = await meta(token);
-      expect(m.title).toBe("This link is no longer valid — artifact-site");
+      expect(m.title).toBe("This link is no longer valid — verygist");
       expect(m.description).toBeNull();
       expect(m.description).not.toBeUndefined();
       expect(JSON.stringify(m)).not.toContain(rootMetadata.description);

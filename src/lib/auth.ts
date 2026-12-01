@@ -136,7 +136,7 @@ export async function assertPresentedBearerAlive(request: Request, session: Sess
   const { hashTokenSecret } = await import("@/lib/publish-token");
   const token = await getPublishToken(hashTokenSecret(bearer));
   const unknown = () => new TokenRejectedError("token_unknown",
-    "This server does not know this publish token. Tokens are issued per server, so it was most likely obtained from a different artifact-site deployment: complete device authorization on THIS server (POST /api/device/start) and store the result under this host, keeping the other server's token where it is. Or remove the authorization header to publish anonymously.");
+    "This server does not know this publish token. Tokens are issued per server, so it was most likely obtained from a different verygist deployment: complete device authorization on THIS server (POST /api/device/start) and store the result under this host, keeping the other server's token where it is. Or remove the authorization header to publish anonymously.");
   if (!token) throw unknown();
   if (token.revokedAt != null) {
     throw new TokenRejectedError("token_revoked",

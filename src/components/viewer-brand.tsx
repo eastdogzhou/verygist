@@ -6,7 +6,7 @@ export default function ViewerBrand() {
   return <>
     <span aria-hidden="true"><ArrowLeft size={15} /></span>
     <picture className="viewer-brand-logo">
-      <img src={appPath("/brand/logo.png")} alt="artifact-site" width={123} height={41} />
+      <img src={appPath("/brand/logo.png")} alt="verygist" width={123} height={41} />
     </picture>
   </>;
 }

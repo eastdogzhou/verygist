@@ -23,18 +23,18 @@ describe("marketing metadata", () => {
 
     expect(metadata.openGraph).toMatchObject({
       type: "website",
-      siteName: "artifact-site",
+      siteName: "verygist",
       title: "发现作品",
       description: "公开作品",
       url: "https://artifacts.example.net/explore",
       locale: "zh_CN",
-      images: [{ url: "https://artifacts.example.net/brand/artifact-site-social.png" }],
+      images: [{ url: "https://artifacts.example.net/brand/verygist-social.png" }],
     });
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       title: "发现作品",
       description: "公开作品",
-      images: ["https://artifacts.example.net/brand/artifact-site-social.png"],
+      images: ["https://artifacts.example.net/brand/verygist-social.png"],
     });
   });
 });

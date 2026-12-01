@@ -32,6 +32,8 @@ import { getStorage } from "@/lib/storage";
 import { copyVersionTree, measureVersion, removeVersion, writeFileToVersion, writeVersionFiles } from "@/lib/store";
 import { normalizeUpload } from "@/lib/upload";
 import { buildDocumentWrapperFiles, documentTitleOf } from "@/lib/document-site";
+import { extractMarkdownSummary, extractMarkdownTitle } from "@/lib/markdown-site";
+import { sanitizeSourceAgent, sanitizeSummary, sanitizeTags, serializeTagsColumn } from "@/lib/artifact-meta";
 import { limits } from "@/lib/config";
 import { BadRequestError } from "@/lib/errors";
 import { anonymousExpiresAt, assertQuotaRoom, quotaOwnerFor, quotaOwnerOf } from "@/lib/quota";
@@ -93,6 +95,9 @@ export function publicSite(site: Site): PublicSite {
     expiresAt: anonymousExpiresAt(site),
     ownerId: site.ownerId,
     visibility: site.visibility,
+    sourceAgent: site.sourceAgent ?? null,
+    summary: site.summary ?? null,
+    tags: site.tags ?? [],
   };
 }
 
@@ -150,9 +155,10 @@ export async function commitUploadedVersion(
 ): Promise<{ slug: string; url: string; title: string; kind: SiteKind; versionId: string; visibility?: Visibility; editToken?: string; expiresAt?: number | null; officialVersionId?: string | null; officialRevision?: number }> {
   const { session, entry } = input;
   const storage = getStorage(input.packageMeta ? "package" : "website");
-  // Single PDF: the original has already streamed to its relpath under session.versionId; only the
-  // generated index.html wrapper (a few KB) is written here, and the original is never read or
-  // copied — a 250MB PDF is published exactly this way.
+  // Single PDF / Markdown: the original has already streamed to its relpath under session.versionId;
+  // for PDF only the tiny index.html wrapper is generated; for Markdown we read the UTF-8 source
+  // to render the editorial reading page.
+  let markdownTitle: string | null = null;
   if (input.document) {
     const meta = { format: input.document.format, originalName: input.document.name, originalRelpath: input.document.relpath };
     const size = await storage.sizeOf(session.siteId, session.versionId, input.document.relpath);
@@ -160,7 +166,13 @@ export async function commitUploadedVersion(
     // disagree (expired and cleaned, or the write never landed); carrying on would only build a
     // wrapper pointing at an empty document site — better to fail here and let the route reclaim the session.
     if (size === null) throw new BadRequestError("The uploaded document is not in storage (the session may have expired or been cleaned up); please start the upload again");
-    for (const f of buildDocumentWrapperFiles(meta, size, null)) {
+    const originalBytes = input.document.format === "md"
+      ? await storage.read(session.siteId, session.versionId, input.document.relpath)
+      : undefined;
+    if (originalBytes) {
+      markdownTitle = extractMarkdownTitle(Buffer.from(originalBytes).toString("utf8"));
+    }
+    for (const f of buildDocumentWrapperFiles(meta, size, null, null, originalBytes)) {
       await storage.writeFileToVersion(session.siteId, session.versionId, f.relpath, f.bytes);
     }
   }
@@ -216,7 +228,7 @@ export async function commitUploadedVersion(
   const session_ = await resolveSession(request);
   await assertQuotaRoom(session_ ? { userId: session_.userId } : anonId ? { anonId } : null, { sites: 1, bytes: byteSize });
   const title = (input.title ?? "").trim()
-    || (input.packageMeta ? input.packageMeta.archive?.name || "Files" : input.document ? documentTitleOf(input.document.name) : entry.replace(/\.html?$/i, ""))
+    || (input.packageMeta ? input.packageMeta.archive?.name || "Files" : input.document ? (markdownTitle || documentTitleOf(input.document.name)) : entry.replace(/\.html?$/i, ""))
     || "Untitled site";
   const version: InsertVersionInput = { id: session.versionId, siteId: session.siteId, entry, packageMeta: input.packageMeta, fileCount, byteSize, source: "upload", official: input.official };
   // Same audit path as createSite: a site built by chunked upload looks identical in the audit table to one from a one-shot upload.
@@ -248,9 +260,15 @@ export async function createSite(
   const { fileCount, byteSize } = await writeVersionFiles(siteId, versionId, normalized.files);
   const version: InsertVersionInput = { id: versionId, siteId, entry: normalized.entry, fileCount, byteSize, source: "upload", official: input.official };
   const audit = ctx ? auditRow(ctx, siteId, versionId, "create") : undefined;
+  const autoSummary = !input.summary && normalized.document?.format === "md" && input.mode === "file"
+    ? extractMarkdownSummary(Buffer.from(input.bytes).toString("utf8"))
+    : null;
+  const sourceAgent = sanitizeSourceAgent(input.sourceAgent);
+  const summary = sanitizeSummary(input.summary ?? autoSummary);
+  const tags = sanitizeTags(input.tags);
   // Visibility is decided HERE, not by the column default, because it depends on which deployment
   // this is: the intranet opens up, the public internet stays shut until the owner says otherwise. See config.defaultVisibility.
-  await insertSiteRetryingSlug({ tenantId: await creationTenant(owner.ownerId ?? null,owner.tenantId), id: siteId, title: normalized.title, kind: normalized.kind, editToken: owner.ownerId ? "" : editToken, anonOwnerId: owner.anonOwnerId ?? null, ownerId: owner.ownerId ?? null, visibility: policy.defaultVisibility }, version, audit);
+  await insertSiteRetryingSlug({ tenantId: await creationTenant(owner.ownerId ?? null,owner.tenantId), id: siteId, title: normalized.title, kind: normalized.kind, editToken: owner.ownerId ? "" : editToken, anonOwnerId: owner.anonOwnerId ?? null, ownerId: owner.ownerId ?? null, visibility: policy.defaultVisibility, sourceAgent, summary, tags }, version, audit);
   scheduleTextIndex(siteId, versionId); // searchable text follows the version; the response does not wait for it
   return { site: (await getSite(siteId))!, version: (await getVersion(versionId))! };
 }
@@ -272,7 +290,7 @@ export async function replaceDocument(slug: string, input: UploadInput, ctx: Aud
   if (!site || site.deletedAt) return null;
   if (site.kind !== "document") throw new BadRequestError("Only document sites support whole-file re-upload; use the edit endpoint for site content");
   const normalized = await applyDocumentConversion(normalizeUpload(input));
-  if (normalized.kind !== "document") throw new BadRequestError("A new version of a document site must still be a single pdf / pptx / ppt / docx / doc file");
+  if (normalized.kind !== "document") throw new BadRequestError("A new version of a document site must still be a single md / pdf / pptx / ppt / docx / doc file");
   await assertQuotaRoom(quotaOwnerOf(site), { bytes: bytesOf(normalized.files) });
   const versionId = createId("ver");
   const { fileCount, byteSize } = await writeVersionFiles(site.id, versionId, normalized.files);
@@ -565,6 +583,41 @@ export async function forkSite(
   await insertSiteRetryingSlug({ tenantId: await creationTenant(owner.ownerId ?? null,owner.tenantId), id: siteId, title: `${source.title} (copy)`, kind: source.kind, editToken: owner.ownerId ? "" : editToken, anonOwnerId: owner.anonOwnerId ?? null, ownerId: owner.ownerId ?? null, visibility }, version, audit);
   scheduleTextIndex(siteId, versionId);
   return { site: (await getSite(siteId))!, version: (await getVersion(versionId))! };
+}
+
+/** Update lightweight artifact metadata (title, sourceAgent, summary, tags). Slug is untouched. */
+export async function updateSiteMetadata(
+  slug: string,
+  patch: { title?: string; sourceAgent?: string | null; summary?: string | null; tags?: string[] | null },
+  ctx?: AuditContext,
+): Promise<Site | null> {
+  const site = await getSiteBySlug(slug);
+  if (!site || site.deletedAt) return null;
+  const nextTitle = patch.title !== undefined ? patch.title.trim() : site.title;
+  if (!nextTitle) throw new BadRequestError("The title cannot be empty");
+  if (nextTitle.length > MAX_TITLE_LENGTH) throw new BadRequestError(`The title is too long (at most ${MAX_TITLE_LENGTH} characters)`);
+  const nextSourceAgent = patch.sourceAgent !== undefined ? sanitizeSourceAgent(patch.sourceAgent) : (site.sourceAgent ?? null);
+  const nextSummary = patch.summary !== undefined ? sanitizeSummary(patch.summary) : (site.summary ?? null);
+  const nextTags = patch.tags !== undefined ? serializeTagsColumn(patch.tags) : serializeTagsColumn(site.tags);
+  const now = Date.now();
+  if (ctx?.authorizationRequest) {
+    const { withPermissionCommit, writeCommitAudit } = await import("@/lib/authorized-commit");
+    await withPermissionCommit(ctx.authorizationRequest, site.id, "site.rename", async (q) => {
+      await q(
+        "UPDATE sites SET title=$1,source_agent=$2,summary=$3,tags=$4,updated_at=$5 WHERE id=$6",
+        [nextTitle, nextSourceAgent, nextSummary, nextTags, now, site.id],
+      );
+      await writeCommitAudit(q, auditRow(ctx, site.id, null, "rename"));
+    });
+  } else {
+    const { rbacQuery } = await import("@/lib/db");
+    await rbacQuery(
+      "UPDATE sites SET title=$1,source_agent=$2,summary=$3,tags=$4,updated_at=$5 WHERE id=$6",
+      [nextTitle, nextSourceAgent, nextSummary, nextTags, now, site.id],
+    );
+  }
+  if (patch.title !== undefined) scheduleTextRetitle(site.id, nextTitle);
+  return getSite(site.id);
 }
 
 /** Rename — set a site's display title (trimmed, non-empty, ≤120 chars). Slug is untouched. */

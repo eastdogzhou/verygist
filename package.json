@@ -1,5 +1,5 @@
 {
-  "name": "artifact-site",
+  "name": "verygist",
   "version": "0.6.1",
   "private": true,
   "engines": {
@@ -60,15 +60,15 @@
   "overrides": {
     "postcss": "8.5.28"
   },
-  "license": "(Apache-2.0 OR MIT)",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lexmount/artifact-site.git"
+    "url": "https://github.com/eastdogzhou/verygist.git"
   },
   "description": "Self-hosted platform for publishing and sharing front-end artifacts and documents: drop an HTML file, a build directory, a zip or a PDF/Office file and get a sandboxed, versioned, shareable link",
-  "homepage": "https://github.com/lexmount/artifact-site#readme",
+  "homepage": "https://github.com/eastdogzhou/verygist#readme",
   "bugs": {
-    "url": "https://github.com/lexmount/artifact-site/issues"
+    "url": "https://github.com/eastdogzhou/verygist/issues"
   },
   "keywords": [
     "artifacts",

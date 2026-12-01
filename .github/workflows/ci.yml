@@ -84,13 +84,13 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build && node bin/artifact-site.js --help
+      - run: npm run build && node bin/verygist.js --help
       - name: Install the packed CLI on the supported Node version
         run: |
           set -euo pipefail
           package=$(npm pack --silent)
           npm install --global --engine-strict "./$package"
-          artifact-site --help
+          verygist --help
 
   image:
     name: docker build
@@ -134,11 +134,11 @@ jobs:
           context: .
           push: false
           load: true
-          tags: artifact-site:ci
+          tags: verygist:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Test the runtime image and browser flows
-        run: bash scripts/test-image.sh artifact-site:ci
+        run: bash scripts/test-image.sh verygist:ci
         env:
           E2E_CHROME: ${{ steps.chrome.outputs.chrome-path }}
       - uses: docker/build-push-action@v7
@@ -146,24 +146,24 @@ jobs:
           context: .
           push: false
           load: true
-          tags: artifact-site:subpath
-          build-args: ARTIFACT_BASE_PATH=/artifact-site
+          tags: verygist:subpath
+          build-args: ARTIFACT_BASE_PATH=/verygist
           cache-from: type=gha
       - name: Build fixed subpath image without build arguments
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: Dockerfile.artifact-site
+          file: Dockerfile.verygist
           push: false
           load: true
-          tags: artifact-site:fixed-subpath
+          tags: verygist:fixed-subpath
           cache-from: type=gha
       - name: Test subpath deployment and gateway cutover
-        run: node scripts/test-subpath.mjs artifact-site:subpath
+        run: node scripts/test-subpath.mjs verygist:subpath
         env:
           E2E_CHROME: ${{ steps.chrome.outputs.chrome-path }}
       - name: Test fixed subpath image
-        run: node scripts/test-subpath.mjs artifact-site:fixed-subpath
+        run: node scripts/test-subpath.mjs verygist:fixed-subpath
         env:
           E2E_CHROME: ${{ steps.chrome.outputs.chrome-path }}
       - uses: actions/upload-artifact@v4

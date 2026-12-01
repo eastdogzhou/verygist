@@ -8,9 +8,9 @@ Tokens are issued **per server**: one obtained on `https://a.example` is meaning
 HOST=$(printf %s "$BASE" | sed -E 's#^https?://##; s#/.*$##')
 TOKEN="${ARTIFACT_SITE_TOKEN:-}"
 [ -z "$TOKEN" ] && TOKEN="${ARTIFACT_HUB_TOKEN:-}"                                          # the product's previous name, still honoured
-[ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/artifact-site/tokens/$HOST" 2>/dev/null)
+[ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/verygist/tokens/$HOST" 2>/dev/null)
 [ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/artifact-hub/tokens/$HOST" 2>/dev/null)    # previous name
-[ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/artifact-site/token" 2>/dev/null)   # legacy, pre per-host
+[ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/verygist/token" 2>/dev/null)   # legacy, pre per-host
 [ -z "$TOKEN" ] && TOKEN=$(cat "$HOME/.config/artifact-hub/token" 2>/dev/null)    # legacy, previous name
 ```
 
@@ -54,7 +54,7 @@ curl -sS -X POST "$BASE/api/device/poll" -H 'content-type: application/json' \
 Once you have the `token`, **store it immediately — the plaintext is shown only this once** — under this server's host, report `user.email` so the user can confirm the bound identity, and automatically resume the exact pending task within the user's request. Do not ask the user to repeat the prompt or approve the same task again:
 
 ```bash
-mkdir -p "$HOME/.config/artifact-site/tokens" && printf %s '<token>' > "$HOME/.config/artifact-site/tokens/$HOST" && chmod 600 "$HOME/.config/artifact-site/tokens/$HOST"
+mkdir -p "$HOME/.config/verygist/tokens" && printf %s '<token>' > "$HOME/.config/verygist/tokens/$HOST" && chmod 600 "$HOME/.config/verygist/tokens/$HOST"
 ```
 
 If the authorization expires, stop polling and retain the pending task. Offer a fresh authorization link; on retry, start a new grant without asking the user to restate the work. Revoked credentials require reconnection. A denied authorization must not trigger repeated sign-in requests.

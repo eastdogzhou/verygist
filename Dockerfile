@@ -71,7 +71,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=archive-reader --chown=nextjs:nodejs /build/dist-archive ./dist-archive
 COPY --from=builder --chown=nextjs:nodejs /app/base-path.json ./base-path.json
-COPY LICENSE-APACHE LICENSE-MIT NOTICE ./
+COPY LICENSE NOTICE ./
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

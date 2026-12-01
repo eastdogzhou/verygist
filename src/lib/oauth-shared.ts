@@ -145,7 +145,7 @@ export function protectedResourceMetadata(issuer: string): Record<string, unknow
     authorization_servers: [issuer],
     bearer_methods_supported: ["header"],
     scopes_supported: [...SCOPES],
-    resource_name: "artifact-site",
+    resource_name: "verygist",
     resource_documentation: `${issuer}/for-agents`,
   };
 }
@@ -212,7 +212,7 @@ export function discoveryPreflight(): Response {
  */
 export function bearerChallenge(issuer: string, opts: { error?: "invalid_token" | "insufficient_scope"; description?: string; scope?: string } = {}): string {
   const quote = (value: string) => `"${value.replace(/["\\]/g, "").replace(/[\r\n]/g, " ")}"`;
-  const parts = [`realm=${quote("artifact-site")}`];
+  const parts = [`realm=${quote("verygist")}`];
   if (opts.error) parts.push(`error=${quote(opts.error)}`);
   if (opts.description) parts.push(`error_description=${quote(opts.description)}`);
   parts.push(`resource_metadata=${quote(resourceMetadataUrl(issuer))}`);

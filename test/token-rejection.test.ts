@@ -33,7 +33,7 @@ describe("token rejection codes", () => {
     const unknown = await ME(new Request(`${B}/api/auth/me`, { headers: bearer("ahp_from-another-server") }));
     expect(unknown.status).toBe(401);
     expect(await body(unknown)).toMatchObject({ code: "token_unknown" });
-    expect((await body(await ME(new Request(`${B}/api/auth/me`, { headers: bearer("ahp_from-another-server") })))).error).toMatch(/different artifact-site deployment/);
+    expect((await body(await ME(new Request(`${B}/api/auth/me`, { headers: bearer("ahp_from-another-server") })))).error).toMatch(/different verygist deployment/);
 
     const revoked = await ME(new Request(`${B}/api/auth/me`, { headers: bearer("ahp_gone") }));
     expect(revoked.status).toBe(401);

@@ -49,9 +49,9 @@ describe("artifact-site CLI", () => {
       for (const [action, status] of [["check", "missing"], ["install", "installed"], ["check", "current"], ["update", "current"]]) {
         expect(await cli("--json", "skill", action, "--bundled")).toBe(0);
         expect(lastJson().status).toBe(status);
-        expect(lastJson().directory).toBe(path.join(config, "skills/artifact-site"));
+        expect(lastJson().directory).toBe(path.join(config, "skills/verygist"));
       }
-      expect(await readFile(path.join(config, "skills/artifact-site/SKILL.md"), "utf8")).toContain("name: artifact-site");
+      expect(await readFile(path.join(config, "skills/verygist/SKILL.md"), "utf8")).toContain("name: verygist");
     } finally { vi.unstubAllEnvs(); }
   });
 
@@ -68,13 +68,13 @@ describe("artifact-site CLI", () => {
 
   it("without a token: exit 3 telling you to log in", async () => {
     expect(await cli("--base", server.url, "list")).toBe(3);
-    expect(err[0]).toMatch(/artifact-site login/);
+    expect(err[0]).toMatch(/verygist login/);
   });
 
   it("info --shares requires sign-in before making requests", async () => {
     const before = server.state.requests.length;
     expect(await cli("--base", server.url, "info", "example", "--shares")).toBe(3);
-    expect(err[0]).toMatch(/artifact-site login/);
+    expect(err[0]).toMatch(/verygist login/);
     expect(server.state.requests).toHaveLength(before);
   });
 
@@ -251,7 +251,7 @@ describe("artifact-site CLI", () => {
     expect(await cli("--help")).toBe(0);
     const help = out.join("\n");
     expect(help).toContain("my published artifacts");
-    expect(help).not.toContain("Run `artifact-site mcp`");
+    expect(help).not.toContain("Run `verygist mcp`");
     expect(help).not.toMatch(/^  (list|search|rename) /m);
     expect(help).toMatch(/^  find /m);
   });

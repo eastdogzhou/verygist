@@ -41,7 +41,7 @@ export const pages: Messages = {
   "This server does not know the application that sent you here (its client_id is not registered).": "本服务不认识把你带到这里的应用（它的 client_id 未注册）。",
   "This server has no identity provider, so it cannot authorize applications. Ask the operator to configure OIDC sign-in first.": "本服务没有配置身份提供方，无法授权应用。请先让运维配置 OIDC 登录。",
   // Shared header
-  "artifact-site home": "artifact-site 首页",
+  "verygist home": "verygist 首页",
   "Back to home": "回到首页",
   "Loading…": "加载中…",
   "Sign in": "登录",
@@ -56,21 +56,21 @@ export const pages: Messages = {
   "link": "链接",
 
   // Not found
-  "Site not found — artifact-site": "站点不存在 — artifact-site",
+  "Site not found — verygist": "站点不存在 — verygist",
   "Site not found": "站点不存在",
   "The site this link points to does not exist or has been deleted. Check that the link is correct.": "该链接指向的站点不存在或已被删除，请检查链接是否正确。",
   "Back to site": "返回站点",
   "Retry access": "重新尝试",
   "You do not have permission to edit this site. Contact the site owner or the person who sent you the link to request edit access.": "你没有编辑此站点的权限。请联系站点所有者或向你发送链接的人申请编辑权限。",
   "Access denied": "暂无访问权限",
-  "Access denied — artifact-site": "暂无访问权限 — artifact-site",
+  "Access denied — verygist": "暂无访问权限 — verygist",
   "You are not signed in. Sign in, then try opening this link again.": "你尚未登录。请先登录，再尝试打开此链接。",
   "Your current account does not have access to this site. Contact the site owner or the person who sent you the link, then retry once access is granted.": "当前账号没有访问此站点的权限。请联系站点所有者或向你发送链接的人，获得授权后重试。",
   "You do not have access to this site. Contact the site owner or the person who sent you the link, then retry once access is granted.": "你没有访问此站点的权限。请联系站点所有者或向你发送链接的人，获得授权后重试。",
   "Current account: {account}": "当前账号：{account}",
   "Sign in and retry": "登录后重试",
   "Version not found": "版本不存在",
-  "Version not found — artifact-site": "版本不存在 — artifact-site",
+  "Version not found — verygist": "版本不存在 — verygist",
   "The version this link points to does not exist or has been deleted. Try opening the current version of the site.": "该链接指向的版本不存在或已被删除，请尝试打开站点的当前版本。",
   "Open current version": "打开当前版本",
   "Site taken down": "站点已下架",
@@ -105,7 +105,7 @@ export const pages: Messages = {
   "Next": "下一页",
 
   // /publish-from-page
-  "Publish the page you are looking at — artifact-site": "发布正在看的网页 — artifact-site",
+  "Publish the page you are looking at — verygist": "发布正在看的网页 — verygist",
   "Drag a button to your bookmarks bar; after that any page (including local file:// files) can be published as a shareable link in one click.":
     "把一个按钮拖到书签栏，之后任何页面（含本地 file:// 文件）都能一键发布成可分享的链接。",
 
@@ -115,13 +115,13 @@ export const pages: Messages = {
     "把一个地址发给你的 AI，它就能把前端产物发布成可分享、可在线编辑的链接。",
 
   // /s/[slug]/edit
-  "Edit {title} — artifact-site": "编辑 {title} — artifact-site",
+  "Edit {title} — verygist": "编辑 {title} — verygist",
 
   // /v/[token]
-  "This link is no longer valid — artifact-site": "链接已失效 — artifact-site",
-  "Protected content, visible after signing in · artifact-site": "受保护的内容，登录可见 · artifact-site",
-  "Protected content, visible to invited members only · artifact-site": "受保护的内容，仅指定成员可见 · artifact-site",
-  "Protected content, passcode required · artifact-site": "受保护的内容，需访问码 · artifact-site",
+  "This link is no longer valid — verygist": "链接已失效 — verygist",
+  "Protected content, visible after signing in · verygist": "受保护的内容，登录可见 · verygist",
+  "Protected content, visible to invited members only · verygist": "受保护的内容，仅指定成员可见 · verygist",
+  "Protected content, passcode required · verygist": "受保护的内容，需访问码 · verygist",
   "This link is no longer valid": "链接已失效",
   "This share link does not exist, has been revoked, or has expired. Ask the person who shared it for a new link.":
     "这个分享链接不存在、已被撤销，或者已经过期。请向分享给你的人索取新的链接。",

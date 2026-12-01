@@ -3,7 +3,7 @@ export type PackagePickedFiles = { path: string; file: File }[] & { folder?: boo
 export function packageForFiles(files: PackagePickedFiles): PackageOptions | undefined {
   if (files.folder || files.directories?.length || files.some(f => f.path.includes("/") || f.file.webkitRelativePath)) return { source: "folder", directories: files.directories ?? [] };
   if (files.length === 1 && archiveFormat(files[0].path)) return { source: "archive", name: files[0].file.name };
-  if (files.length > 1 || (files.length === 1 && !/\.(html?|pdf|pptx?|docx?)$/i.test(files[0].path))) return { source: "folder", directories: [] };
+  if (files.length > 1 || (files.length === 1 && !/\.(html?|pdf|md|markdown|pptx?|docx?)$/i.test(files[0].path))) return { source: "folder", directories: [] };
 }
 export function checkArchiveSize(files: PackagePickedFiles, options: PackageOptions, cap = DEFAULT_ARCHIVE_MAX_BYTES) {
   if (options.source === "archive" && files[0].file.size > cap) return false;

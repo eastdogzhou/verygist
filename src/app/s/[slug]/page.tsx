@@ -25,6 +25,7 @@ import { extractDescription } from "@/lib/upload";
 // Same origin resolver the /for-agents surfaces use: ARTIFACT_PUBLIC_URL, else the forwarded Host.
 import { resolvePublicBase } from "@/lib/publish-skill";
 import { canReadVersion, canReadSite, logSiteOpen } from "@/lib/share";
+import { markSiteRead } from "@/lib/site-reads";
 import { resolveSession } from "@/lib/session";
 import { anonIdFromRequest } from "@/lib/anon";
 import { afterResponse } from "@/lib/after-response";
@@ -89,13 +90,13 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
   const { bag, view, state } = await pageContext(slug, sp?.version);
   if (state !== "ready" || !view) {
     const t = await getT();
-    const title = state === "missing" ? t("Site not found — artifact-site")
-      : state === "version-missing" ? t("Version not found — artifact-site")
-      : state === "removed" ? t("Site taken down") : t("Access denied — artifact-site");
+    const title = state === "missing" ? t("Site not found — verygist")
+      : state === "version-missing" ? t("Version not found — verygist")
+      : state === "removed" ? t("Site taken down") : t("Access denied — verygist");
     return { title, description: null, robots: { index: false, follow: false } };
   }
 
-  const title = `${view.site.title} — artifact-site`;
+  const title = `${view.site.title} — verygist`;
   // Best-effort: a missing/unreadable entry must never fail the page, only leave the card plainer.
   let description: string | null = null;
   try {
@@ -103,6 +104,9 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
     description = extractDescription(Buffer.from(bytes.slice(0, META_SCAN_BYTES)).toString("utf8"));
   } catch {
     description = null;
+  }
+  if (!description && view.site.summary) {
+    description = view.site.summary;
   }
 
   const url = `${resolvePublicBase(bag)}/s/${slug}`;
@@ -116,7 +120,7 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
     // Neither openGraph nor twitter accepts null for description (only the top-level field does),
     // so both are left to derive from the resolved one above. Spelling `undefined` here instead
     // would be the same mistake in a different place: it reads as "unset", and unset inherits.
-    openGraph: { type: "article", siteName: "artifact-site", title, url },
+    openGraph: { type: "article", siteName: "verygist", title, url },
     twitter: { card: "summary", title },
     alternates: { canonical: url },
     robots: { index: false, follow: false },
@@ -156,6 +160,9 @@ export default async function ViewerPage({
   // a view. And after the RESPONSE: the collapse SELECT + INSERT are bookkeeping, and on a
   // Postgres deployment they were two network round-trips the reader waited on for nothing.
   afterResponse(() => logSiteOpen(request, view.site, session, anonIdFromRequest(request)));
+  if (session?.userId) {
+    afterResponse(() => markSiteRead(session.userId, view.site.id, view.version.id).catch(() => {}));
+  }
 
   if (presentation === "1") return <PresentationViewer title={view.site.title} src={`/api/preview/${slug}/?v=${encodeURIComponent(view.version.id)}`} returnTo={`/s/${slug}${requestedVersion ? `?version=${encodeURIComponent(requestedVersion)}` : ""}`}/>;
 
@@ -189,6 +196,9 @@ export default async function ViewerPage({
         slug={slug}
         title={view.site.title}
         kind={view.site.kind}
+        sourceAgent={view.site.sourceAgent ?? null}
+        summary={view.site.summary ?? null}
+        tags={view.site.tags ?? []}
         published={published === "1"}
         visibility={view.site.visibility}
         permissions={permissions}

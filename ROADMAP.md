@@ -107,7 +107,7 @@ not find a page titled "quota alerts". The plan is a hybrid search that stays op
 ### A small runtime for artifacts — decision pending
 
 Hosted alternatives let an artifact call a model and keep state. [PRODUCT.md](PRODUCT.md) says
-artifact-site hosts finished files and runs no backends, and that line is worth keeping. The
+verygist hosts finished files and runs no backends, and that line is worth keeping. The
 candidate middle ground is two narrow capabilities, off by default and scoped to one site: a
 key–value store (`window.artifactSite.kv`) and form submissions collected into the owner's site
 settings. Enough for a poll, a sign-up sheet or a status board; not a platform. Decide before

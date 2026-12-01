@@ -361,7 +361,7 @@ export function authorizationFailurePage(error: unknown): Response {
   const message = status >= 500 ? "Something went wrong while answering the request. Please start again from the application." : (error as Error).message;
   const safe = message.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Authorization did not complete — artifact-site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Authorization did not complete — verygist</title>
 <style>body{margin:0;display:grid;place-items:center;min-height:100vh;font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fdfdfd;color:#171a17}
 main{max-width:26rem;padding:2rem}h1{font-size:1.4rem;font-weight:600;margin:0 0 .6rem}p{margin:0 0 1.2rem;color:#626862}
 a{display:inline-block;margin-right:.8rem;padding:.55rem .9rem;border:1px solid #e3e7e1;border-radius:7px;color:#171a17;text-decoration:none;font-weight:500;font-size:.9rem}</style></head>

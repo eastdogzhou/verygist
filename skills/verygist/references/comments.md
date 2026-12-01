@@ -9,7 +9,7 @@ reason to silently fall back to `publish` or `fork`.
    use the slug supplied by the artifact context/page and pass that exact token as `share_token`
    (MCP) or `ARTIFACT_SITE_SHARE_TOKEN` (CLI); never guess a slug from the token. Do not paste
    credentials into logs or generated artifacts.
-2. Use `artifact_site_comments_list` or `artifact-site comments list <slug> --json`.
+2. Use `artifact_site_comments_list` or `verygist comments list <slug> --json`.
    Defaults: current version, main discussion; a presented share defaults to its own discussion
    and fixed version (if any). Explicit `aggregate:true` / `--aggregate` permits authorized
    managers to combine discussions through the main entrance. `all_versions:true` /
@@ -32,7 +32,7 @@ reason to silently fall back to `publish` or `fork`.
    intervening changes. Without source/edit permission, report what access is missing.
 6. Record the latest version you actually read as `expected_version` / `--expected-version`.
    Edit locally and validate. Use `artifact_site_edit` for one text file; `artifact_site_update`
-   or `artifact-site update <slug> <path> --expected-version <baseline>` for a whole artifact.
+   or `verygist update <slug> <path> --expected-version <baseline>` for a whole artifact.
    Whole-project replacement must include all retained files; omitted files are removed. Documents
    are re-uploaded as a whole file. Each successful content update creates a new version at the
    original site address. Do not rename or move the official designation unless requested.
@@ -47,14 +47,14 @@ reason to silently fall back to `publish` or `fork`.
 Example (credentials are already configured; original and baseline may differ):
 
 ```bash
-artifact-site comments list SITE --status open --json
-artifact-site comments context SITE THREAD --json
-artifact-site comments read SITE THREAD --json
-artifact-site read SITE --version-id ORIGINAL --file index.html --json
-artifact-site info SITE --json
-artifact-site export SITE --version-id BASELINE --out source.zip --json
+verygist comments list SITE --status open --json
+verygist comments context SITE THREAD --json
+verygist comments read SITE THREAD --json
+verygist read SITE --version-id ORIGINAL --file index.html --json
+verygist info SITE --json
+verygist export SITE --version-id BASELINE --out source.zip --json
 # Unpack, inspect, modify and validate locally. Then update the SAME slug:
-artifact-site update SITE ./output --expected-version BASELINE --operation-key feedback-fix-001 --json
+verygist update SITE ./output --expected-version BASELINE --operation-key feedback-fix-001 --json
 ```
 
 

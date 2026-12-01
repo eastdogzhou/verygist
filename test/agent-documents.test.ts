@@ -7,8 +7,8 @@ import { DEFAULT_BASE, resolvePublicBase } from "@/lib/publish-skill";
 afterEach(() => vi.unstubAllEnvs());
 
 const documents = [
-  { path: "/AGENTS.md", get: agentsGET, type: "text/markdown", title: "# Using artifact-site" },
-  { path: "/llms.txt", get: indexGET, type: "text/plain", title: "# artifact-site" },
+  { path: "/AGENTS.md", get: agentsGET, type: "text/markdown", title: "# Using verygist" },
+  { path: "/llms.txt", get: indexGET, type: "text/plain", title: "# verygist" },
   { path: "/for-agents.md", get: guideGET, type: "text/markdown", title: "---\nname:" },
 ];
 
@@ -32,7 +32,7 @@ describe.each(["", "/artifact-site", "/tools/artifact-site"])("anonymous agent d
     const body = await response.text();
     expect(body.startsWith(title)).toBe(true);
     expect(body).toContain(base);
-    expect(body).not.toMatch(/\{\{BASE_URL\}\}|artifact-site\.example\.com|internal:4300/);
+    expect(body).not.toMatch(/\{\{BASE_URL\}\}|verygist\.example\.com|internal:4300/);
     if (path !== "/for-agents.md") {
       const links = [...body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(match => match[1]);
       expect(links.length).toBeGreaterThan(0);

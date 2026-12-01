@@ -5,7 +5,7 @@ import { getT } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: t("Site not found — artifact-site"),
+    title: t("Site not found — verygist"),
     description: null,
   };
 }

@@ -56,7 +56,7 @@ describe.skipIf(!base || !token)("remote MCP final image", () => {
       expect(Buffer.concat(chunks)).toEqual(binary);
       const env: NodeJS.ProcessEnv = { ...process.env, ARTIFACT_SITE_URL: base!, ARTIFACT_SITE_TOKEN: token! };
       const cli = (args: string[], input?: string): Promise<ReturnType<typeof JSON.parse>> => new Promise((resolve, reject) => {
-        const child = execFile(process.execPath, ["cli/bin/artifact-site.js", "--json", ...args], { env, encoding: "utf8", timeout: 60000 }, (error, stdout) => {
+        const child = execFile(process.execPath, ["cli/bin/verygist.js", "--json", ...args], { env, encoding: "utf8", timeout: 60000 }, (error, stdout) => {
           if (error) reject(error); else { try { resolve(JSON.parse(stdout)); } catch (error) { reject(error); } }
         });
         child.stdin?.end(input);

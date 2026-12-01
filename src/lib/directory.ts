@@ -45,13 +45,22 @@ export async function readDirectory(
         ? `(${owner})`
         : `EXISTS (SELECT 1 FROM authorization_site_members c WHERE c.site_id=s.id AND c.subject_type<>'everyone' AND c.user_id=$1)`;
   const sharing = directorySharingSql();
-  const base = `FROM sites s LEFT JOIN folder_assignments fa ON fa.site_id=s.id AND fa.user_id=$1 WHERE s.deleted_at IS NULL AND s.current_version_id IS NOT NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id=s.tenant_id AND t.disabled_at IS NULL) AND (${scope})`;
+  const base = `FROM sites s LEFT JOIN folder_assignments fa ON fa.site_id=s.id AND fa.user_id=$1 LEFT JOIN site_reads sr ON sr.site_id=s.id AND sr.user_id=$1 WHERE s.deleted_at IS NULL AND s.current_version_id IS NOT NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id=s.tenant_id AND t.disabled_at IS NULL) AND (${scope})`;
   const sharingFilter = query.scope === "owned" && query.sharing && query.sharing !== "all"
     ? ` AND ${query.sharing === "private" ? "NOT " : ""}${sharing.shared}` : "";
+  const unreadExpr = `(sr.last_read_version_id IS NULL OR sr.last_read_version_id <> s.current_version_id)`;
+  const recentCutoff = Date.now() - 7 * 86_400_000;
+  const openCommentsExpr = `EXISTS (SELECT 1 FROM comment_spaces cs JOIN comment_threads ct ON ct.space_id=cs.id WHERE cs.site_id=s.id AND ct.status='open')`;
   const [ownedCount] = query.scope === "owned" ? await rbacQuery(`SELECT COUNT(*) AS n ${base}`, params) : [];
   let searched = base;
-  if (query.q)
-    searched += ` AND lower(s.title) LIKE lower(${add(`%${query.q.replace(/[\\%_]/g, "\\$&")}%`)}) ESCAPE '\\'`;
+  if (query.q) {
+    const pattern = add(`%${query.q.replace(/[\\%_]/g, "\\$&")}%`);
+    searched += ` AND (lower(s.title) LIKE lower(${pattern}) ESCAPE '\\' OR lower(COALESCE(s.summary,'')) LIKE lower(${pattern}) ESCAPE '\\' OR lower(COALESCE(s.tags,'')) LIKE lower(${pattern}) ESCAPE '\\' OR lower(COALESCE(s.source_agent,'')) LIKE lower(${pattern}) ESCAPE '\\')`;
+  }
+  if (query.tag) {
+    const tagPattern = add(`%"${query.tag.replace(/["\\%_]/g, "\\$&")}"%`);
+    searched += ` AND lower(COALESCE(s.tags,'')) LIKE lower(${tagPattern}) ESCAPE '\\'`;
+  }
   // Folder counts reflect search and sharing; filter counts reflect search and folder.
   const groups = await rbacQuery(`SELECT fa.folder_id,COUNT(*) AS n ${searched}${sharingFilter} GROUP BY fa.folder_id`, params);
   const counts = { all: 0, unfiled: 0, byId: {} as Record<string, number> };
@@ -69,6 +78,27 @@ export async function readDirectory(
   ) : [];
   const sharingCounts = sharingCount ? {all:Number(sharingCount.n),shared:Number(sharingCount.shared),private:Number(sharingCount.n)-Number(sharingCount.shared)} : undefined;
   where += sharingFilter;
+  const [filterCountRow] = query.scope !== "public" && userId ? await rbacQuery(
+    `SELECT COUNT(*) AS n,
+      COALESCE(SUM(CASE WHEN ${unreadExpr} THEN 1 ELSE 0 END),0) AS unread,
+      COALESCE(SUM(CASE WHEN s.updated_at >= $${params.length + 1} THEN 1 ELSE 0 END),0) AS updated,
+      COALESCE(SUM(CASE WHEN ${openCommentsExpr} THEN 1 ELSE 0 END),0) AS comments
+     ${where}`,
+    [...params, recentCutoff],
+  ) : [];
+  const filterCounts = filterCountRow
+    ? {
+        all: Number(filterCountRow.n),
+        unread: Number(filterCountRow.unread),
+        updated: Number(filterCountRow.updated),
+        comments: Number(filterCountRow.comments),
+      }
+    : undefined;
+  if (query.scope !== "public" && userId) {
+    if (query.filter === "unread") where += ` AND ${unreadExpr}`;
+    else if (query.filter === "updated") where += ` AND s.updated_at >= ${add(recentCutoff)}`;
+    else if (query.filter === "comments") where += ` AND ${openCommentsExpr}`;
+  }
   const [count] = await rbacQuery(`SELECT COUNT(*) AS n ${where}`, params);
   const total = Number(count.n);
   const page = Math.min(
@@ -81,11 +111,12 @@ export async function readDirectory(
       : "s.updated_at DESC,s.slug";
   const seq = config.dbDriver === "sqlite" ? "rowid" : "seq";
   const rows = await rbacQuery(
-    `WITH selected AS (SELECT s.*,fa.folder_id ${where} ORDER BY ${order} LIMIT ${add(DIRECTORY_PAGE_SIZE)} OFFSET ${add(page * DIRECTORY_PAGE_SIZE)})
+    `WITH selected AS (SELECT s.*,fa.folder_id,${userId && query.scope !== "public" ? `CASE WHEN ${unreadExpr} THEN 1 ELSE 0 END` : "0"} AS unread ${where} ORDER BY ${order} LIMIT ${add(DIRECTORY_PAGE_SIZE)} OFFSET ${add(page * DIRECTORY_PAGE_SIZE)})
     SELECT s.*,v.entry,
       ${query.scope === "owned" ? `(${sharing.audience}) AS sharing_audience,CASE WHEN ${sharing.members} THEN 1 ELSE 0 END AS sharing_members,CASE WHEN ${sharing.links} THEN 1 ELSE 0 END AS sharing_links,` : ""}
       (SELECT COUNT(*) FROM versions vc WHERE vc.site_id=s.id) AS version_count,
       (SELECT COUNT(*) FROM versions ov WHERE ov.site_id=s.id AND ov.${seq} <= (SELECT ${seq} FROM versions WHERE id=s.official_version_id)) AS official_version_number,
+      (SELECT COUNT(*) FROM comment_spaces cs JOIN comment_threads ct ON ct.space_id=cs.id WHERE cs.site_id=s.id AND ct.status='open') AS open_comment_count,
       ${query.scope === "owned" ? `(SELECT COUNT(*) FROM site_views sv WHERE sv.site_id=s.id)+(SELECT COUNT(*) FROM share_views sv WHERE sv.site_id=s.id)+COALESCE((SELECT opens FROM archived_view_counts av WHERE av.site_id=s.id),0)` : "NULL"} AS total_views,
       CASE WHEN (${owner}) THEN 'owner'
         WHEN EXISTS (SELECT 1 FROM authorization_site_members c WHERE c.site_id=s.id AND c.user_id=$1 AND c.role='admin') THEN 'site-admin'
@@ -125,6 +156,7 @@ export async function readDirectory(
     }} : {})})),
     ownedTotal: query.scope === "owned" ? Number(ownedCount?.n) : undefined,
     sharingCounts,
+    filterCounts,
     permissions,
     total,
     query: { ...query, page },

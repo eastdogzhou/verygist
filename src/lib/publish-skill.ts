@@ -23,7 +23,7 @@ import { parsePublicUrl } from "@/lib/public-base";
  * says otherwise. Keep it EQUAL to the address in the markdown — a mismatch silently disables the
  * rewrite (nothing to find), which the parity test below turns into a failure rather than a mystery.
  */
-export const DEFAULT_BASE = "https://artifact-site.example.com";
+export const DEFAULT_BASE = "https://verygist.example.com";
 
 /** Response header every API answer and /for-agents.md carry: the version of the guide this deployment serves. */
 export const SKILL_VERSION_HEADER = "x-artifact-site-skill-version";

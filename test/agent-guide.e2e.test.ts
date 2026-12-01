@@ -22,7 +22,7 @@ describe.skipIf(!base)("agent connection guide", () => {
     expect(await page.$eval("#cli", (el) => el.hasAttribute("hidden"))).toBe(false);
     // The disposable image has no OIDC. Never offer a browser login that cannot complete.
     expect(await page.$eval("#cli", (el) => el.textContent)).toContain("Browser sign-in is not configured");
-    expect(await page.$$eval("#cli code", (els) => els.map((el) => el.textContent).join("\n"))).not.toContain("artifact-site login");
+    expect(await page.$$eval("#cli code", (els) => els.map((el) => el.textContent).join("\n"))).not.toContain("verygist login");
     const historyLength = await page.evaluate(() => history.length);
     await page.click("#tab-cli");
     expect(await page.evaluate(() => history.length)).toBe(historyLength);
@@ -34,7 +34,7 @@ describe.skipIf(!base)("agent connection guide", () => {
     expect(await page.$eval("#mcp", el => el.textContent)).toContain("What artifacts have I published?");
     await page.type('#mcp-access-token', "test-configuration-token");
     const code = await page.$eval('#mcp button[aria-label="Copy configuration"]', (el) => el.parentElement!.querySelector("code")!.textContent!);
-    expect(JSON.parse(code).mcpServers["artifact-site"].url).toMatch(/\/mcp$/);
+    expect(JSON.parse(code).mcpServers["verygist"].url).toMatch(/\/mcp$/);
     await page.click('#mcp button[aria-label="Copy configuration"]');
     expect(await page.evaluate(() => document.documentElement.dataset.copied)).toBe(code);
     await page.goBack(); await page.waitForSelector('#tab-cli[aria-selected="true"]');
@@ -101,7 +101,7 @@ describe.skipIf(!base)("agent connection guide", () => {
     await page.screenshot({ path: "test-results/mcp-visible-token-mobile.png" });
     await page.click('#mcp button[aria-label="Copy configuration"]');
     const copied = await page.evaluate(() => document.documentElement.dataset.copied!);
-    expect(JSON.parse(copied).mcpServers["artifact-site"].headers.Authorization).toBe("Bearer ahp_ui_fixture_only");
+    expect(JSON.parse(copied).mcpServers["verygist"].headers.Authorization).toBe("Bearer ahp_ui_fixture_only");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.reload({ waitUntil: "networkidle0" });
     expect(await page.$eval('#mcp-access-token', (el) => (el as HTMLInputElement).value)).toBe("");

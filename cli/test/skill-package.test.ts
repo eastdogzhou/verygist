@@ -11,7 +11,7 @@ vi.mock("node:fs/promises", async importOriginal => {
 });
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
-function release(files = { "SKILL.md": "---\nname: artifact-site\ndescription: Test\n---\n", "references/auth.md": "# Authenticate\n" }) {
+function release(files = { "SKILL.md": "---\nname: verygist\ndescription: Test\n---\n", "references/auth.md": "# Authenticate\n" }) {
   const rows = Object.entries(files).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([file, content]) => ({ file, content, hash: sha(content) }));
   const version = sha(rows.map(r => `${r.file}\0${r.hash}\n`).join(""));
   const manifest = `format\t1\nrelease\tv0.6.0\nversion\t${version}\n` + rows.map(r => `file\t${r.hash}\t${r.file}\n`).join("");
@@ -32,7 +32,7 @@ describe("official skill package installation", () => {
     try {
       await installSkill({ directory, action: "install", fetch: one.fetch as typeof fetch });
       vi.mocked(rm).mockImplementation(async (file, options) => {
-        if (String(file).startsWith(path.join(parent, ".artifact-site-stage-"))) throw Object.assign(new Error("Staging cleanup failed"), { code: "EBUSY" });
+        if (String(file).startsWith(path.join(parent, ".verygist-stage-"))) throw Object.assign(new Error("Staging cleanup failed"), { code: "EBUSY" });
         return original.rm(file, options);
       });
       const corrupt = (async (url: string | URL | Request) => String(url).endsWith("skill--references--auth.md") ? new Response("corrupt") : two.fetch(url)) as typeof fetch;

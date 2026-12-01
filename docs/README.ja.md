@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/artifact-site-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/artifact-site-banner.png">
-    <img src="assets/artifact-site-banner.png" alt="artifact-site — AI が生成したページやドキュメントを、自分のサーバー上でまとめて管理する場所。オープンソース、セルフホスト、エージェント対応。" width="1000">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/verygist-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/verygist-banner.png">
+    <img src="assets/verygist-banner.png" alt="verygist — AI が生成したページやドキュメントを、自分のサーバー上でまとめて管理する場所。オープンソース、セルフホスト、エージェント対応。" width="1000">
   </picture>
 </p>
 
-<h1 align="center">artifact-site</h1>
+<h1 align="center">verygist</h1>
 
 <p align="center">
   <a href="../README.md">English</a> |
@@ -18,30 +18,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml"><img src="https://github.com/lexmount/artifact-site/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#ライセンス"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg" alt="ライセンス: Apache-2.0 OR MIT"></a>
+  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="#ライセンス"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="ライセンス: Apache-2.0"></a>
   <a href="../.nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
   <a href="../ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="ロードマップ"></a>
-  <a href="https://www.npmjs.com/package/@artifact-site/cli"><img src="https://img.shields.io/npm/v/@artifact-site/cli" alt="npm"></a>
-  <a href="https://github.com/lexmount/artifact-site/releases/latest"><img src="https://img.shields.io/github/v/release/lexmount/artifact-site" alt="GitHub Release"></a>
+  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
+  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
 </p>
 
 <p align="center"><sub>この文書は<a href="../README.md">英語版</a>と同期して更新しています。内容に相違がある場合は英語版が優先します。</sub></p>
 
 今では多くの AI エージェントを選べますが、成果物はパソコン、チャット履歴、各プラットフォームのクラウドに散らばり、まとめて管理・共有したり、振り返ったりするのが難しくなっています。
 
-**artifact-site は、Claude Artifacts や OpenAI Sites に似た、個人・チーム向けのセルフホスト型ワークスペースです。** さまざまなエージェントが作成を担当し、artifact-site が成果物を一元管理します。ページやドキュメントをリンクにして、共有、コメントやフィードバック、アクセス制御、バージョン管理を容易にします。使い慣れたエージェントも CLI や MCP を通じて、編集・公開・検索・更新を続けられます。
+**verygist は、Claude Artifacts や OpenAI Sites に似た、個人・チーム向けのセルフホスト型ワークスペースです。** さまざまなエージェントが作成を担当し、verygist が成果物を一元管理します。ページやドキュメントをリンクにして、共有、コメントやフィードバック、アクセス制御、バージョン管理を容易にします。使い慣れたエージェントも CLI や MCP を通じて、編集・公開・検索・更新を続けられます。
 
-artifact-site はセルフホストすることも、Lexmount がホストするクラウド版を利用することもできます。
-
-> **[クラウド版を利用する](https://yours.lexmount.com/artifact-site)** — Lexmount がホストするため、自分でデプロイする必要はありません。ファイルをドラッグ＆ドロップするだけで公開され、共有リンクを取得できます。サインインせずにアップロードすることも、**Google または GitHub でサインイン**して、サイトを保存し、フォルダーで整理し、各リンクを開ける人を管理することもできます。
->
-> 匿名でアップロードした内容は数日で期限切れになります。
-
-<p align="center"><img src="assets/demo.gif" alt="HTML のダッシュボードを artifact-site にドロップすると、数秒でリンクになり、サンドボックス化されたフレームで表示され、共有パネルからリンクをコピーできる" width="820"></p>
-<p align="center"><sub><b>ファイルをドロップして、リンクを受け取り、共有する。</b>公開した成果物をオンラインで確認し、共有設定で誰が開けるかを決められます。</sub></p>
-
-## artifact-site を選ぶ理由
+## verygist を選ぶ理由
 
 - **成果物を一か所に。** ページやドキュメントをフォルダーで整理し、全文検索（中国語にも対応）で探せます。チームメンバーもエージェントも、権限のある成果物を見つけられます。
 - **ドロップするだけで共有。** HTML、ビルドフォルダー、ZIP、ドキュメントをアップロードするとリンクが得られます。大きなサイトは分割してアップロードされます。全員、サインイン済みユーザー、指定した人、アクセスコードを持つ人に共有できます。
@@ -50,16 +41,16 @@ artifact-site はセルフホストすることも、Lexmount がホストする
 
 ## ホスティング製品との比較
 
-| チームの検討事項 | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites（OpenAI） | artifact-site |
+| チームの検討事項 | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites（OpenAI） | verygist |
 | --- | --- | --- | --- |
 | ホスティング | Anthropic が管理 | OpenAI が管理 | **自分のサーバー**。ファイルはローカルまたは S3 互換ストレージに保存 |
 | 公開方法 | Claude / Claude Code 内 | ChatGPT Sites 内 | ファイルアップロード、CLI、リモート MCP で**任意のツール**から |
 | 主なコンテンツ | インタラクティブな成果物 | ホストされた Web サイトやアプリ | 静的 HTML、ビルドフォルダー、ZIP、PDF、Office ドキュメント¹ |
 | 認証基盤 | Claude アカウント | ChatGPT アカウント | Google、Keycloak、Okta などの**自分の OIDC プロバイダー** |
 
-¹ Office のオンラインプレビューには Gotenberg が必要です。artifact-site は完成したファイルをホストし、アプリのバックエンドやビルド処理は実行しません。
+¹ Office のオンラインプレビューには Gotenberg が必要です。verygist は完成したファイルをホストし、アプリのバックエンドやビルド処理は実行しません。
 
-Claude Artifacts と ChatGPT Sites は、作成とホスティングによる共有を組み合わせています。artifact-site はこれらのワークフローを補完し、さまざまなツールで作ったページやドキュメントを、自分のインフラ上の共有スペースに集めます。
+Claude Artifacts と ChatGPT Sites は、作成とホスティングによる共有を組み合わせています。verygist はこれらのワークフローを補完し、さまざまなツールで作ったページやドキュメントを、自分のインフラ上の共有スペースに集めます。
 
 製品の機能や共有方法はプランによって異なり、変更されます。公式の [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) と [ChatGPT Sites](https://learn.chatgpt.com/docs/sites) のガイドを参照してください。
 
@@ -88,10 +79,10 @@ Web プロジェクトはアップロード前に静的ファイルへビルド�
 
 ## クイックスタート（ローカル環境）
 
-インストール不要の[クラウド版](https://yours.lexmount.com/artifact-site)を利用できます。ローカルにデプロイするには、以下の 3 コマンドを実行します。Git、Make、Bash、Docker 24 以上、Compose プラグイン 2.24 以上が必要です。macOS では Docker Desktop を、Windows では Docker Desktop の WSL 連携を有効にした WSL2 を使って実行してください。Node、ドメイン、認証プロバイダーの設定は不要です。
+ローカルにデプロイするには、以下の 3 コマンドを実行します。Git、Make、Bash、Docker 24 以上、Compose プラグイン 2.24 以上が必要です。macOS では Docker Desktop を、Windows では Docker Desktop の WSL 連携を有効にした WSL2 を使って実行してください。Node、ドメイン、認証プロバイダーの設定は不要です。
 
 ```bash
-git clone https://github.com/lexmount/artifact-site.git && cd artifact-site
+git clone https://github.com/eastdogzhou/verygist.git && cd verygist
 cp .env.example .env
 make build up
 ```
@@ -104,10 +95,10 @@ make build up
 <summary>試すファイルがない場合は、サンプルページを作成します</summary>
 
 ```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, artifact-site!</h1>' > hello.html
+printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
 ```
 
-`hello.html` をホームページにドロップ（または **Upload** を選択）します。「Hello, artifact-site!」が表示されるはずです。共有設定からリンクをコピーしてください。ローカル環境のリンクは同じマシンでしか開けません。
+`hello.html` をホームページにドロップ（または **Upload** を選択）します。「Hello, verygist!」が表示されるはずです。共有設定からリンクをコピーしてください。ローカル環境のリンクは同じマシンでしか開けません。
 
 </details>
 
@@ -115,28 +106,25 @@ printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, arti
 
 エージェントに合った入口を選んでください。
 
-- **Skill**: `npx skills add lexmount/artifact-site` — [エージェントスキル](../skills/artifact-site/SKILL.md)をインストールし、サーバーの URL をエージェントに伝えます。
-- **CLI**: `npm install -g @artifact-site/cli` — Node 24 以上が必要です。コマンド例は以下をご覧ください。
-- **MCP**: `https://your-server/mcp` — ChatGPT、Claude などの MCP クライアントから、サーバーの OAuth サインインで接続します。CLI のインストールは不要です。ローカル MCP サーバーしか起動できないクライアントは、代わりに CLI の `artifact-site mcp` を使えます。
+- **Skill**: `npx skills add eastdogzhou/verygist` — [エージェントスキル](../skills/verygist/SKILL.md)をインストールし、サーバーの URL をエージェントに伝えます。
+- **CLI**: `npm install -g @verygist/cli` — Node 24 以上が必要です。コマンド例は以下をご覧ください。
+- **MCP**: `https://your-server/mcp` — ChatGPT、Claude などの MCP クライアントから、サーバーの OAuth サインインで接続します。CLI のインストールは不要です。ローカル MCP サーバーしか起動できないクライアントは、代わりに CLI の `verygist mcp` を使えます。
 
-**CLI と MCP はデフォルトで非公開の作品を作成し、独立した共有リンクを自動生成しません。** 共有を依頼された場合は `artifact-site visibility <slug> unlisted` または MCP `artifact_site_set_visibility` を使います。
-
-<p align="center"><img src="assets/agent.gif" alt="コーディングエージェントが artifact-site の CLI でビルドフォルダーを公開し、共有リンクを返す" width="820"></p>
-<p align="center"><sub><b>あるいはコーディングエージェントに任せる。</b>エージェントガイド（<code>/for-agents.md</code>）、CLI、MCP サーバーがあれば、「これを公開してリンクをください」の一言で済みます。更新、検索、読み取りも同じように頼めます。</sub></p>
+**CLI と MCP はデフォルトで非公開の作品を作成し、独立した共有リンクを自動生成しません。** 共有を依頼された場合は `verygist visibility <slug> unlisted` または MCP `artifact_site_set_visibility` を使います。
 
 次の指示を Claude Code、Cursor、Codex など URL を読めるコーディングエージェントに渡します。サーバーのアドレスは、エージェントが到達できるものに置き換えてください。ホームページには、サーバーのアドレスを埋めた状態でコピーできるボタンもあります。
 
 ```text
-このプロジェクトの成果物を artifact-site に公開してください。公開ガイド: https://your-server/for-agents.md
+このプロジェクトの成果物を verygist に公開してください。公開ガイド: https://your-server/for-agents.md
 ```
 
 CLI の例（`login` には OIDC が必要です）：
 
 ```bash
-artifact-site login --base https://your-server        # 一度きりのデバイスサインイン
-artifact-site publish dist/ --title "Q3 dashboard"    # 公開してリンクを返す
-artifact-site find "quota"                           # 内容で検索
-artifact-site read YOUR_SITE_SLUG                    # サイトのスラッグに置き換えてテキストを読む
+verygist login --base https://your-server        # 一度きりのデバイスサインイン
+verygist publish dist/ --title "Q3 dashboard"    # 公開してリンクを返す
+verygist find "quota"                           # 内容で検索
+verygist read YOUR_SITE_SLUG                    # サイトのスラッグに置き換えてテキストを読む
 ```
 
 <details>
@@ -195,20 +183,17 @@ make dev          # 使い捨ての Postgres と開発サーバーを起動
 npm test          # ユニットテスト。外部サービスは不要
 ```
 
-コントリビューションの流れ、DCO の署名、CI の要件は [CONTRIBUTING.md](../CONTRIBUTING.md) を参照してください。バグや提案は [issues](https://github.com/lexmount/artifact-site/issues) へ、質問は [discussions](https://github.com/lexmount/artifact-site/discussions) へお寄せください。
+コントリビューションの流れ、DCO の署名、CI の要件は [CONTRIBUTING.md](../CONTRIBUTING.md) を参照してください。バグや提案は [issues](https://github.com/eastdogzhou/verygist/issues) へ、質問は [discussions](https://github.com/eastdogzhou/verygist/discussions) へお寄せください。
 
-artifact-site が役に立ったら、⭐ でほかの人にも見つけてもらえます。チームで利用中ですか？ [Discussions](https://github.com/lexmount/artifact-site/discussions) でお知らせください。利用チームとしてぜひ紹介させてください。
+verygist が役に立ったら、⭐ でほかの人にも見つけてもらえます。チームで利用中ですか？ [Discussions](https://github.com/eastdogzhou/verygist/discussions) でお知らせください。利用チームとしてぜひ紹介させてください。
 
 ## ライセンス
 
-次のいずれかのライセンスを選択できます。
+Apache License, Version 2.0（[LICENSE](../LICENSE)）の下でライセンスされています。
 
-- Apache License, Version 2.0（[LICENSE-APACHE](../LICENSE-APACHE)）
-- MIT license（[LICENSE-MIT](../LICENSE-MIT)）
+明示的に別段の記載がない限り、本プロジェクトへの包含を意図して提出された貢献は、追加条件なしで Apache-2.0 の下でライセンスされます。
 
-明示的に別段の表明をしない限り、あなたが本プロジェクトへの取り込みを意図して提出した貢献は、追加の条項や条件なしに上記のデュアルライセンスで提供されるものとします。
-
-© 2025–2026 LexMount. サードパーティのコンポーネントは [NOTICE](../NOTICE) に記載しています。
+© 2026 Victor Zhou. [artifact-site](https://github.com/lexmount/artifact-site)（© 2025–2026 LexMount, Apache-2.0）に基づく派生物です。サードパーティコンポーネントと帰属表示は [NOTICE](../NOTICE) に記載されています。
 
 ### ファイルパッケージ
 

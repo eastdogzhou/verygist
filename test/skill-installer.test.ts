@@ -13,10 +13,10 @@ const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 describe("shell skill installer", () => {
   it.each(["new", "empty", "unterminated", "auto", "edit-race", "pipe"])("installs and updates %s packages while preserving edits and credentials", async mode => {
     const dir = await mkdtemp(path.join(tmpdir(), "shell-skill-"));
-    const destination = ["auto", "pipe"].includes(mode) ? path.join(dir, "codex config/skills/artifact-site") : path.join(dir, "skill with spaces");
+    const destination = ["auto", "pipe"].includes(mode) ? path.join(dir, "codex config/skills/verygist") : path.join(dir, "skill with spaces");
     const bins = path.join(dir, "bin");
     await mkdir(bins);
-    const files: Record<string, string> = { "SKILL.md": "---\nname: artifact-site\ndescription: Test\n---\n", "references/auth.md": "# Auth\n" };
+    const files: Record<string, string> = { "SKILL.md": "---\nname: verygist\ndescription: Test\n---\n", "references/auth.md": "# Auth\n" };
     let corrupt = false;
     let unsafe = false;
     const manifest = () => {
@@ -42,7 +42,7 @@ const args=process.argv.slice(2), out=[];
 for(let i=0;i<args.length;i++) {
  if(args[i]==='--proto'||args[i]==='--proto-redir') {i++;continue;}
  if(args[i].startsWith('https://')) {
-  if(args[i] !== 'https://example.test/install.sh' && !args[i].startsWith('https://github.com/lexmount/artifact-site/releases/')) process.exit(99);
+  if(args[i] !== 'https://example.test/install.sh' && !args[i].startsWith('https://github.com/eastdogzhou/verygist/releases/')) process.exit(99);
   out.push(process.env.SKILL_TEST_ORIGIN + new URL(args[i]).pathname);
  } else out.push(args[i]);
 }

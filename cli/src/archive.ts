@@ -85,7 +85,7 @@ export async function inspect(target: string, packagePaths = false): Promise<Loc
   if (/\.(rar|7z|tar|tar\.gz|tgz)$/i.test(abs)) return { type: "archive", file: abs, size: s.size };
   const kind = ext ? uploadFileKind(abs) : undefined;
   if (kind) return { type: kind, file: abs, size: s.size };
-  throw new Error(`Unsupported file type ${ext || "(none)"}: publish HTML, ZIP/RAR/7z/TAR/TAR.GZ/TGZ, a directory, or a pdf/pptx/ppt/docx/doc document`);
+  throw new Error(`Unsupported file type ${ext || "(none)"}: publish HTML, Markdown, ZIP/RAR/7z/TAR/TAR.GZ/TGZ, a directory, or a pdf/pptx/ppt/docx/doc document`);
 }
 
 /** Match the server's path contract before creating local staging files. */
@@ -99,7 +99,7 @@ export function safeRelativePath(input: string): string {
 export function preflightTree(files: WalkedFile[], limits: UploadLimits = DEFAULT_UPLOAD_LIMITS): void {
   if (files.length > limits.maxFiles || totalSize(files) > limits.maxBytes || files.some(f => f.size > limits.maxFileBytes)) throw new Error(`Project exceeds upload limits: ${limits.maxBytes} bytes total, ${limits.maxFileBytes} bytes per file, ${limits.maxFiles} files`);
   for (const f of files) safeRelativePath(f.relpath);
-  if (files.length === 1 && /\.pdf$/i.test(files[0].relpath)) return;
+  if (files.length === 1 && /\.(pdf|md|markdown)$/i.test(files[0].relpath)) return;
   const html = files.filter(f => f.relpath.toLowerCase().endsWith(".html"));
   if (!html.some(f => f.relpath === "index.html" || f.relpath.toLowerCase().endsWith("/index.html")) && html.length !== 1) throw new Error("The project needs an unambiguous HTML entry (prefer index.html). Image-only folders cannot be published independently.");
 }

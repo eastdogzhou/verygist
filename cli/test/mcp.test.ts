@@ -41,7 +41,7 @@ async function startRemote(): Promise<Remote> {
     const server = new McpServer({ name: "remote", version: "1" }, { instructions: "remote instructions" });
     server.registerTool("artifact_site_echo", { title: "Echo", description: "Echo", inputSchema: { text: z.string() }, annotations: { readOnlyHint: true } }, async ({ text }) => ({ content: [{ type: "text", text: `echo:${text}` }] }));
     server.registerTool("artifact_site_fail", { description: "Fails", inputSchema: {} }, async () => ({ content: [{ type: "text", text: "remote said no" }], isError: true }));
-    server.registerResource("skill", "artifact-site://skill", { mimeType: "text/markdown" }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: "# remote skill" }] }));
+    server.registerResource("skill", "verygist://skill", { mimeType: "text/markdown" }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: "# remote skill" }] }));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await server.connect(transport);
     await transport.handleRequest(req, res, body);
@@ -70,16 +70,16 @@ describe("signed out", () => {
   it("starts, lists the 30 bundled tools and answers every call with how to sign in", async () => {
     logs.length = 0;
     const { client, close } = await local({});
-    expect(client.getServerVersion()?.name).toBe("artifact-site");
+    expect(client.getServerVersion()?.name).toBe("verygist");
     expect(client.getInstructions()).toBe(bundledManifest().instructions);
     const { tools } = await client.listTools();
     expect(tools).toHaveLength(30);
     expect(tools.every((t) => t.name.startsWith("artifact_site_") && t.inputSchema.type === "object" && t.description)).toBe(true);
     const call = await client.callTool({ name: "artifact_site_find", arguments: {} });
     expect(call.isError).toBe(true);
-    expect(text(call)).toBe('Not signed in. Run "artifact-site login --base <url>" or set ARTIFACT_SITE_URL and ARTIFACT_SITE_TOKEN.');
-    expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(["artifact-site://skill"]);
-    await expect(client.readResource({ uri: "artifact-site://skill" })).rejects.toThrow(/Not signed in/);
+    expect(text(call)).toBe('Not signed in. Run "verygist login --base <url>" or set ARTIFACT_SITE_URL and ARTIFACT_SITE_TOKEN.');
+    expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(["verygist://skill"]);
+    await expect(client.readResource({ uri: "verygist://skill" })).rejects.toThrow(/Not signed in/);
     expect(logs.join("\n")).toMatch(/Not signed in/);
     await close();
   });
@@ -87,7 +87,7 @@ describe("signed out", () => {
   it("with an address but no token, names that address in the sign-in hint", async () => {
     const { client, close } = await local({ baseUrl: remote.url });
     const call = await client.callTool({ name: "artifact_site_find", arguments: {} });
-    expect(text(call)).toBe(`Not signed in to ${remote.url}. Run "artifact-site login --base ${remote.url}" or set ARTIFACT_SITE_TOKEN.`);
+    expect(text(call)).toBe(`Not signed in to ${remote.url}. Run "verygist login --base ${remote.url}" or set ARTIFACT_SITE_TOKEN.`);
     await close();
   });
 });
@@ -105,7 +105,7 @@ describe("signed in", () => {
     const failed = await client.callTool({ name: "artifact_site_fail", arguments: {} });
     expect(failed.isError).toBe(true);
     expect(text(failed)).toBe("remote said no");
-    expect((await client.readResource({ uri: "artifact-site://skill" })).contents[0]).toMatchObject({ text: "# remote skill" });
+    expect((await client.readResource({ uri: "verygist://skill" })).contents[0]).toMatchObject({ text: "# remote skill" });
     expect(remote.auth.length).toBeGreaterThan(3);
     expect(remote.auth.every((a) => a === `Bearer ${TOKEN}`)).toBe(true);
     await close();
@@ -119,7 +119,7 @@ describe("signed in", () => {
     expect((await client.listTools()).tools).toHaveLength(30);
     const call = await client.callTool({ name: "artifact_site_find", arguments: {} });
     expect(call.isError).toBe(true);
-    expect(text(call)).toBe(`${remote.url} rejected the token: it is invalid, expired or revoked. Run "artifact-site login --base ${remote.url}" again, or set a new ARTIFACT_SITE_TOKEN.`);
+    expect(text(call)).toBe(`${remote.url} rejected the token: it is invalid, expired or revoked. Run "verygist login --base ${remote.url}" again, or set a new ARTIFACT_SITE_TOKEN.`);
     expect((await client.callTool({ name: "artifact_site_find", arguments: {} })).isError).toBe(true);
     await close();
   });
@@ -194,7 +194,7 @@ describe("describeRemoteError", () => {
       expect(describeRemoteError(new StreamableHTTPError(403, wording + body), "https://x")).toBe(scope);
     }
     expect(describeRemoteError(new StreamableHTTPError(403, `Error POSTing to endpoint: ${JSON.stringify({ error: "Cross-site request rejected" })}`), "https://x"))
-      .toBe('https://x refused the request (Cross-site request rejected): the token may be invalid or expired. Run "artifact-site login --base https://x" again, or set a new ARTIFACT_SITE_TOKEN.');
+      .toBe('https://x refused the request (Cross-site request rejected): the token may be invalid or expired. Run "verygist login --base https://x" again, or set a new ARTIFACT_SITE_TOKEN.');
   });
 
   it("keeps a body that is not JSON readable", () => {
@@ -215,14 +215,14 @@ describe("artifact-site mcp (the binary)", () => {
 
   it("serves the bundled tools over stdio, signed out", async () => {
     const client = new Client({ name: "test", version: "1" });
-    await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(cliDir, "bin/artifact-site.js"), "mcp"], env, stderr: "pipe" }));
+    await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(cliDir, "bin/verygist.js"), "mcp"], env, stderr: "pipe" }));
     expect((await client.listTools()).tools).toHaveLength(30);
     expect((await client.callTool({ name: "artifact_site_find", arguments: {} })).isError).toBe(true);
     await client.close();
   });
 
   it("writes nothing but JSON-RPC to stdout, forwards when configured, and exits 0 when stdin ends", async () => {
-    const child = spawn(process.execPath, [path.join(cliDir, "bin/artifact-site.js"), "mcp"], { env: { ...env, ARTIFACT_SITE_URL: remote.url, ARTIFACT_SITE_TOKEN: TOKEN }, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(process.execPath, [path.join(cliDir, "bin/verygist.js"), "mcp"], { env: { ...env, ARTIFACT_SITE_URL: remote.url, ARTIFACT_SITE_TOKEN: TOKEN }, stdio: ["pipe", "pipe", "pipe"] });
     let stdout = "", stderr = "";
     child.stdout.on("data", (d) => { stdout += d; });
     child.stderr.on("data", (d) => { stderr += d; });

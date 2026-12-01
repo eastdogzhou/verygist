@@ -57,7 +57,7 @@ const META_SCAN_BYTES = 64 * 1024;
  *
  * A translation key (rendered through t() at the use site), like every other string on this page.
  */
-const DEAD_TITLE = "This link is no longer valid — artifact-site";
+const DEAD_TITLE = "This link is no longer valid — verygist";
 
 /**
  * What a protected link's preview card says.
@@ -69,9 +69,9 @@ const DEAD_TITLE = "This link is no longer valid — artifact-site";
  * by definition has no gate, lets the artifact describe itself.
  */
 const PROTECTED_DESCRIPTION: Record<Exclude<SharePolicy, "public">, string> = {
-  login: "Protected content, visible after signing in · artifact-site",
-  people: "Protected content, visible to invited members only · artifact-site",
-  passcode: "Protected content, passcode required · artifact-site",
+  login: "Protected content, visible after signing in · verygist",
+  people: "Protected content, visible to invited members only · verygist",
+  passcode: "Protected content, passcode required · verygist",
 };
 
 /**
@@ -86,15 +86,17 @@ const resolveTarget = cache(async (siteId: string, versionId?: string | null): P
   return version && version.siteId === site.id && await publicationPolicy.allowsVersion(site, version.id) ? { site: external, version } : null;
 });
 
-/** The artifact's own `<meta name="description">`, or null. Best-effort: unreadable storage makes
+/** The artifact's own `<meta name="description">`, or its summary metadata, or null. Best-effort: unreadable storage makes
  *  the card plainer, never breaks the page. */
 async function artifactDescription(site: Site, version: Version): Promise<string | null> {
   try {
     const bytes = await getStorage().read(site.id, version.id, version.entry);
-    return extractDescription(Buffer.from(bytes.slice(0, META_SCAN_BYTES)).toString("utf8"));
+    const extracted = extractDescription(Buffer.from(bytes.slice(0, META_SCAN_BYTES)).toString("utf8"));
+    if (extracted) return extracted;
   } catch {
-    return null;
+    /* ignore and fall back to metadata summary */
   }
+  return site.summary ?? null;
 }
 
 /**
@@ -119,7 +121,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   const target = await resolveTarget(share.siteId,share.versionId);
   if (!target) return { title: t(DEAD_TITLE), description: null };
 
-  const title = `${target.site.title} — artifact-site`;
+  const title = `${target.site.title} — verygist`;
   const description = share.policy === "public"
     ? await artifactDescription(target.site, target.version)
     : t(PROTECTED_DESCRIPTION[share.policy]);
@@ -131,7 +133,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
     // og:/twitter: descriptions are left unset ON PURPOSE so Next derives them from the resolved
     // top-level one above — neither accepts null, and spelling `undefined` would read as "unset",
     // which inherits. Same reasoning as /s/[slug].
-    openGraph: { type: "article", siteName: "artifact-site", title, url },
+    openGraph: { type: "article", siteName: "verygist", title, url },
     twitter: { card: "summary", title },
     alternates: { canonical: url },
     // Share links are for recipients, not search results. Public affects access, not indexing.
@@ -283,11 +285,14 @@ function reader(t: Translator, site: Site, assistant = false, token = "", versio
     <SharedCommentShell comments={{ slug: site.slug, scope: { siteId: site.id, versionId, entry: { kind: "share", shareId } }, filePath: version.entry, packagePaths: Boolean(version.packageMeta), shareToken: token }} header={
         <header className="app-header fs-bar" aria-label={t("Shared output")}>
           <div className="fs-bar-glass" aria-hidden="true" />
-          <Link className="brand" href="/" aria-label={t("artifact-site home")}>
+          <Link className="brand" href="/" aria-label={t("verygist home")}>
             <ViewerBrand />
           </Link>
           <div className="header-mid">
             <span className="header-title" title={site.title}>{site.title}</span>
+            {site.officialVersionId === version.id && (
+              <span className="official-delivery-badge">{t("Official version")}</span>
+            )}
             <div className="viewer-meta">
               <span className="kind-chip">{site.kind === "single" ? t("Single file") : site.kind === "document" ? t("Document") : t("Folder")}</span>
               <span className="dot" aria-hidden="true" />

@@ -294,7 +294,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
   const inputs = (
     <>
       {dialogs}
-      <input ref={fileInput} type="file" accept=".html,.htm,.pdf,.pptx,.ppt,.docx,.doc,.zip,.rar,.7z,.tar,.tar.gz,.tgz,application/zip" hidden onChange={(e) => onPickFiles(e.target.files, "file")} />
+      <input ref={fileInput} type="file" accept=".html,.htm,.md,.markdown,.pdf,.pptx,.ppt,.docx,.doc,.zip,.rar,.7z,.tar,.tar.gz,.tgz,application/zip" hidden onChange={(e) => onPickFiles(e.target.files, "file")} />
       {/* @ts-expect-error webkitdirectory is a valid non-standard attribute */}
       <input ref={folderInput} type="file" webkitdirectory="" directory="" multiple hidden onChange={(e) => onPickFiles(e.target.files, "folder")} />
       <input ref={zipInput} type="file" accept=".zip,.rar,.7z,.tar,.tar.gz,.tgz" hidden onChange={(e) => onPickFiles(e.target.files, "zip")} />
@@ -321,7 +321,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
   );
 
   const uploadOptions = <>
-    <button data-analytics-button="upload" type="button" role="menuitem" className="menu-item" onClick={() => fileInput.current?.click()}><FileCode2 size={14} /> {t("A file (HTML, PDF, Office, zip)")}</button>
+    <button data-analytics-button="upload" type="button" role="menuitem" className="menu-item" onClick={() => fileInput.current?.click()}><FileCode2 size={14} /> {t("A file (HTML, Markdown, PDF, Office, zip)")}</button>
     <button data-analytics-button="upload" type="button" role="menuitem" className="menu-item" onClick={() => folderInput.current?.click()}><FolderUp size={14} /> {t("A folder")}</button>
     <button data-analytics-button="upload" type="button" role="menuitem" className="menu-item" onClick={() => zipInput.current?.click()}><FileArchive size={14} /> {t("An archive (ZIP, RAR, 7z, TAR, TAR.GZ, TGZ)")}</button>
     <button type="button" role="menuitem" className="menu-item" onClick={() => { setPaste(true); setError(null); setQuota(null); }}><ClipboardPaste size={14} /> {t("Paste HTML")}</button>
@@ -345,7 +345,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
         onDragLeave={(e) => { e.preventDefault(); setDrag(false); }}
         onDrop={onDrop}
       >
-        <div className="page-drop-inner"><UploadCloud size={28} aria-hidden="true" /><b>{t("Drop to publish")}</b><span>{t("HTML · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ")}</span></div>
+        <div className="page-drop-inner"><UploadCloud size={28} aria-hidden="true" /><b>{t("Drop to publish")}</b><span>{t("HTML · Markdown · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ")}</span></div>
       </div>
     )}
   </>;
@@ -387,7 +387,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
             <UploadCloud size={26} strokeWidth={1.6} aria-hidden="true" />
             <div>
               <b>{t("Drop a file or folder here")}</b>
-              <span>{t("HTML · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ")}</span>
+              <span>{t("HTML · Markdown · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ")}</span>
             </div>
           </div>
           <span className="upload-split">
@@ -428,7 +428,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
           <span className="dropzone-glyph" aria-hidden="true">
             {busy ? <Loader2 size={26} className="spin" /> : <UploadCloud size={26} />}
           </span>
-          <h2>{busy ? t("Publishing…") : t("Drop HTML / PDF / Office / a folder / ZIP / RAR / 7z / TAR / TAR.GZ / TGZ, or paste code")}</h2>
+          <h2>{busy ? t("Publishing…") : t("Drop HTML / Markdown / PDF / Office / a folder / ZIP / RAR / 7z / TAR / TAR.GZ / TGZ, or paste code")}</h2>
           {/* Large projects take minutes to upload. Waiting without progress, a person cannot tell
               "still uploading" from "frozen" — and that is exactly when they refresh the page and
               kill the upload. */}
@@ -470,8 +470,8 @@ export default function Uploader({ compact = false, inline = false, footerAction
             </button>
           </div>
           <p className="dropzone-hint">{t("To preserve empty folders reliably, upload an archive.")}</p>
-          <span className="dropzone-hint">{t("HTML · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ · paste")}</span>
-          <input ref={fileInput} type="file" accept=".html,.htm,.pdf,.pptx,.ppt,.docx,.doc" hidden onChange={(e) => onPickFiles(e.target.files, "file")} />
+          <span className="dropzone-hint">{t("HTML · Markdown · PDF · PPTX · DOCX · folder · ZIP / RAR / 7z / TAR / TAR.GZ / TGZ · paste")}</span>
+          <input ref={fileInput} type="file" accept=".html,.htm,.md,.markdown,.pdf,.pptx,.ppt,.docx,.doc" hidden onChange={(e) => onPickFiles(e.target.files, "file")} />
           {/* @ts-expect-error webkitdirectory is a valid non-standard attribute */}
           <input ref={folderInput} type="file" webkitdirectory="" directory="" multiple hidden onChange={(e) => onPickFiles(e.target.files, "folder")} />
           <input ref={zipInput} type="file" accept=".zip,.rar,.7z,.tar,.tar.gz,.tgz" hidden onChange={(e) => onPickFiles(e.target.files, "zip")} />

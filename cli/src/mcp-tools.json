@@ -1,5 +1,5 @@
 {
-  "instructions": "Artifact Site is the connected remote library for AI-generated pages, reports, charts, prototypes and documents. Use its tools when users ask about their artifacts or want to publish, find, read, update or share previous work. Start with artifact_site_find without query for 'my artifacts'; no slug is needed. Keyword results may include others' public works: label relationship and visibility separately. If the connection lacks a personal identity, explain that before showing explicitly labeled public results. Empty lists and network errors do not mean signed out. Explicit local filesystem requests belong to local file tools. Authentication is already supplied by the host; never ask users to paste tokens into chat. Use connection only to diagnose identity/limits, not before every task. For feedback-driven revisions, use comments_list and comment_context, read screenshot attachments with comment_image, then update/edit the same artifact by default. Never fall back to a new publish on conflicts or permission errors. Read artifact-site://skill when building hosted content. Uploaded paths are relative filenames, never local server paths.",
+  "instructions": "verygist is the connected remote library for AI-generated pages, reports, charts, prototypes and documents. Use its tools when users ask about their artifacts or want to publish, find, read, update or share previous work. Start with artifact_site_find without query for 'my artifacts'; no slug is needed. Keyword results may include others' public works: label relationship and visibility separately. If the connection lacks a personal identity, explain that before showing explicitly labeled public results. Empty lists and network errors do not mean signed out. Explicit local filesystem requests belong to local file tools. Authentication is already supplied by the host; never ask users to paste tokens into chat. Use connection only to diagnose identity/limits, not before every task. For feedback-driven revisions, use comments_list and comment_context, read screenshot attachments with comment_image, then update/edit the same artifact by default. Never fall back to a new publish on conflicts or permission errors. Read verygist://skill when building hosted content. Uploaded paths are relative filenames, never local server paths.",
   "tools": [
     {
       "name": "artifact_site_connection",
@@ -84,6 +84,25 @@
             "minLength": 1,
             "maxLength": 500
           },
+          "source_agent": {
+            "description": "Optional name of the AI tool that created this artifact (e.g. Workbuddy, Codex, Claude).",
+            "type": "string",
+            "maxLength": 64
+          },
+          "summary": {
+            "description": "Optional one-line summary shown in the library, Read-It-Later queue, and share cards.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "tags": {
+            "description": "Optional short tags for filtering and organizing artifacts.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
           "upload_id": {
             "description": "Completed upload ID from upload_start; supply instead of html/files after all files have final:true.",
             "type": "string",
@@ -140,7 +159,7 @@
     {
       "name": "artifact_site_update",
       "title": "Update a site",
-      "description": "Update an existing remote artifact while keeping its address, or rename its display title. For 'replace this report with the new version', supply exactly one of html/files/upload_id AND expected_version from get_site/export. This replaces ALL contents; omitted files are removed. For 'rename this artifact', supply only slug and title: no content version is created. Do not combine a rename-only request with upload fields. Use edit for one text file. A 409 means someone changed the artifact: inspect it before explicitly choosing what to keep; staged bytes remain available.",
+      "description": "Update an existing remote artifact while keeping its address, or update its display title and metadata (source_agent, summary, tags). For 'replace this report with the new version', supply exactly one of html/files/upload_id AND expected_version from get_site/export. This replaces ALL contents; omitted files are removed. For metadata-only changes, omit upload fields and supply title, source_agent, summary, or tags: no content version is created. Use edit for one text file. A 409 means someone changed the artifact: inspect it before explicitly choosing what to keep; staged bytes remain available.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -197,6 +216,25 @@
             "minLength": 1,
             "maxLength": 500
           },
+          "source_agent": {
+            "description": "Optional name of the AI tool that created this artifact (e.g. Workbuddy, Codex, Claude).",
+            "type": "string",
+            "maxLength": 64
+          },
+          "summary": {
+            "description": "Optional one-line summary shown in the library, Read-It-Later queue, and share cards.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "tags": {
+            "description": "Optional short tags for filtering and organizing artifacts.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
           "upload_id": {
             "description": "Completed upload ID from upload_start; supply instead of html/files after all files have final:true.",
             "type": "string",
@@ -204,7 +242,7 @@
             "maxLength": 200
           },
           "expected_version": {
-            "description": "Required for content replacement; version ID read before editing. Omit for title-only changes.",
+            "description": "Required for content replacement; version ID read before editing. Omit for title/metadata-only changes.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
@@ -1608,7 +1646,7 @@
   "resources": [
     {
       "name": "skill",
-      "uri": "artifact-site://skill",
+      "uri": "verygist://skill",
       "mimeType": "text/markdown"
     }
   ]

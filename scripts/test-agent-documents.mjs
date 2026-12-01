@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 
 export async function assertAgentDocuments(base, request = fetch) {
   const documents = [
-    ["AGENTS.md", "text/markdown", "# Using artifact-site"],
-    ["llms.txt", "text/plain", "# artifact-site"],
+    ["AGENTS.md", "text/markdown", "# Using verygist"],
+    ["llms.txt", "text/plain", "# verygist"],
     ["for-agents.md", "text/markdown", "---\nname:"],
   ];
   const links = new Set();
@@ -22,7 +22,7 @@ export async function assertAgentDocuments(base, request = fetch) {
     const body = await response.text();
     assert(body.startsWith(title), url);
     assert(body.includes(base), `Missing canonical base in ${file}`);
-    assert(!/\{\{BASE_URL\}\}|artifact-site\.example\.com/.test(body), `Unresolved placeholder in ${file}`);
+    assert(!/\{\{BASE_URL\}\}|verygist\.example\.com|artifact-site\.example\.com/.test(body), `Unresolved placeholder in ${file}`);
     if (file !== "for-agents.md") {
       for (const match of body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
         assert(match[1].startsWith(`${base}/`), `Link escaped canonical mount: ${match[1]}`);

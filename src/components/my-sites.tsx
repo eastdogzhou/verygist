@@ -1,6 +1,7 @@
 "use client";
 import { appPath } from "@/lib/app-path";
-import type { DirectoryPage } from "@/lib/directory-query";
+import type { DirectoryFilter, DirectoryPage } from "@/lib/directory-query";
+import { getServerLocalWatermarks, markLocalRead, markLocalUnread, readLocalWatermarks, subscribeLocalReads } from "@/lib/read-watermarks";
 import { useDirectoryNavigation } from "@/lib/use-directory-navigation";
 import { adminFetch } from "@/components/admin/format";
 import { AUDIENCE_LABELS, type SharingState, type SharingPreview } from "@/lib/sharing-policy";
@@ -29,7 +30,7 @@ import { siteFetch } from "@/lib/share-context";
 import { useCallback, useEffect, useSyncExternalStore, useMemo, useRef, useState, type DragEvent, type SyntheticEvent } from "react";
 import Link from "next/link";
 import SiteLink from "@/components/site-link";
-import { Folder, Globe, Lock, Link2, LayoutGrid, List, Search, Pencil, Trash2, PanelsTopLeft, Share2, ChevronDown, Inbox, ArrowUpRight, FileUp, Copy, FolderInput, Loader2, RefreshCw } from "lucide-react";
+import { Folder, Globe, Lock, Link2, LayoutGrid, List, Search, Pencil, Trash2, PanelsTopLeft, Share2, ChevronDown, Inbox, ArrowUpRight, FileUp, Copy, FolderInput, Loader2, RefreshCw, Bookmark, CheckCircle2, MessageSquare } from "lucide-react";
 import type { SiteSummary } from "@/lib/types";
 import { loginHref, useAuth } from "@/lib/use-auth";
 import { useShelf, type ShelfOutcome } from "@/lib/folder-shelf";
@@ -141,6 +142,28 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
   const [localPage, setLocalPage] = useState(directory?.query.page ?? 0);
   const page=directory?.query.page ?? localPage;
   const setPage = (value:number) => {setLocalPage(value);if(directory && value!==0)navigation.change("page",value);};
+  const [localReadFilter, setLocalReadFilter] = useState<DirectoryFilter>(directory?.query.filter ?? "all");
+  const readFilter: DirectoryFilter = directory?.query.filter ?? localReadFilter;
+  const setReadFilter = (value: DirectoryFilter) => {
+    setLocalReadFilter(value);
+    setSelectedSlugs([]);
+    if (directory) navigation.change("filter", value);
+    else setPage(0);
+  };
+  const [localTag, setLocalTag] = useState<string>(directory?.query.tag ?? "");
+  const activeTag = directory ? (directory.query.tag ?? "") : localTag;
+  const setActiveTag = (value: string) => {
+    setLocalTag(value);
+    setSelectedSlugs([]);
+    if (directory) navigation.change("tag", value);
+    else setPage(0);
+  };
+  const localReads = useSyncExternalStore(subscribeLocalReads, readLocalWatermarks, getServerLocalWatermarks);
+  const versionTokenOf = (site: SiteSummary) => site.currentVersionId || String(site.updatedAt);
+  const isSiteUnread = useCallback(
+    (site: SiteSummary) => directory ? Boolean(site.unread) : localReads[site.slug] !== versionTokenOf(site),
+    [directory, localReads],
+  );
   const [scopeDialog, setScopeDialog] = useState<{folderId:string|null;deleting?:boolean}|null>(null);
   const [moveDialog,setMoveDialog] = useState<{slugs:string[];folderId:string|null;initialPreview?:SharingPreview}|null>(null);
   const [bulkSharing, setBulkSharing] = useState<string[] | null>(null);
@@ -187,11 +210,33 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
   const localCounts = useMemo(() => countsByFolder(sites, state), [sites, state]);
   const counts = directory?.counts ?? localCounts;
   const inFolder = useMemo(() => filterByFolder(sites, state, active), [sites, state, active]);
+  const [localRecentCutoff] = useState(() => Date.now() - 7 * 86_400_000);
+  const localFilterCounts = useMemo(() => {
+    const base = filterBySearch(inFolder, query);
+    const tagged = activeTag ? base.filter((s) => s.tags?.some((tg) => tg.toLowerCase() === activeTag.toLowerCase())) : base;
+    let unread = 0;
+    let updated = 0;
+    let comments = 0;
+    for (const s of tagged) {
+      if (isSiteUnread(s)) unread++;
+      if (s.updatedAt >= localRecentCutoff) updated++;
+      if ((s.openCommentCount ?? 0) > 0) comments++;
+    }
+    return { all: tagged.length, unread, updated, comments };
+  }, [inFolder, query, activeTag, isSiteUnread, localRecentCutoff]);
+  const filterCounts = directory?.filterCounts ?? localFilterCounts;
   const shown = useMemo(() => {
-    const list = [...filterBySearch(inFolder, query)];
+    let list = [...filterBySearch(inFolder, query)];
+    if (activeTag) {
+      const want = activeTag.toLowerCase();
+      list = list.filter((s) => s.tags?.some((tg) => tg.toLowerCase() === want));
+    }
+    if (readFilter === "unread") list = list.filter((s) => isSiteUnread(s));
+    else if (readFilter === "updated") list = list.filter((s) => s.updatedAt >= localRecentCutoff);
+    else if (readFilter === "comments") list = list.filter((s) => (s.openCommentCount ?? 0) > 0);
     if (sort === "title") list.sort((a, b) => a.title.localeCompare(b.title, locale));
     return list;
-  }, [inFolder, query, sort, locale]);
+  }, [inFolder, query, activeTag, readFilter, isSiteUnread, localRecentCutoff, sort, locale]);
   const total = directory?.total ?? shown.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const current = Math.min(page, pages - 1);
@@ -235,6 +280,23 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
     setSharingTarget(null);
   }
   const startUpload = (s: SiteSummary) => setUpload({ slug: s.slug, title: s.title, kind: s.kind, token: tokens[s.slug], canOfficial: Boolean(permissions[s.slug]?.canManageSharing) });
+  async function toggleSiteRead(site: SiteSummary) {
+    const currentlyUnread = isSiteUnread(site);
+    try {
+      const res = await siteFetch(`/api/sites/${site.slug}/read`, {
+        method: currentlyUnread ? "POST" : "DELETE",
+        headers: currentlyUnread ? { "content-type": "application/json" } : {},
+        body: currentlyUnread ? JSON.stringify({ versionId: site.currentVersionId }) : undefined,
+      });
+      if (!res.ok) throw new Error("Failed");
+      if (currentlyUnread) markLocalRead(site.slug, versionTokenOf(site));
+      else markLocalUnread(site.slug);
+      flash(currentlyUnread ? t("Marked as read") : t("Saved to Read later (Unread)"));
+      if (directory) router.refresh();
+    } catch {
+      flash(t("Request failed"));
+    }
+  }
   const report = useCallback((r: ShelfOutcome): ShelfOutcome => {
     if (r.outcome === "storage") setHint(t(STORAGE_HINT));
     else if (r.outcome === "server") setHint(t("The change was not saved to your account: {error}", { error: r.error }));
@@ -403,11 +465,28 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
 
   const sharingFilter = directory?.query.sharing ?? "all";
   const filteredSharing = sharingFilter !== "all";
+  const filteredRead = readFilter !== "all";
   const empty = (
     <div className="empty">
-      <h3>{filteredSharing ? t("No sites match this sharing filter") : query.trim() ? t("No site matches “{q}”", { q: query.trim() }) : active === FILTER_ALL ? t("You have no sites of your own yet") : t("This folder is still empty")}</h3>
+      <h3>
+        {filteredRead
+          ? t(readFilter === "unread" ? "You're all caught up" : readFilter === "comments" ? "No artifacts with open comments" : "No recently updated artifacts")
+          : activeTag
+            ? t("No sites tagged “#{tag}”", { tag: activeTag })
+            : filteredSharing
+              ? t("No sites match this sharing filter")
+              : query.trim()
+                ? t("No site matches “{q}”", { q: query.trim() })
+                : active === FILTER_ALL
+                  ? t("You have no sites of your own yet")
+                  : t("This folder is still empty")}
+      </h3>
       <p>
-        {filteredSharing ? <button type="button" className="quiet" onClick={() => navigation.change("sharing", "all")}>{t("Show all sharing states")}</button> : query.trim()
+        {filteredRead ? (
+          <button type="button" className="quiet" onClick={() => setReadFilter("all")}>{t("Show all artifacts")}</button>
+        ) : activeTag ? (
+          <button type="button" className="quiet" onClick={() => setActiveTag("")}>{t("Clear tag filter")}</button>
+        ) : filteredSharing ? <button type="button" className="quiet" onClick={() => navigation.change("sharing", "all")}>{t("Show all sharing states")}</button> : query.trim()
           ? <button type="button" className="quiet" onClick={() => setQuery("")}>{t("Clear the search")}</button>
           : active === FILTER_ALL
             ? <Link href="/">{t("Upload something on the home page, and the first site is yours.")}</Link>
@@ -456,6 +535,25 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
               <button type="button" aria-label={t("Grid view")} aria-pressed={view === "grid"} onClick={() => setView("grid")}><LayoutGrid size={16} /></button>
             </div>
           </div>
+          <div className="read-later-filters">
+            <div className="read-later-filter-group" role="group" aria-label={t("Reading queue")}>
+              {([
+                ["all", "All"],
+                ["unread", "Unread (Read later)"],
+                ["updated", "Recent (7d)"],
+                ["comments", "Open comments"],
+              ] as const).map(([value, label]) => (
+                <button type="button" key={value} aria-pressed={readFilter === value} onClick={() => setReadFilter(value)}>
+                  {t(label)} <span>{filterCounts[value]}</span>
+                </button>
+              ))}
+            </div>
+            {activeTag && (
+              <button type="button" className="active-tag-chip" onClick={() => setActiveTag("")}>
+                #{activeTag} ×
+              </button>
+            )}
+          </div>
           {directory?.sharingCounts && <div className="sharing-filters">
             <div className="sharing-filter-group" role="group" aria-label={t("Sharing status")}>
               {([ ["all", "All"], ["private", "Private"], ["shared", "Shared"] ] as const).map(([value, label]) =>
@@ -488,7 +586,11 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
             <div className="result-grid">{pageItems.map(s => <div className={`site-card-wrap${selection.includes(s.slug) ? " is-selected" : ""}${dragging.includes(s.slug) ? " is-dragging" : ""}`}
               key={s.slug} data-slug={s.slug} draggable={!moving && !shelf.loading} onDragStart={e => startDrag(e, s.slug)} onDragEnd={endDrag}>
               <span className="site-card-select">{selectionBox(s)}</span>
-              <ArtifactCard site={s} sharingStatus={<SharingStatus site={s}/>} actions={<MoreMenu label={t("Actions for {title}", { title: s.title })} iconOnly>
+              <ArtifactCard site={s} unread={isSiteUnread(s)} onTagClick={(tag) => setActiveTag(tag)} sharingStatus={<SharingStatus site={s}/>} actions={<MoreMenu label={t("Actions for {title}", { title: s.title })} iconOnly>
+                <button type="button" role="menuitem" className="menu-item" onClick={() => void toggleSiteRead(s)}>
+                  {isSiteUnread(s) ? <CheckCircle2 size={14} aria-hidden="true" /> : <Bookmark size={14} aria-hidden="true" />}
+                  {isSiteUnread(s) ? t("Mark as read") : t("Save for later (Mark unread)")}
+                </button>
                 {permissions[s.slug]?.canManageSharing && <button type="button" role="menuitem" className="menu-item" aria-haspopup="dialog" disabled={Boolean(sharingOpening)} onClick={event => openSharing(s, event.currentTarget)}><Share2 size={14} aria-hidden="true" />{t("Share")}</button>}
                 <button type="button" role="menuitem" className="menu-item" onClick={() => void copyLink(s.slug)}><Link2 size={14} aria-hidden="true" />{t("Copy link")}</button>
                 {permissions[s.slug]?.canReadSource && <SiteDownload slug={s.slug} editToken={tokens[s.slug]}/>}
@@ -507,8 +609,21 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
                       {s.kind === "document" ? <ArtifactCover site={s} /> : <ProgressivePreview key={`${s.slug}:${s.updatedAt}`} site={s} src={`/api/preview/${s.slug}?thumb=1`} />}
                     </SiteLink>
                     <div>
-                      <strong><SiteLink slug={s.slug} href={`/s/${s.slug}`}>{s.title}</SiteLink></strong>
-                      <small>{kindLabel(s.kind, t)}{s.takenDownAt ? ` · ${t("Taken down")}` : ""}</small>
+                      <strong>
+                        {isSiteUnread(s) && <span className="unread-dot" title={t("Unread")} aria-label={t("Unread")} />}
+                        <SiteLink slug={s.slug} href={`/s/${s.slug}`}>{s.title}</SiteLink>
+                      </strong>
+                      {s.summary && <p className="site-row-summary">{s.summary}</p>}
+                      <small className="site-row-meta">
+                        <span>{kindLabel(s.kind, t)}{s.takenDownAt ? ` · ${t("Taken down")}` : ""}</span>
+                        {s.sourceAgent && <span className="meta-pill agent-pill">{s.sourceAgent}</span>}
+                        {Boolean(s.openCommentCount && s.openCommentCount > 0) && (
+                          <span className="meta-pill comment-pill"><MessageSquare size={11} aria-hidden="true" /> {s.openCommentCount}</span>
+                        )}
+                        {s.tags?.slice(0, 3).map((tag) => (
+                          <button key={tag} type="button" className="meta-pill tag-pill" onClick={() => setActiveTag(tag)}>#{tag}</button>
+                        ))}
+                      </small>
                     </div>
                   </div>
                   <span className="row-views" data-label={t("Total opens")} title={t("All recorded opens, including your own and collaborators. New opens by the same reader within 30 minutes are combined across links; older records keep their original counting rules.")}>{s.totalViews == null ? "—" : s.totalViews.toLocaleString(locale)}</span>
@@ -527,6 +642,10 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
                     <MoreMenu label={t("Actions for {title}", { title: s.title })} iconOnly buttonClassName="row-more" buttonContent="⋯">
                       {!permissions[s.slug] ? <button className="menu-item" role="menuitem" disabled={!permissionErrors.includes(s.slug)} onClick={retryPermissions}>{permissionErrors.includes(s.slug) ? <RefreshCw size={14} aria-hidden="true" /> : <Loader2 size={14} className="spin" aria-hidden="true" />}{t(permissionErrors.includes(s.slug) ? "Try again" : "Loading…")}</button> : <>
                       <SiteLink slug={s.slug} role="menuitem" className="menu-item" href={`/s/${s.slug}`}><ArrowUpRight size={14} aria-hidden="true" />{t("Open")}</SiteLink>
+                      <button type="button" role="menuitem" className="menu-item" onClick={() => void toggleSiteRead(s)}>
+                        {isSiteUnread(s) ? <CheckCircle2 size={14} aria-hidden="true" /> : <Bookmark size={14} aria-hidden="true" />}
+                        {isSiteUnread(s) ? t("Mark as read") : t("Save for later (Mark unread)")}
+                      </button>
                       {permissions[s.slug]?.canManageSharing && <button type="button" role="menuitem" className="menu-item" aria-haspopup="dialog" disabled={Boolean(sharingOpening)} onClick={event => openSharing(s, event.currentTarget)}><Share2 size={14} aria-hidden="true" />{t("Share")}</button>}
                       <button type="button" role="menuitem" className="menu-item" onClick={() => void copyLink(s.slug)}><Link2 size={14} aria-hidden="true" />{t("Copy link")}</button>
                       {permissions[s.slug]?.canReadSource && <SiteDownload slug={s.slug} editToken={tokens[s.slug]} />}

@@ -69,7 +69,7 @@ it("builds CLI distributions without replacing deployment documentation", () => 
     execFileSync(process.execPath, args, { cwd: root, stdio: "pipe" });
     expect(readFileSync(guide, "utf8")).toBe("Keep the deployed compatibility guide.\n");
     expect(readFileSync(path.join(root, "cli/skill/manifest.tsv"), "utf8")).toBe(readFileSync(path.join(root, "dist-skill/skill-manifest.tsv"), "utf8"));
-    writeFileSync(path.join(root, "skills/artifact-site/references/unindexed.md"), "Unexpected");
+    writeFileSync(path.join(root, "skills/verygist/references/unindexed.md"), "Unexpected");
     expect(() => execFileSync(process.execPath, args, { cwd: root, stdio: "pipe" })).toThrow();
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

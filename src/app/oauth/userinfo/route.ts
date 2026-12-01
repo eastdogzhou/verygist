@@ -16,13 +16,13 @@ export async function GET(request: Request): Promise<Response> {
     const user = token ? await getUser(token.userId) : null;
     if (!token || !user || user.disabledAt != null) {
       return noStoreJson({ error: "invalid_token", error_description: "A valid OAuth access token is required" }, 401, {
-        "www-authenticate": 'Bearer realm="artifact-site", error="invalid_token"',
+        "www-authenticate": 'Bearer realm="verygist", error="invalid_token"',
       });
     }
     const scopes = parseScopeList(token.scope);
     if (!scopes.includes(SCOPE_OPENID)) {
       return noStoreJson({ error: "insufficient_scope", scope: SCOPE_OPENID }, 403, {
-        "www-authenticate": 'Bearer realm="artifact-site", error="insufficient_scope", scope="openid"',
+        "www-authenticate": 'Bearer realm="verygist", error="insufficient_scope", scope="openid"',
       });
     }
     return noStoreJson({

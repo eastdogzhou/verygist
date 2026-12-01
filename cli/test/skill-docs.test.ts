@@ -108,7 +108,7 @@ describe("deployment reference freshness", () => {
     const temp = await mkdtemp(path.join(tmpdir(), "skill-no-home-"));
     try {
       const authored = source === "bundle" ? await readFile(path.join(bundledSkillDirectory(), "references/publish.md"), "utf8") : "# Publish";
-      const text = authored.split("https://artifact-site.example.com").join(base).split("{{BASE_URL}}").join(base);
+      const text = authored.split("https://verygist.example.com").join(base).split("{{BASE_URL}}").join(base);
       const updates = "# Updates";
       let corrupt = false;
       const fetcher = vi.fn(async (url: string | URL | Request) => {
@@ -179,7 +179,7 @@ describe("deployment reference freshness", () => {
   it.each(["EACCES", "EISDIR", "ENOTDIR"].flatMap(code => ["bundle", "download"].map(source => ({ code, source }))))("skips an unreadable installed reference ($code) and uses a verified $source", async ({ code, source }) => {
     const temp = await mkdtemp(path.join(tmpdir(), "skill-unreadable-docs-"));
     const original = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
-    const installedFile = path.join(temp, "client/skills/artifact-site/references/publish.md");
+    const installedFile = path.join(temp, "client/skills/verygist/references/publish.md");
     vi.stubEnv("CODEX_HOME", path.join(temp, "client"));
     vi.stubEnv("CODEX_THREAD_ID", "docs-test");
     vi.stubEnv("CLAUDECODE", "");
@@ -188,7 +188,7 @@ describe("deployment reference freshness", () => {
       await mkdir(path.dirname(installedFile), { recursive: true });
       await writeFile(installedFile, "keep this local content");
       const authored = source === "bundle" ? await original.readFile(path.join(bundledSkillDirectory(), "references/publish.md"), "utf8") : "# Verified replacement";
-      const text = authored.split("https://artifact-site.example.com").join(base).split("{{BASE_URL}}").join(base);
+      const text = authored.split("https://verygist.example.com").join(base).split("{{BASE_URL}}").join(base);
       vi.mocked(open).mockImplementation(async (file, flags, mode) => {
         if (String(file) === installedFile) throw Object.assign(new Error("Local reference unreadable"), { code });
         return original.open(file, flags, mode);
@@ -247,7 +247,7 @@ describe("deployment reference freshness", () => {
 
   it("reuses the detected installation after an independent skill update when topic downloads fail", async () => {
     const temp = await mkdtemp(path.join(tmpdir(), "skill-detected-docs-"));
-    const directory = path.join(temp, "client/skills/artifact-site");
+    const directory = path.join(temp, "client/skills/verygist");
     vi.stubEnv("CODEX_HOME", path.join(temp, "client"));
     vi.stubEnv("CODEX_THREAD_ID", "docs-test");
     vi.stubEnv("CLAUDECODE", "");
@@ -256,7 +256,7 @@ describe("deployment reference freshness", () => {
       const f = fixture();
       for (const action of ["install", "update"] as const) {
         f.texts.publish = "# Publish\nIndependent release: " + action;
-        const files: Record<string, string> = { "SKILL.md": "---\nname: artifact-site\ndescription: Test\n---\n", "references/publish.md": f.texts.publish };
+        const files: Record<string, string> = { "SKILL.md": "---\nname: verygist\ndescription: Test\n---\n", "references/publish.md": f.texts.publish };
         const rows = Object.keys(files).sort().map(file => [file, files[file]] as const);
         const version = sha(rows.map(([file, text]) => file + "\0" + sha(text) + "\n").join(""));
         const manifest = `format\t1\nrelease\tv0.6.0\nversion\t${version}\n` + rows.map(([file, text]) => `file\t${sha(text)}\t${file}\n`).join("");
@@ -291,7 +291,7 @@ describe("deployment reference freshness", () => {
     vi.stubEnv("CURSOR_AGENT", "");
     try {
       const source = await readFile(path.join(bundledSkillDirectory(), "references/publish.md"), "utf8");
-      const text = source.split("https://artifact-site.example.com").join(base).split("{{BASE_URL}}").join(base);
+      const text = source.split("https://verygist.example.com").join(base).split("{{BASE_URL}}").join(base);
       const fetcher = (async (url: string | URL | Request) => {
         if (!String(url).endsWith("manifest.json")) throw new Error("Topic download is unavailable");
         return Response.json({ schemaVersion: 1, version: "0123456789ab", topics: [{ id: "publish", url: base + "/agent-docs/publish.md", sha256: sha(text), sourceSha256: sha(source) }] });

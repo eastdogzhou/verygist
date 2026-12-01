@@ -1,7 +1,7 @@
 # Finding and organizing existing work
 
 For **"my works" / "what have I published?"**, call `artifact_site_find` without `query`
-(CLI: `artifact-site find`; API: authenticated `GET $BASE/api/me/sites`). Report `owned`
+(CLI: `verygist find`; API: authenticated `GET $BASE/api/me/sites`). Report `owned`
 as the user's works and `collaborating` separately. `GET $BASE/api/sites` is the **public
 catalog even when a token is supplied**; it is not a personal listing.
 
@@ -16,7 +16,7 @@ An empty personal list means no personal results, not signed out. If personal li
 use `artifact_site_connection` or `/api/auth/me` to diagnose the current **Agent connection**:
 a browser login does not automatically authenticate CLI/MCP, and an operator credential has
 no personal library. Explain missing identity before showing an explicitly labeled public
-catalog as a fallback: MCP `artifact_site_find {scope:"public"}`, CLI `artifact-site find --public`,
+catalog as a fallback: MCP `artifact_site_find {scope:"public"}`, CLI `verygist find --public`,
 or HTTP `GET $BASE/api/sites`. These listing options omit keywords; keyword search retains its
 mixed scope and relationship labels. A revoked token needs reconnection;
 a permission error or server/network failure is not proof of being signed out. Never silently
@@ -38,9 +38,9 @@ Publishing itself takes no folder parameter. Existing works can be moved without
 The equivalent CLI workflow is:
 
 ```bash
-artifact-site folders list --json
-artifact-site move --folder "<folder-id>" -- "<artifact-slug>"
-artifact-site move --unfiled -- "<artifact-slug>"
+verygist folders list --json
+verygist move --folder "<folder-id>" -- "<artifact-slug>"
+verygist move --unfiled -- "<artifact-slug>"
 ```
 
 Choose exactly one move destination. `--json` returns structured results. CLI `whoami` identifies
@@ -76,15 +76,15 @@ curl -sS -H "Authorization: Bearer $TOKEN" "$BASE/api/sites/<slug>/text?file=src
 - Search covers what the token's owner may list: their own works, works they may edit, and public ones. A private work that is reachable only through a share link is deliberately not searchable.
 - A work published seconds ago may not be searchable yet (its text is extracted right after the upload); reading it works immediately.
 - To change what you found: `versionId` from the read is the baseline for `expected_version` in section 2, exactly like the export's.
-- With the CLI: `artifact-site find <words…>` and `artifact-site read <slug> [--file <relpath>] [--max-chars <n>]`; over MCP: `artifact_site_find` and `artifact_site_read`.
+- With the CLI: `verygist find <words…>` and `verygist read <slug> [--file <relpath>] [--max-chars <n>]`; over MCP: `artifact_site_find` and `artifact_site_read`.
 
 The unkeyed preview entry URL (`/api/preview/<slug>`) accepts legacy `?v=` for an authorized version ID; invalid or foreign IDs return 404. Use `?r=` to cache-bust that entry URL. Resource URLs may use `?v=` as their own cache tag; platform version selection on entry or file URLs uses `__artifact_version`. Historical editing uses the selected snapshot for both entry HTML and its resource tree; saving creates a new latest version.
 
 ## Downloads and ZIP exports
 
-`artifact-site download SLUG --out archive` uses `GET /api/sites/<slug>/download`:
+`verygist download SLUG --out archive` uses `GET /api/sites/<slug>/download`:
 it returns the retained original package archive, or a generated ZIP for other uploads.
-`artifact-site export SLUG --out site.zip` uses `/export` and always returns a ZIP, even
+`verygist export SLUG --out site.zip` uses `/export` and always returns a ZIP, even
 when the original package was RAR, 7z or TAR. Both require source-export permission and
 accept `--version-id VERSION` (`?version=VERSION` over HTTP). Files are streamed to disk;
 a failed or cancelled transfer preserves an existing output. There is no `download --file`

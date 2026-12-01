@@ -1,6 +1,6 @@
 # Architecture
 
-artifact-site hosts **finished front-end artifacts and documents** that people and AI agents
+verygist hosts **finished front-end artifacts and documents** that people and AI agents
 upload, and serves them back as sandboxed, versioned, shareable pages. There is no build step and
 no source control inside the product: what you upload is what gets served. This page is the map
 a new contributor needs before opening `src/`.
@@ -137,7 +137,7 @@ every route. `SECURITY.md` has the threat model in full.
 
 - `/for-agents.md` — the publishing skill, served with this deployment's base URL substituted in.
   It is the contract: modes, limits, sandbox rules, error meanings, the write-back loop.
-- `cli/` — `@artifact-site/cli`: the same contract as a command line (`artifact-site publish …`)
+- `cli/` — `@verygist/cli`: the same contract as a command line (`verygist publish …`)
   through the HTTP API. Remote MCP runs in the platform at `/mcp`, using Streamable HTTP and
   a fresh server per authenticated request. It dispatches to the same HTTP handlers in process,
   without loopback networking or user-controlled upstream URLs. Personal tokens carry the same

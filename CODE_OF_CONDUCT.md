@@ -25,8 +25,10 @@ Examples of unacceptable behaviour:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the
-maintainers at **security@lexmount.com**. All complaints will be reviewed and investigated
+Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported privately to
+the project maintainers via
+[GitHub Security Advisories / maintainer contact](https://github.com/eastdogzhou/verygist/security/advisories/new).
+All complaints will be reviewed and investigated
 promptly and fairly. Maintainers are obligated to respect the privacy and security of the
 reporter of any incident.
 

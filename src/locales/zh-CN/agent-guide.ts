@@ -1,7 +1,7 @@
 import type { Messages } from "@/lib/i18n";
 
 export const agentGuide: Messages = {
-  "Read {url} and help me host and share artifacts with artifact-site. First use this conversation to identify what I want to host; if it is not clear, ask me what I have or would like to create. If authorization is needed, show me the authorization link and continue the requested task after I approve.": "请阅读 {url} 并帮助我通过 artifact-site 托管和分享产物。先结合当前对话确认要处理的内容；如果尚未明确，请友好询问我已有的产物或想创作的内容。需要登录授权时，请提供授权链接，并在我授权后继续完成当前任务。",
+  "Read {url} and help me host and share artifacts with verygist. First use this conversation to identify what I want to host; if it is not clear, ask me what I have or would like to create. If authorization is needed, show me the authorization link and continue the requested task after I approve.": "请阅读 {url} 并帮助我通过 verygist 托管和分享产物。先结合当前对话确认要处理的内容；如果尚未明确，请友好询问我已有的产物或想创作的内容。需要登录授权时，请提供授权链接，并在我授权后继续完成当前任务。",
 
   "Revoke an independent share": "撤销独立分享",
   "Get access settings": "查看访问设置",
@@ -44,7 +44,7 @@ export const agentGuide: Messages = {
   "The configuration contains your token. Keep it in your client's private user settings, outside repositories. If your client asks for separate fields, use the server address and Authorization: Bearer token.": "配置包含你的 Token，请保存在客户端的私有用户设置中，不要提交到仓库。若客户端分字段填写，请使用服务地址及 Authorization: Bearer token。",
   "Client-specific instructions": "客户端配置说明",
   "For Cursor, merge this entry into mcpServers in ~/.cursor/mcp.json. Other clients may use different configuration keys; choose Streamable HTTP and supply the same Authorization header.": "Cursor 可将此条目合并到 ~/.cursor/mcp.json 的 mcpServers 中。其他客户端的字段可能不同；请选择 Streamable HTTP，并配置相同的 Authorization 请求头。",
-  "A client that only starts local MCP commands can run artifact-site mcp from the CLI instead: it forwards to this server with the same token.": "只能启动本地 MCP 命令的客户端，可改用 CLI 的 artifact-site mcp：它会带同一个令牌转发到本服务器。",
+  "A client that only starts local MCP commands can run verygist mcp from the CLI instead: it forwards to this server with the same token.": "只能启动本地 MCP 命令的客户端，可改用 CLI 的 verygist mcp：它会带同一个令牌转发到本服务器。",
   "Reload the client and check that {count} tools are available. Ask “What artifacts have I published?” without naming MCP. Then publish a test file, read it back and delete it. Use artifact_site_connection to diagnose identity or limits.": "重新加载客户端，确认有 {count} 个工具。不提 MCP，直接问「我发布过哪些作品？」。再发布测试文件、读取后删除，验收完整流程。需要检查身份或限制时，使用 artifact_site_connection。",
   "The CLI provides all operations from your terminal. MCP connects remotely without installing it.": "CLI 可在终端完成全部操作。MCP 直接远程连接，无需安装 CLI。",
   "Open the verification page, sign in and approve the session you started. The CLI saves this personal credential on this machine.": "打开验证页面，登录并批准你发起的会话。CLI 将个人凭据保存在当前机器。",
@@ -65,13 +65,13 @@ export const agentGuide: Messages = {
   "Copy configuration": "复制配置",
   "View installation steps": "查看安装步骤",
   "Requires Node 24+ and npm on the machine running your CLI or agent.": "运行 CLI 或 agent 的机器上需要 Node 24+ 和 npm。",
-  "If artifact-site is not found, check npm's global bin directory is on PATH, then restart your terminal or agent client. If npm reports EACCES, use a user-writable npm prefix; see the CLI README for commands.": "如果找不到 artifact-site 命令，请确认 npm 全局命令目录已加入 PATH，再重启终端或 agent 客户端。若 npm 报 EACCES，请改用当前用户可写的 npm 安装目录，具体命令见 CLI README。",
+  "If verygist is not found, check npm's global bin directory is on PATH, then restart your terminal or agent client. If npm reports EACCES, use a user-writable npm prefix; see the CLI README for commands.": "如果找不到 verygist 命令，请确认 npm 全局命令目录已加入 PATH，再重启终端或 agent 客户端。若 npm 报 EACCES，请改用当前用户可写的 npm 安装目录，具体命令见 CLI README。",
   "Authentication method": "认证方式",
   "Browser sign-in": "浏览器登录",
   "Use a token": "使用 Token",
   "Browser sign-in is not configured on this server. Search, read and site details work without a token where access permits. Publishing, updating, sharing and deleting require a token in the current CLI/MCP client. The default local setup issues no credentials: use browser uploads or the agent publishing guide, or ask the operator to configure OIDC or PUBLISH_API_TOKEN for authenticated use.": "当前服务器未配置浏览器登录。在访问权限允许时，搜索、读取和查看作品详情无需 token。当前 CLI/MCP 客户端的发布、更新、分享和删除操作需要 token。默认本地部署不提供凭据：可使用网页上传或 Agent 发布指南，或由管理员配置 OIDC 或 PUBLISH_API_TOKEN 后再认证使用。",
   "Works in Bash and zsh. Paste the token at the hidden prompt; it is not written into the command history. Environment credentials override saved credentials. Never paste a token into chat or commit it to a repository.": "适用于 Bash 和 zsh。在隐藏输入提示处粘贴 token，不会写入命令历史。环境变量中的凭据优先于已保存的凭据。不要把 token 粘贴到聊天或提交到仓库。",
-  "Works with Claude Code, Cursor, Codex and other assistants that can read a URL.": "适用于 Claude Code、Cursor、Codex 等能读取链接的助手。",
+  "Works with Workbuddy, Codex Desktop, Claude, Cursor and other AI assistants that can read a URL.": "适用于 Workbuddy、Codex 桌面端、Claude、Cursor 等支持读取链接的 AI 助手。",
   "View and share": "查看并分享",
   "Open the published work and choose who can access it.": "打开发布后的作品，设置谁可以访问。",
   "Keep working after publishing": "不止发布一次",
@@ -87,7 +87,7 @@ export const agentGuide: Messages = {
   "Publish and update · Search and read · List and share": "发布与更新 · 搜索与读取 · 列出与分享",
   "All tools and parameters": "全部工具与参数",
   "Your MCP client discovers each tool's parameter schema automatically. Export, rollback and delete are also available; confirm destructive actions before use.": "MCP 客户端会自动获取各工具的参数定义。也支持导出、回滚和删除；执行破坏性操作前请确认。",
-  "The artifact-site://skill resource provides the publishing contract and runtime limits. Full HTTP API details remain in the publishing guide below.": "artifact-site://skill 资源提供发布约定和运行限制。完整 HTTP API 说明见下方发布指南。",
+  "The verygist://skill resource provides the publishing contract and runtime limits. Full HTTP API details remain in the publishing guide below.": "verygist://skill 资源提供发布约定和运行限制。完整 HTTP API 说明见下方发布指南。",
   "Publish a site": "发布作品",
   "Update a site": "更新作品",
   "Get a site": "获取作品详情",
@@ -96,12 +96,18 @@ export const agentGuide: Messages = {
   "Roll back a site": "回滚作品",
   "Delete a site": "删除作品",
   "Let agents publish, find and update work": "让 Agent 发布、查找和更新作品",
-  "Choose one way to connect the tools you already use.": "选择一种接入方式，连接你正在使用的工具。",
   "Authentication and troubleshooting ↓": "认证与排错 ↓",
   "Authentication and troubleshooting": "认证与排错",
   "CLI and remote MCP use the same Bearer credentials and account permissions. Configure each client separately. Operator tokens have broad privileges; remote MCP requires authentication for every request.": "CLI 和远程 MCP 使用相同的 Bearer 凭据与账号权限，但需分别配置客户端。管理员 Token 权限较大；远程 MCP 的每次请求都需要认证。",
   "In CLI, an environment token overrides a saved token. Check the server address and stale ARTIFACT_SITE_TOKEN when authentication fails. CLI logout removes local credentials; revoke a personal token in My sites to stop its use by every client.": "CLI 中环境变量 Token 优先于已保存凭据。认证失败时请检查服务器地址和过期的 ARTIFACT_SITE_TOKEN。CLI logout 仅移除本地凭据；在「我的站点」撤销个人 Token 才会阻止所有客户端继续使用。",
   "A cloud agent cannot reach localhost on your computer. Use a server address reachable from the agent. The browser cannot detect whether the CLI is installed or connected on another machine.": "云端 agent 无法访问你电脑上的 localhost。请使用 agent 能访问的服务器地址。浏览器无法检测另一台机器是否安装或连接了 CLI。",
   "CLI and MCP create private artifacts by default. To share the main link, explicitly enable link access. Independent links are an advanced option; existing access rules stay unchanged.": "CLI 和 MCP 默认创建私有作品。需要分享主链接时，再主动开放链接访问。独立链接属于高级功能；历史访问规则保持不变。",
-  "CLI / MCP connection →": "CLI / MCP 接入 →"
+  "CLI / MCP connection →": "CLI / MCP 接入 →",
+  "Connect Workbuddy, Codex Desktop, Claude, Cursor, or ChatGPT with zero terminal setup. Your AI publishes pages, Markdown notes, and documents straight to your library.": "无需命令行，几步即可接入 Workbuddy、Codex 桌面端、Claude、Cursor 或 ChatGPT，让 AI 生成的网页、Markdown 笔记和文档直达你的作品库。",
+  "Prefer not to configure MCP or CLI?": "不想配置 MCP 或命令行？",
+  "Drop any HTML, Markdown (.md), PDF, Office file, or folder directly on the home page to publish instantly.": "直接把 HTML、Markdown (.md)、PDF、Office 文档或文件夹拖到首页，零配置即可发布。",
+  "Upload in browser": "直接网页上传",
+  "Workbuddy, Codex Desktop and office AI clients": "Workbuddy、Codex 桌面端等办公 AI 客户端",
+  "Open MCP or Connectors settings in your desktop AI app, add a Remote HTTP MCP server with the address above, and sign in in the browser popup. No terminal or Node.js installation is needed.": "在桌面 AI 应用的 MCP 或连接器设置中添加远程 HTTP MCP 服务，填入上方地址并在弹出的浏览器窗口中登录授权即可，无需安装终端或 Node.js。",
+  "HTML, Markdown (.md / .markdown), folders, ZIP, PDF and Office documents. Sizes, formats and what a hosted page may do at runtime are set out in the full guide below.": "支持 HTML、Markdown (.md / .markdown)、文件夹、ZIP、PDF 和 Office 文档。文件大小、格式与运行限制以下面的完整发布规范为准。"
 };

@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     base: resolvePublicBase(h),
     path: "/explore",
     locale,
-    title: t("Explore — artifact-site"),
+    title: t("Explore — verygist"),
     description: t("Public sites on this deployment, newest first."),
   });
 }

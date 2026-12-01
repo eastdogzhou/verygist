@@ -19,12 +19,22 @@ import type { NextResponse } from "next/server";
 import { z } from "zod";
 import { requirePermission } from "@/lib/authz";
 
-import { deleteSite, getSiteView, publicSite, renameSite, siteUrl } from "@/lib/sites";
+import { deleteSite, getSiteView, publicSite, renameSite, siteUrl, updateSiteMetadata } from "@/lib/sites";
 import { apiAuditContext } from "@/lib/audit";
 import { getStorage } from "@/lib/storage";
 import { errorResponse, json } from "@/lib/api-http";
+import { sanitizeTags } from "@/lib/artifact-meta";
 
-const renameSchema = z.object({ title: z.string() });
+const patchSiteSchema = z.object({
+  title: z.string().optional(),
+  source_agent: z.string().nullable().optional(),
+  sourceAgent: z.string().nullable().optional(),
+  summary: z.string().nullable().optional(),
+  tags: z.union([z.array(z.string()), z.string()]).nullable().optional(),
+}).refine(
+  (v) => v.title !== undefined || v.source_agent !== undefined || v.sourceAgent !== undefined || v.summary !== undefined || v.tags !== undefined,
+  { message: "Provide at least one of title, source_agent, summary, or tags" },
+);
 
 export async function GET(request: Request, context: { params: Promise<{ slug: string }> }): Promise<NextResponse> {
   try {
@@ -73,10 +83,35 @@ export async function PATCH(request: Request, context: { params: Promise<{ slug:
     const { actor } = await requirePermission(request, view.site, "site.rename"); // rename
     // Authorization ran first, so a credential-less request was already refused and never gets here.
     await assertMutationOrigin(request, view.site);
-    const { title } = renameSchema.parse(await request.json());
-    const site = await renameSite(slug, title, apiAuditContext(request, actor)); // trims + validates length (throws → 400)
+    const parsed = patchSiteSchema.parse(await request.json());
+    const hasMetaPatch =
+      parsed.source_agent !== undefined
+      || parsed.sourceAgent !== undefined
+      || parsed.summary !== undefined
+      || parsed.tags !== undefined;
+    const site = hasMetaPatch
+      ? await updateSiteMetadata(
+          slug,
+          {
+            ...(parsed.title !== undefined ? { title: parsed.title } : {}),
+            ...(parsed.source_agent !== undefined || parsed.sourceAgent !== undefined
+              ? { sourceAgent: parsed.source_agent ?? parsed.sourceAgent ?? null }
+              : {}),
+            ...(parsed.summary !== undefined ? { summary: parsed.summary } : {}),
+            ...(parsed.tags !== undefined ? { tags: parsed.tags === null ? [] : sanitizeTags(parsed.tags) } : {}),
+          },
+          apiAuditContext(request, actor),
+        )
+      : await renameSite(slug, parsed.title!, apiAuditContext(request, actor));
     if (!site) return json({ error: "site not found" }, 404);
-    return json({ slug: site.slug, title: site.title });
+    if (!hasMetaPatch) return json({ slug: site.slug, title: site.title });
+    return json({
+      slug: site.slug,
+      title: site.title,
+      sourceAgent: site.sourceAgent ?? null,
+      summary: site.summary ?? null,
+      tags: site.tags ?? [],
+    });
   } catch (error) {
     return errorResponse(error);
   }
