@@ -78,14 +78,13 @@ export async function readDirectory(
   ) : [];
   const sharingCounts = sharingCount ? {all:Number(sharingCount.n),shared:Number(sharingCount.shared),private:Number(sharingCount.n)-Number(sharingCount.shared)} : undefined;
   where += sharingFilter;
-  const recentParam = query.scope !== "public" && userId ? add(recentCutoff) : null;
-  const [filterCountRow] = recentParam ? await rbacQuery(
+  const [filterCountRow] = query.scope !== "public" && userId ? await rbacQuery(
     `SELECT COUNT(*) AS n,
       COALESCE(SUM(CASE WHEN ${unreadExpr} THEN 1 ELSE 0 END),0) AS unread,
-      COALESCE(SUM(CASE WHEN s.updated_at >= ${recentParam} THEN 1 ELSE 0 END),0) AS updated,
+      COALESCE(SUM(CASE WHEN s.updated_at >= $${params.length + 1} THEN 1 ELSE 0 END),0) AS updated,
       COALESCE(SUM(CASE WHEN ${openCommentsExpr} THEN 1 ELSE 0 END),0) AS comments
      ${where}`,
-    params,
+    [...params, recentCutoff],
   ) : [];
   const filterCounts = filterCountRow
     ? {
@@ -97,7 +96,7 @@ export async function readDirectory(
     : undefined;
   if (query.scope !== "public" && userId) {
     if (query.filter === "unread") where += ` AND ${unreadExpr}`;
-    else if (query.filter === "updated" && recentParam) where += ` AND s.updated_at >= ${recentParam}`;
+    else if (query.filter === "updated") where += ` AND s.updated_at >= ${add(recentCutoff)}`;
     else if (query.filter === "comments") where += ` AND ${openCommentsExpr}`;
   }
   const [count] = await rbacQuery(`SELECT COUNT(*) AS n ${where}`, params);
