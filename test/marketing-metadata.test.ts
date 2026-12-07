@@ -12,6 +12,20 @@ afterEach(() => {
 });
 
 describe("marketing metadata", () => {
+  it("keeps the landing page and its social card inside the deployment mount", () => {
+    const metadata = marketingMetadata({
+      base: "https://example.net/tools/verygist",
+      path: "/welcome",
+      locale: "zh-CN",
+      title: "verygist",
+      description: "Project library",
+    });
+    expect(metadata.alternates?.canonical).toBe("https://example.net/tools/verygist/welcome");
+    expect(metadata.openGraph?.images).toEqual(expect.arrayContaining([
+      expect.objectContaining({ url: "https://example.net/tools/verygist/brand/verygist-social.png" }),
+    ]));
+  });
+
   it("builds complete absolute Open Graph and Twitter cards", () => {
     const metadata = marketingMetadata({
       base: "https://artifacts.example.net",
@@ -46,14 +60,24 @@ describe("crawler routes", () => {
     const rules = Array.isArray(result.rules) ? result.rules[0] : result.rules;
 
     expect(result.sitemap).toBe("https://artifacts.example.net/sitemap.xml");
-    expect(rules.allow).toEqual(["/", "/explore", "/for-agents"]);
+    expect(rules.allow).toEqual(["/", "/welcome", "/explore", "/for-agents"]);
     expect(rules.disallow).toEqual(expect.arrayContaining(["/me", "/admin", "/api/", "/oauth/"]));
     expect(rules.disallow).not.toEqual(expect.arrayContaining(["/s/", "/v/"]));
     expect((await sitemap()).map((entry) => entry.url)).toEqual([
       "https://artifacts.example.net/",
+      "https://artifacts.example.net/welcome",
       "https://artifacts.example.net/explore",
       "https://artifacts.example.net/for-agents",
     ]);
+  });
+
+  it("keeps crawler rules and the landing entry inside a mounted instance", async () => {
+    process.env.ARTIFACT_PUBLIC_URL = "https://example.net/tools/verygist";
+    const { rules } = await robots();
+    const rule = Array.isArray(rules) ? rules[0] : rules;
+    expect(rule.allow).toContain("/tools/verygist/welcome");
+    expect(rule.disallow).toContain("/tools/verygist/me");
+    expect((await sitemap()).map(entry => entry.url)).toContain("https://example.net/tools/verygist/welcome");
   });
 
   it("uses the request origin for an unconfigured self-hosted instance", async () => {
