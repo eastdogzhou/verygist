@@ -1,9 +1,9 @@
 # Architecture
 
-verygist hosts **finished front-end artifacts and documents** that people and AI agents
-upload, and serves them back as sandboxed, versioned, shareable pages. There is no build step and
-no source control inside the product: what you upload is what gets served. This page is the map
-a new contributor needs before opening `src/`.
+The verygist library stores finished reports, prototypes and other work from people and their
+AI tools. Each work has an address and a version history. Readers can open a permitted version,
+comment on it and return after the author publishes a revision. The implementation calls a work
+a **site**. This guide follows it from upload to storage, sandboxed preview and sharing.
 
 ## Shape of the system
 

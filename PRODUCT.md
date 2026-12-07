@@ -1,37 +1,31 @@
 # Product
 
-## In one sentence
+verygist is a personal library for reports, notes, interactive pages and prototypes made with AI. Someone can save a trail journal after a hike, read it on their phone and share it with a friend. The next time they use a different assistant, the journal and its feedback are already in one place.
 
-A self-hosted "upload to share, edit in place" platform for finished artifacts — drop in the `.html` / `dist/` / multi-page folder / `.zip` / PDF / Office document you got locally or from an agent, immediately get a shareable link, and edit it online. A private Claude Artifacts / OpenAI Sites.
+## Who uses it
 
-## Users
+- **People who use AI for study, hobbies or independent work** want to bring together files made in different tools, read them away from the computer and find them again when they need them.
+- **People who make things with others** want to share a particular version with a friend, classmate or collaborator and understand exactly what to change.
+- **Invited readers** open the link the author shares. The share policy determines who can read the work. Posting comments also requires sign-in and permission to participate.
 
-- Sharers: people who already have a finished front-end artifact (single page, multi-page folder, dist, zip) and want to turn it into an accessible link right away, without touching git, builds or deployment.
-- Viewers: can view and demo with nothing but the link, no dependencies to install, no login.
-- Re-creators: see a piece of work and want to tweak it in place, or save a completely independent copy and keep working on it.
+## From a first draft to a shared version
 
-## Product Purpose
+1. Finish a report in the tool that made it. Ask a connected assistant to publish the result or upload the finished file in the browser.
+2. Open the library on a phone and choose an unread or recently updated report. Folders, tags and search help the author return to the right project.
+3. Share the report with the intended audience. Reviewers can attach their feedback to a specific passage or region on the version they saw.
+4. Ask a connected assistant to read the relevant discussion, or copy the revision prompt into another AI tool. Publish the revision to the same work, keeping both snapshots.
+5. An authorized manager can mark a chosen version as Official. Share a fixed-version link with the group. For a new project, consult the official snapshot or, with the appropriate permission, make a separate copy of the current version.
 
-The shortest path from "a finished front end" to "an online piece of work that is shareable, editable in place and version-traceable". Success looks like: drop it in → get a `/s/:slug` link → open it and it just works → make an edit, saved as a new version → save as an independent new site when needed. No git, no build step, no forms — what is uploaded is the finished product.
+## Consumer SaaS and open source
 
-## Brand Personality
+The official online service is the primary commercial product and is in development. Each running instance serves the product introduction and assistant connection instructions at `/welcome`. The initial audience is Chinese-speaking individuals. They should be able to use the service in China without setting up a server. Reading on the go and returning to past creations give people a reason to keep their library. Sharing a piece of work introduces friends and collaborators to the product. The commercial plan starts with a small free allowance and a low-priced tier based on active works and storage. WeChat Pay and Alipay order activation are planned for the first public release. Specific allowances and prices await published service terms.
 
-Restrained, trustworthy, efficient, like a mature internal tool: moderate information density, clear state, direct actions. The visual baseline is a warm-paper editorial style: serif display type, paper tones, thin rules, no chrome for its own sake.
+The Apache-2.0 core gives developers and users a way to inspect how files and permissions are handled, connect desktop tools, contribute fixes and self-host. Improvements to reading, review and agent access serve both the online service and independent installations. The release priorities and SaaS milestones are recorded in the [roadmap](ROADMAP.md) and [commercial PRD](docs/PRD.md).
 
-## Anti-references
+## Product and design principles
 
-- No marketing-style landing pages, glassmorphism, glowing orbs or excessive animation.
-- Do not replace user actions with infrastructure jargon; what the user sees is "upload, share, edit, save as", not git/sandbox/template operations.
-- Do not reduce the artifact itself to an attachment of chat or version information — the work comes first.
-
-## Design Principles
-
-1. Work first: the first viewport is the real artifact and the direct actions (share, edit, save as).
-2. Shortest path: upload to link, view to edit, edit to share — each completes within one explicit action.
-3. Trustworthy versions: every share and fork points at an immutable version snapshot, and can be rolled back.
-4. Secure by default: uploaded content always runs in a sandbox iframe (no allow-same-origin) + CSP; viewing is decided by the share link, modification by ownership (account, collaborator, or the creating browser).
-5. Invisible infrastructure: storage, Postgres and token details only appear in deployment/administration contexts.
-
-## Accessibility
-
-WCAG 2.1 AA as the baseline: key states are conveyed by text as well as colour, keyboard operation, visible focus and semantic controls are supported, and narrow screens do not overflow horizontally.
+- Put the work first. In a viewer, lead with the report and its version. In the library, make unread and recently updated work easy to reach. Place share and review actions where the reader needs them.
+- Keep creation in the user's chosen tool. verygist accepts finished files, including static interactive pages and documents. Its runtime hosts those files in a sandbox and leaves builds, application backends and model execution to their respective tools.
+- Make the audience and version visible. Independent links can follow updates or pin a snapshot. An Official designation identifies a version and preserves the existing access policy. [Official versions](docs/OFFICIAL-VERSIONS.md)
+- Use the existing interface palette and typography. Dark system sans text, a light surface, thin rules and a restrained green accent keep controls legible beside different kinds of work. Support keyboard operation, visible focus, textual state labels and narrow screens. WCAG 2.1 AA is the design target.
+- Use the same example and vocabulary across product introductions. The [messaging and visual guide](docs/BRANDING.md) translates this workflow into the public website, README and app.

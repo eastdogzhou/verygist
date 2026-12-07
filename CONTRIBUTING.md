@@ -1,7 +1,10 @@
 # Contributing
 
-Thanks for helping. This page is the short version of how the project works; the code comments
-carry the long version.
+This repository is the open-source foundation for the planned verygist hosted service.
+Contributions to reading, review and AI integrations also benefit people running their own
+instance. See the [product brief](PRODUCT.md) for the audience and the [roadmap](ROADMAP.md)
+for current priorities. For public copy, follow the [messaging guide](docs/BRANDING.md) and
+update the README translations alongside the English source.
 
 ## Running it locally
 

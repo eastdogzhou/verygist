@@ -1,9 +1,17 @@
 # Changelog
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/);
-versions follow semver. Tagging `vX.Y.Z` publishes `ghcr.io/lexmount/artifact-site:X.Y.Z`.
+versions follow semver. Tagged image releases use `ghcr.io/eastdogzhou/verygist:X.Y.Z`.
 
 ## Unreleased
+
+- Add a bilingual tour at `/welcome` with a trail journal that fits the screen when opened,
+  copyable WorkBuddy and Codex setup instructions, and examples for studying, podcasting and prototyping. The application homepage stays at `/`. Deployments mounted at or under
+  `/welcome` must choose another prefix when upgrading.
+
+- Introduce verygist as a library for reading AI work across devices, sharing it with
+  friends and reusing it across projects. The README, product copy and roadmap describe
+  the planned hosted service and how to try the Apache-2.0 software today.
 
 - Prepare CLI 0.6.2 against the public server API: remove unsupported data, record-collection
   and offline-snapshot commands and publication flags; reject ignored download-file and
