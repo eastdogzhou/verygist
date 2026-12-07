@@ -4,10 +4,10 @@
 // generateMetadata, which is the page that mistake actually reached.
 //
 // Names what people publish (reports, dashboards) instead of what they drag (.zip), because the
-// formats are an implementation detail and the reader-facing value is "it is already online".
+// formats are an implementation detail and people need to recognize their own work in the description.
 /** The platform's own copy (English source; translated at render time). Exported so the pages a
  *  READER lands on can assert they never inherit it. */
 export const platformCopy = {
-  title: "verygist — manage your agent’s work and collaborate",
-  description: "Manage your agent’s pages, reports and documents. Share a link, discuss with your collaborators, and let an agent keep improving the work.",
+  title: "verygist | A library for your AI work",
+  description: "Keep notes, reports and prototypes from different AI tools together. Read them on your phone, share a version with a friend and return to it for your next idea.",
 } as const;

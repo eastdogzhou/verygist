@@ -34,7 +34,7 @@ export default function HomePublishActions({ base }: { base: string }) {
     <div className="home-action-row">
       <button type="button" className="btn solid home-copy-prompt" onClick={copy}>
         {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-        <span className="home-copy-label"><span aria-hidden={copied}>{t("Copy prompt for agent")}</span>{copied && <span className="home-copied">{t("Copied")}</span>}</span>
+        <span className="home-copy-label"><span aria-hidden={copied}>{t("Copy instructions for your AI")}</span>{copied && <span className="home-copied">{t("Copied")}</span>}</span>
       </button>
       <Uploader inline footerAction={<>
         <Link role="menuitem" className="menu-item" href="/me?intent=update">{t("Update an existing artifact →")}</Link>
@@ -42,7 +42,7 @@ export default function HomePublishActions({ base }: { base: string }) {
       </>} />
     </div>
     <span className="sr-only home-copy-status" role="status">{copied ? t("Copied") : ""}</span>
-    <p className="home-action-hint">{t("Copy, then paste into the agent you already use.")}</p>
+    <p className="home-action-hint">{t("Paste them into the AI chat where you made this work.")}</p>
     <Link className="agent-connect-link home-connect" href="/for-agents#cli">{t("CLI / MCP connection →")}</Link>
     {manual && <div className="home-copy-fallback">
       <label htmlFor="agent-prompt-fallback" role="alert">{t("Could not copy automatically. Select the prompt below and copy it manually.")}</label>

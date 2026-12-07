@@ -1,7 +1,7 @@
 import type { Messages } from "@/lib/i18n";
 
 export const agentGuide: Messages = {
-  "Read {url} and help me host and share artifacts with verygist. First use this conversation to identify what I want to host; if it is not clear, ask me what I have or would like to create. If authorization is needed, show me the authorization link and continue the requested task after I approve.": "请阅读 {url} 并帮助我通过 verygist 托管和分享产物。先结合当前对话确认要处理的内容；如果尚未明确，请友好询问我已有的产物或想创作的内容。需要登录授权时，请提供授权链接，并在我授权后继续完成当前任务。",
+  "Read {url} and help me save my work to verygist. Use this conversation to identify the work. If it is unclear, ask which file or project I mean. If authorization is needed, show me the authorization link and continue after I approve. Only share the work when I ask.": "请按 {url} 中的说明，帮我把作品存进 verygist。先根据当前对话确认是哪份作品。如果还不清楚，请问我具体指哪个文件或项目。如果需要授权，请把授权链接发给我，等我同意后继续。只有在我要求分享时才开放访问。",
 
   "Revoke an independent share": "撤销独立分享",
   "Get access settings": "查看访问设置",
@@ -95,7 +95,7 @@ export const agentGuide: Messages = {
   "Export a site": "导出作品",
   "Roll back a site": "回滚作品",
   "Delete a site": "删除作品",
-  "Let agents publish, find and update work": "让 Agent 发布、查找和更新作品",
+  "Connect your AI to your library": "把你的 AI 连到作品库",
   "Authentication and troubleshooting ↓": "认证与排错 ↓",
   "Authentication and troubleshooting": "认证与排错",
   "CLI and remote MCP use the same Bearer credentials and account permissions. Configure each client separately. Operator tokens have broad privileges; remote MCP requires authentication for every request.": "CLI 和远程 MCP 使用相同的 Bearer 凭据与账号权限，但需分别配置客户端。管理员 Token 权限较大；远程 MCP 的每次请求都需要认证。",
@@ -103,9 +103,9 @@ export const agentGuide: Messages = {
   "A cloud agent cannot reach localhost on your computer. Use a server address reachable from the agent. The browser cannot detect whether the CLI is installed or connected on another machine.": "云端 agent 无法访问你电脑上的 localhost。请使用 agent 能访问的服务器地址。浏览器无法检测另一台机器是否安装或连接了 CLI。",
   "CLI and MCP create private artifacts by default. To share the main link, explicitly enable link access. Independent links are an advanced option; existing access rules stay unchanged.": "CLI 和 MCP 默认创建私有作品。需要分享主链接时，再主动开放链接访问。独立链接属于高级功能；历史访问规则保持不变。",
   "CLI / MCP connection →": "CLI / MCP 接入 →",
-  "Connect Workbuddy, Codex Desktop, Claude, Cursor, or ChatGPT with zero terminal setup. Your AI publishes pages, Markdown notes, and documents straight to your library.": "无需命令行，几步即可接入 Workbuddy、Codex 桌面端、Claude、Cursor 或 ChatGPT，让 AI 生成的网页、Markdown 笔记和文档直达你的作品库。",
-  "Prefer not to configure MCP or CLI?": "不想配置 MCP 或命令行？",
-  "Drop any HTML, Markdown (.md), PDF, Office file, or folder directly on the home page to publish instantly.": "直接把 HTML、Markdown (.md)、PDF、Office 文档或文件夹拖到首页，零配置即可发布。",
+  "Save a report from your desktop AI. In another conversation, ask a connected tool to find the report and revise it using the comments.": "让桌面 AI 把报告存进作品库。下次换个对话，也可以请已连接的 AI 找回那份报告，按批注继续修改。",
+  "Have a file ready?": "已经有做好的文件？",
+  "Upload an HTML page, Markdown report, PDF, Office document or folder from your browser.": "在浏览器中上传 HTML 页面、Markdown 报告、PDF、Office 文档或文件夹。",
   "Upload in browser": "直接网页上传",
   "Workbuddy, Codex Desktop and office AI clients": "Workbuddy、Codex 桌面端等办公 AI 客户端",
   "Open MCP or Connectors settings in your desktop AI app, add a Remote HTTP MCP server with the address above, and sign in in the browser popup. No terminal or Node.js installation is needed.": "在桌面 AI 应用的 MCP 或连接器设置中添加远程 HTTP MCP 服务，填入上方地址并在弹出的浏览器窗口中登录授权即可，无需安装终端或 Node.js。",

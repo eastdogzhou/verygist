@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/explore",
     locale,
     title: t("Explore — verygist"),
-    description: t("Public sites on this deployment, newest first."),
+    description: t("Explore public reports, prototypes and pages, most recently updated first."),
   });
 }
 
@@ -34,7 +34,7 @@ export default async function ExplorePage({searchParams}: {searchParams:Promise<
       <div className="work-title">
         <h1>{t("Explore")}</h1>
       </div>
-      <p className="work-lede">{t("Every public site on this deployment, most recently updated first.")}</p>
+      <p className="work-lede">{t("Browse work its authors have made public, starting with the latest updates.")}</p>
       <ExploreGrid sites={directory.sites} directory={directory} />
     </AppShell>
   );

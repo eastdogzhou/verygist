@@ -489,7 +489,7 @@ export default function MySites({ sites, onMutated, manage = true, directory, us
         ) : filteredSharing ? <button type="button" className="quiet" onClick={() => navigation.change("sharing", "all")}>{t("Show all sharing states")}</button> : query.trim()
           ? <button type="button" className="quiet" onClick={() => setQuery("")}>{t("Clear the search")}</button>
           : active === FILTER_ALL
-            ? <Link href="/">{t("Upload something on the home page, and the first site is yours.")}</Link>
+            ? <Link href="/">{t("Add your first report or prototype.")}</Link>
             : t("Use \"Move to folder\" in a site's menu to put it here.")}
       </p>
       {active === FILTER_ALL && oidcEnabled && !user && !query.trim() && (

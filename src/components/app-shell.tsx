@@ -87,7 +87,7 @@ function ShellContent({ children, section }: { children: ReactNode; section?: "a
       </header>
       <main className={`page-main${section === "admin" ? " page-admin" : ""}`}>{children}</main>
       <footer className="page-footer">
-        <span>verygist</span>
+        <Link href="/welcome">{t("About verygist")}</Link>
         {/* The in-product guide: file limits, the full publishing spec, the machine-readable version. */}
         <Link href="/for-agents">{t("Help & docs")}</Link>
       </footer>

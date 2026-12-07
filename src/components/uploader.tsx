@@ -401,7 +401,7 @@ export default function Uploader({ compact = false, inline = false, footerAction
         </div>}
         {submittedJob && <PackageUploadHint versionId={submittedJob} />}
         <div className="hero-upload-footer">
-          <div className="formats">{t("No build, no configuration — upload and share.")}</div>
+          <div className="formats">{t("Upload the finished files, then choose who can open them.")}</div>
           {footerAction}
         </div>
         {feedback}

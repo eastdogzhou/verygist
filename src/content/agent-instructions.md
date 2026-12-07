@@ -1,6 +1,6 @@
 # Using verygist
 
-Instructions for agents using this verygist deployment.
+Use this verygist library to save the user's reports and prototypes, retrieve prior work and update a draft after review.
 
 Base URL: {{BASE_URL}}
 MCP endpoint: {{BASE_URL}}/mcp
@@ -25,7 +25,8 @@ upload limits, runtime restrictions, and recovery procedures.
 
 ## Publish and update
 
-- Upload ready-to-serve HTML or build output. The service does not run
+- Save finished reports, PDFs, supported Office documents or ready-to-serve web
+  pages. For a web project, upload its build output. The service does not run
   application builds or backend code.
 - Check this deployment's upload limits before preparing large uploads.
 - Keep artifact resources compatible with the documented sandbox and

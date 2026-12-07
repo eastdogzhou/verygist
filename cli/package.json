@@ -2,7 +2,7 @@
   "name": "@verygist/cli",
   "version": "0.6.2",
   "mcpName": "io.github.eastdogzhou/verygist",
-  "description": "Command-line client for verygist: publish, update, search, share and export sites.",
+  "description": "Use your verygist library from the terminal. Find past work, read client feedback and publish the next version.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -16,6 +16,8 @@
   "keywords": [
     "verygist",
     "artifacts",
+    "read-later",
+    "document-review",
     "mcp",
     "cli",
     "static-hosting",

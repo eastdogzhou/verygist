@@ -1,6 +1,6 @@
 # verygist CLI
 
-Publish, update, search, read, share, export and manage sites from a terminal. This client targets the public
+Use your verygist library from a terminal. Save a report, find it again from another AI tool, read client feedback and publish a revised version at the same main link. The CLI targets the open-source
 [eastdogzhou/verygist](https://github.com/eastdogzhou/verygist) HTTP API documented at `/for-agents.md` and stores personal credentials per server in
 `~/.config/verygist/tokens/<host>`.
 
