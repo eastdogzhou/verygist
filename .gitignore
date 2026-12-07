@@ -1,6 +1,8 @@
 node_modules/
 .next/
 test-results/
+.impeccable/
+output/sharing-acceptance/
 playwright-report/
 coverage/
 .data/

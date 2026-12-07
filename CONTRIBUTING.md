@@ -16,6 +16,7 @@ npm test          # unit tests — no external services needed (SQLite is the te
 npm run typecheck
 npm run lint
 make test-pg      # the Postgres integration suite against a disposable container
+make test-e2e     # browser E2E suites locally (native Postgres or Docker + Chrome; FILES=… to target)
 (cd cli && npm ci && npm test)   # the CLI package has its own suite
 # Final image + disposable Postgres + browser/PDF read/search checks (Chrome required):
 docker build -t verygist:ci .
