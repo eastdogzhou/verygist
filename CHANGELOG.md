@@ -5,6 +5,8 @@ versions follow semver. Tagged image releases use `ghcr.io/eastdogzhou/verygist:
 
 ## Unreleased
 
+- Add `.github/workflows/deploy.yml` to publish `ghcr.io/eastdogzhou/verygist:main` after `CI` passes on `main`, with optional SSH deployment (`make pull && make up`) and post-deploy HTTP health checks driven by GitHub `production` environment secrets.
+
 - Add a bilingual tour at `/welcome` with a trail journal that fits the screen when opened,
   copyable WorkBuddy and Codex setup instructions, and examples for studying, podcasting and prototyping. The application homepage stays at `/`. Deployments mounted at or under
   `/welcome` must choose another prefix when upgrading.

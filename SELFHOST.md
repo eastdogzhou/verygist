@@ -206,6 +206,29 @@ Mirrored security updates may lag behind the official source. `make upgrade` kee
 
 If the server cannot build the image, upgrading is: `make image` on the dev machine → copy the bundle → `make load FILE=…` → `make up`. The image name for that version must match `ARTIFACT_IMAGE` in `.env`.
 
+### Automated deployment via GitHub Actions
+
+`.github/workflows/deploy.yml` builds and pushes `ghcr.io/<owner>/<repo>:main` (and `sha-<short>`) after `CI` succeeds on `main`, and can also be run manually via **Actions → Deploy → Run workflow**.
+
+To deploy automatically to a single-host Docker Compose server:
+
+1. On the server, complete the initial setup in a clean checkout (for example `/opt/verygist`), set `ARTIFACT_IMAGE=ghcr.io/<owner>/<repo>:main` in `.env`, and run `make pull && make up` once.
+2. Create a dedicated deploy SSH key pair and add the public key to the deploy user's `~/.ssh/authorized_keys` (the user needs permission to run `docker` and access the checkout directory).
+3. In GitHub **Settings → Environments → `production`** (or repository Secrets/Variables), configure:
+
+| Name | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `DEPLOY_HOST` | Secret | Yes | Server hostname or IP address |
+| `DEPLOY_USER` | Secret | Yes | SSH user on the server |
+| `DEPLOY_SSH_KEY` | Secret | Yes | Private SSH key matching `authorized_keys` |
+| `DEPLOY_KNOWN_HOSTS` | Secret | Recommended | Output of `ssh-keyscan -p <port> <host>` for strict host verification |
+| `DEPLOY_PATH` | Variable / Secret | No | Checkout directory on the server (default `/opt/verygist`) |
+| `DEPLOY_PORT` | Variable / Secret | No | SSH port (default `22`) |
+| `DEPLOY_PUBLIC_URL` | Variable / Secret | No | Public base URL (for example `https://example.net`) verified against `/`, `/welcome`, and `/api/auth/me` after restart |
+| `DEPLOY_PLATFORMS` | Variable | No | Target image platform(s) built by GHCR (default `linux/amd64`; set `linux/arm64` for ARM servers) |
+
+When `DEPLOY_HOST`, `DEPLOY_USER`, and `DEPLOY_SSH_KEY` are not set, the workflow still builds and publishes the `:main` image to GHCR and skips the SSH step cleanly.
+
 ## Backups
 
 `make backup` produces:

@@ -1,0 +1,181 @@
+# Build and push the `main` image to GHCR after CI passes, then optionally deploy over SSH to a
+# single-host Docker Compose server (`make pull && make up`). See SELFHOST.md for the required
+# GitHub Secrets (`DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, optional `DEPLOY_PATH`,
+# `DEPLOY_PORT`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_PUBLIC_URL`).
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      skip_deploy:
+        description: "Build and push the GHCR image without running remote SSH deployment"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-image:
+    name: publish main image to GHCR
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - id: rev
+        name: Resolve checked-out commit SHA
+        run: echo "short=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v4
+        if: ${{ vars.DEPLOY_PLATFORMS != '' && vars.DEPLOY_PLATFORMS != 'linux/amd64' }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=main
+            type=raw,value=sha-${{ steps.rev.outputs.short }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: ${{ vars.DEPLOY_PLATFORMS || 'linux/amd64' }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: deploy over SSH
+    needs: publish-image
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_deploy) }}
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - id: config
+        name: Check deployment target configuration
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "${DEPLOY_HOST:-}" ] || [ -z "${DEPLOY_USER:-}" ] || [ -z "${DEPLOY_SSH_KEY:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Remote deployment skipped"
+              echo "The \`main\` container image was pushed to GHCR, but \`DEPLOY_HOST\`, \`DEPLOY_USER\`, or \`DEPLOY_SSH_KEY\` is not configured in the \`production\` environment yet."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
+      - name: Pull image and restart stack on server
+        if: steps.config.outputs.configured == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || secrets.DEPLOY_PATH || '/opt/verygist' }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$GHCR_USER" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
+            echo "Invalid GHCR username" >&2
+            exit 1
+          fi
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          key_file="$HOME/.ssh/deploy_key"
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$key_file"
+          chmod 600 "$key_file"
+
+          ssh_opts=(-i "$key_file" -p "$DEPLOY_PORT" -o BatchMode=yes -o ConnectTimeout=15)
+          if [ -n "${DEPLOY_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+            chmod 600 "$HOME/.ssh/known_hosts"
+            ssh_opts+=(-o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$HOME/.ssh/known_hosts")
+          else
+            ssh_opts+=(-o StrictHostKeyChecking=accept-new)
+          fi
+
+          cleanup() {
+            ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" "docker logout ghcr.io >/dev/null 2>&1 || true" || true
+            rm -f "$key_file"
+          }
+          trap cleanup EXIT
+
+          # Authenticate Docker to GHCR with the ephemeral job token over stdin so private
+          # packages can be pulled without storing a long-lived PAT on the server.
+          printf '%s\n' "$GHCR_TOKEN" | ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            "docker login ghcr.io -u '${GHCR_USER}' --password-stdin"
+
+          escaped_path="'${DEPLOY_PATH//\'/\'\\\'\'}'"
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" "bash -s -- ${escaped_path}" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          git fetch --prune origin main
+          git checkout main
+          git pull --ff-only origin main
+          make pull
+          make up
+          EOF
+
+      - name: Verify public endpoint health
+        if: steps.config.outputs.configured == 'true'
+        env:
+          DEPLOY_PUBLIC_URL: ${{ vars.DEPLOY_PUBLIC_URL || secrets.DEPLOY_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          base="${DEPLOY_PUBLIC_URL%/}"
+          if [ -z "$base" ]; then
+            echo "DEPLOY_PUBLIC_URL is not set; skipping external HTTP probe." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          check_route() {
+            local path="$1"
+            local code
+            code="$(curl --max-time 15 -sS -o /dev/null -w '%{http_code}' "${base}${path}" || true)"
+            [ "$code" = "200" ]
+          }
+
+          for attempt in $(seq 1 12); do
+            if check_route "/" && check_route "/welcome" && check_route "/api/auth/me"; then
+              {
+                echo "### Deployment verified"
+                echo "- \`${base}/\` → HTTP 200"
+                echo "- \`${base}/welcome\` → HTTP 200"
+                echo "- \`${base}/api/auth/me\` → HTTP 200"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Attempt ${attempt}/12 failed for ${base}; retrying in 5s…"
+            sleep 5
+          done
+
+          echo "Public health check failed for ${base}" >&2
+          exit 1
