@@ -1,7 +1,10 @@
 # Contributing
 
-Thanks for helping. This page is the short version of how the project works; the code comments
-carry the long version.
+This repository is the open-source foundation for the planned verygist hosted service.
+Contributions to reading, review and AI integrations also benefit people running their own
+instance. See the [product brief](PRODUCT.md) for the audience and the [roadmap](ROADMAP.md)
+for current priorities. For public copy, follow the [messaging guide](docs/BRANDING.md) and
+update the README translations alongside the English source.
 
 ## Running it locally
 
@@ -13,6 +16,7 @@ npm test          # unit tests — no external services needed (SQLite is the te
 npm run typecheck
 npm run lint
 make test-pg      # the Postgres integration suite against a disposable container
+make test-e2e     # browser E2E suites locally (native Postgres or Docker + Chrome; FILES=… to target)
 (cd cli && npm ci && npm test)   # the CLI package has its own suite
 # Final image + disposable Postgres + browser/PDF read/search checks (Chrome required):
 docker build -t verygist:ci .

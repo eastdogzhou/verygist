@@ -1,6 +1,6 @@
 # Publishing artifacts to verygist
 
-Help the user host an artifact and collaborate around it through a `/s/<slug>` link. The user may have existing work, an idea, or only this copied prompt. **There is no build step** — the artifact is uploaded as is and served as is; the platform does not rewrite your code.
+Save finished work in the user’s verygist library. A report or prototype keeps its `/s/<slug>` main link across revisions, so the user can open it on a phone, collect feedback and find it again for a later project. Publish ready-to-serve files or build output. The platform does not run project builds.
 
 **Base URL**: written as `$BASE` below. The default is `https://verygist.example.com` (the platform rewrites it to its own address when it serves this file; if you still see example.com, this file did not come from the platform — ask the user for the address). If the user explicitly gives another address, use the user's. Strip the trailing `/` before calling the API or building share links, to avoid double slashes.
 
@@ -19,7 +19,7 @@ Follow this order: **identify the work → authorize when needed → continue th
 
 For a new, empty conversation, say the equivalent of:
 
-> What would you like me to host? It could be a web page, report, presentation or another document. You can share an existing file, or tell me what you want to make so we can create it first, then host and share it.
+> What would you like to save to your verygist library? You can point me to a report, prototype or document, or tell me what you want to make.
 
 Do not treat the current directory as the user's chosen artifact. Do not scan unrelated directories, announce "no artifact found in /some/path", invent a demo, or initiate authorization just because the generic prompt was pasted. If both intent and identity are missing, clarify intent first. Once the work is identified and ready to host, check the current Agent connection and authorize only if needed.
 

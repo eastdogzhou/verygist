@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // hint accepts that harmless false positive; session validation still ignores that cookie on HTTPS.
   const hasSessionHint = Object.values(SESSION_COOKIE_NAMES).some(name => cookieStore.has(name));
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <head>
         {/* Declare the icon before streamed metadata to avoid a root favicon fallback. */}
         <link rel="icon" type="image/png" href={appPath("/icon.png")} />

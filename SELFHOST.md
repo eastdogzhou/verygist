@@ -1,6 +1,6 @@
 # Single-machine deployment (docker compose)
 
-One Linux machine, one `.env`, one `make up`. Suited to intranet use and small-team deployments on the public internet. For multi-replica / high availability see [DEPLOY.md](DEPLOY.md) (external Postgres + object storage).
+Use this guide to run your own instance of the open-source verygist library on one Linux machine. It covers intranet use and small-team deployments on the public internet. For multi-replica / high availability see [DEPLOY.md](DEPLOY.md) (external Postgres + object storage).
 
 ## How it works, in one sentence
 

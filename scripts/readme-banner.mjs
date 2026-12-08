@@ -22,8 +22,8 @@ const themedMark = (ink, accent) =>
   iconSvg.replaceAll("#171a17", ink).replaceAll("#557341", accent);
 
 const copy = {
-  tagline: "A shared home for AI-generated pages and documents,<br>on your own server.",
-  sub: ["Open source", "Self-hosted", "Agent-ready"],
+  tagline: "Read your AI reports on your phone.<br>Pick up the next draft with any connected AI.",
+  sub: ["Reports", "Dashboards", "Prototypes"],
 };
 
 const fontStack = "Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', sans-serif";

@@ -1,202 +1,51 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/verygist-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/verygist-banner.png">
-    <img src="assets/verygist-banner.png" alt="verygist — Un hogar compartido para páginas y documentos generados por IA, en tu propio servidor. Código abierto, autoalojado, listo para agentes." width="1000">
-  </picture>
-</p>
+<p align="center"><img src="../src/app/icon.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">verygist</h1>
+# verygist
 
-<p align="center">
-  <a href="../README.md">English</a> |
-  <a href="README.zh-CN.md">简体中文</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.fr.md">Français</a> |
-  <strong>Español</strong>
-</p>
+[简体中文](README.zh-CN.md) · [English](../README.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · Español
 
-<p align="center">
-  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#licencia"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Licencia: Apache-2.0"></a>
-  <a href="../.nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
-  <a href="../ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="Hoja de ruta"></a>
-  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
-  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
-</p>
+**Una biblioteca personal para lo que creas con IA.** Repasa tus apuntes en el tren, comparte un diario de senderismo con una amiga o retoma el prototipo del mes pasado con otro asistente.
 
-<p align="center"><sub>Esta traducción se mantiene junto con la <a href="../README.md">versión en inglés</a>; en caso de discrepancia, prevalece el inglés.</sub></p>
+Arrastra el archivo a tu biblioteca o pide a un asistente conectado que lo guarde por ti. Después puedes leerlo en el móvil. Si alguien sugiere un cambio, lleva su comentario a tu IA y guarda la nueva versión junto a la primera.
 
-Hoy hay muchísimos agentes de IA entre los que elegir, pero sus resultados quedan repartidos entre tu ordenador, los historiales de chat y las nubes de distintas plataformas, lo que dificulta organizarlos, compartirlos y volver a consultarlos.
+**La versión oficial en línea está en desarrollo.** Podrás usar tu biblioteca sin tener que instalar un servidor. Prevemos una cuota gratuita y planes de pago para guardar más trabajos activos y ampliar el almacenamiento. El registro público aún no está abierto. En cualquier instancia en funcionamiento, `/welcome` ofrece un recorrido interactivo y las instrucciones para conectar un asistente. [Hoja de ruta](../ROADMAP.md) · [Descripción del producto](../PRODUCT.md)
 
-**verygist es un espacio de trabajo autoalojado para personas y equipos, parecido a Claude Artifacts u OpenAI Sites.** Tus distintos agentes crean el contenido; verygist lo centraliza: convierte páginas y documentos en enlaces para compartirlos, recibir comentarios y sugerencias, controlar el acceso y conservar versiones. Los agentes que ya usas pueden seguir editando, publicando, buscando y actualizando ese trabajo mediante la CLI o MCP.
+## Un diario de senderismo, del borrador a la próxima salida
 
-## Por qué verygist
+1. **Léelo de camino a casa.** Pide a tu IA que convierta tus notas de la excursión en un diario. Arrastra el archivo Markdown a verygist o pide a un asistente conectado que lo guarde. En el tren, abre **Unread (Read later)** en tu móvil para leer el borrador.
+2. **Compártelo con quien hizo la ruta contigo.** Envía a Lin, tu compañera de excursión, un enlace con permiso para comentar. Con un enlace no listado puede leer el diario sin cuenta. Si inicia sesión, puede seleccionar la frase sobre la cima y preguntar «¿A qué altitud estábamos?».
+3. **Revísalo con la IA que prefieras.** Copia la pregunta de Lin en otro asistente o pide a uno conectado que recupere el comentario. Añade la altitud y marca la versión revisada como **Official**. Un enlace fijado a esa versión permite que tu grupo de senderismo siga viendo la misma edición aunque hagas cambios más adelante.
+4. **Prepara la siguiente excursión.** Busca el diario por el nombre de la cresta y haz una copia de la versión actual para planear otra ruta. Tus amigos pueden seguir abriendo el diario de la primera salida con el enlace que les enviaste.
 
-- **Mantén el trabajo en un solo lugar.** Organiza páginas y documentos en carpetas y encuéntralos con búsqueda de texto completo, también en chino. Los miembros del equipo y los agentes encuentran el trabajo al que tienen acceso.
-- **Suéltalo y compártelo.** Sube HTML, una carpeta de build, un ZIP o un documento y obtén un enlace. Los sitios grandes se suben por partes. Comparte con todo el mundo, con usuarios registrados, con personas concretas o con quien tenga un código de acceso.
-- **Sigue mejorando el trabajo publicado.** Edita el texto o el código HTML en el navegador, o deja que un agente actualice todo el sitio. Cada cambio conserva una versión, con posibilidad de revertir y de guardar una copia.
-- **Deja que los agentes continúen donde lo dejaron.** Publica y actualiza mediante la guía, la CLI o MCP; después busca por contenido y lee el texto extraíble. Por ejemplo, localiza un informe anterior y actualízalo en la misma dirección para que tu equipo lo vea.
+## Sube un archivo o conecta tu IA
 
-## Comparación con productos alojados
-
-| Para tu equipo | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites (OpenAI) | verygist |
-| --- | --- | --- | --- |
-| Alojamiento | Gestionado por Anthropic | Gestionado por OpenAI | **Tu servidor**, con almacenamiento de archivos local o compatible con S3 |
-| Publicación | En Claude / Claude Code | En ChatGPT Sites | **Cualquier herramienta**, mediante subida de archivos, CLI o MCP remoto |
-| Contenido principal | Artefactos interactivos | Sitios web y aplicaciones alojados | HTML estático, carpetas de build, ZIP, PDF y documentos de Office¹ |
-| Identidad | Cuentas de Claude | Cuentas de ChatGPT | **Tu proveedor OIDC**, como Google, Keycloak u Okta |
-
-¹ La vista previa en línea de Office requiere Gotenberg. verygist aloja archivos terminados; no ejecuta backends de aplicaciones ni tareas de build.
-
-Claude Artifacts y ChatGPT Sites combinan la creación con el alojamiento para compartir. verygist complementa esos flujos con un espacio común en tu propia infraestructura para páginas y documentos producidos con distintas herramientas.
-
-Las funciones y las opciones para compartir varían según el plan y evolucionan; consulta las guías oficiales de [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) y [ChatGPT Sites](https://learn.chatgpt.com/docs/sites).
-
-## Contenido
-
-- [Qué puedes publicar](#qué-puedes-publicar)
-- [Inicio rápido (despliegue local)](#inicio-rápido-despliegue-local)
-- [Conectar un agente de programación](#conectar-un-agente-de-programación)
-- [Despliegue para tu equipo](#despliegue-para-tu-equipo)
-- [Cómo funciona](#cómo-funciona)
-- [Documentación](#documentación)
-- [Contribuir](#contribuir)
-- [Licencia](#licencia)
-
-## Qué puedes publicar
-
-| Contenido | Qué puedes hacer |
+| Lo que tienes | Lo que verá quien lo abra |
 | --- | --- |
-| HTML, carpetas de sitios estáticos, ZIP | Subir y previsualizar sitios de una o varias páginas, incluida la salida de build como `dist/`. Las páginas HTML admiten edición visual del texto y edición del código fuente. |
-| PDF | Leer en línea, buscar y extraer texto. |
-| Documentos de Office, como PPTX y DOCX | Guardar y descargar los originales; activa Gotenberg para la vista previa en línea. |
+| Un informe en Markdown | Una vista de lectura con formato e índice para pasar de una sección a otra en el móvil o el ordenador. |
+| Un panel interactivo o un prototipo en HTML | Una página interactiva. Si subes una carpeta o un archivo comprimido, se pueden explorar los archivos y abrir las páginas HTML. Si tienes un proyecto web, genera los archivos estáticos antes de subirlo. |
+| Un PDF o un documento de Office | Un lector de PDF en línea. Los documentos de Office se conservan en su formato original y se pueden previsualizar si el servicio tiene Gotenberg activado. |
 
-Compila los proyectos web a archivos estáticos antes de subirlos; la plataforma no ejecuta backends de aplicaciones ni tareas de build. Los documentos PDF y de Office no admiten edición HTML visual, y las imágenes escaneadas no pasan por OCR automáticamente.
+En una instancia en funcionamiento, arrastra un archivo al navegador. Para conectar tu IA, elige **WorkBuddy** o **Codex** en `/welcome#connect`, copia las instrucciones en tu chat y sigue los pasos para autorizar el acceso a tu cuenta. Después, prueba a decir «Guarda este informe en mi biblioteca». Otros asistentes pueden conectarse mediante MCP remoto en `/mcp` o leer `/for-agents.md`. Los trabajos son privados por defecto. Elige quién puede abrirlos antes de compartirlos. [Guía de conexión](MCP.md) · [Skill para agentes](../skills/verygist/SKILL.md) · [CLI](../cli/README.md)
 
-Las páginas alojadas se ejecutan en un entorno aislado y no pueden usar la sesión de inicio de sesión de la plataforma. Las conexiones a API externas requieren una lista de orígenes permitidos. Consulta los [límites de ejecución](../src/content/publish-skill.md) y el [diseño de seguridad](../SECURITY.md).
+## El proyecto de código abierto
 
-## Inicio rápido (despliegue local)
+verygist parte de [artifact-site](https://github.com/lexmount/artifact-site), que facilitó la publicación de archivos terminados, el intercambio de enlaces y la conservación de versiones. Este repositorio contiene la biblioteca, los lectores, las herramientas de revisión y las integraciones que sirven de base a la futura versión en línea. Puedes consultar cómo se guardan y comparten tus trabajos, conectar tus propias herramientas, contribuir con una corrección o alojar el software bajo la licencia Apache-2.0.
 
-Para desplegarlo localmente, ejecuta los tres comandos siguientes. Necesitas Git, Make, Bash, Docker 24+ y el plugin de Compose 2.24+. En macOS, usa Docker Desktop; en Windows, ejecuta los comandos dentro de WSL2 con la integración WSL de Docker Desktop activada. No necesitas instalar Node ni configurar un dominio o proveedor de identidad.
+**Pruébalo en local.** Con Git, Make, Bash, Docker 24 o posterior y Compose 2.24 o posterior instalados, ejecuta los siguientes comandos. En Windows, usa WSL2 con la integración de Docker.
 
 ```bash
-git clone https://github.com/eastdogzhou/verygist.git && cd verygist
+git clone https://github.com/eastdogzhou/verygist.git
+cd verygist
 cp .env.example .env
 make build up
 ```
 
-Una vez arrancado, abre **http://127.0.0.1:4300** y suelta HTML, una carpeta de sitio estático o un PDF para ver tu trabajo. Los sitios nuevos son privados por defecto; crea un enlace con el acceso deseado en compartir (Sharing) antes de enviárselo a alguien.
+Abre **http://127.0.0.1:4300** y arrastra un informe a la página. Esta dirección local funciona en el ordenador que ejecuta verygist. Para leer el informe en el móvil, enviarlo a un amigo o conectar un asistente en la nube, sigue la guía de autoalojamiento y configura una dirección accesible y los permisos correspondientes.
 
-La primera ejecución descarga las dependencias y construye la imagen, y después arranca la aplicación y Postgres. Usa estos comandos en un clon recién hecho. El servicio solo es accesible localmente por defecto; `make down` lo detiene y conserva los datos. Para que tu equipo pueda acceder, sigue [Despliegue para tu equipo](#despliegue-para-tu-equipo).
+- **Alojar una instancia** · [Instalación en un servidor y copias de seguridad](../SELFHOST.md) · [Despliegue con varias réplicas](../DEPLOY.md) · [Configuración](../.env.example)
+- **Entender cómo funciona** · [Arquitectura](../ARCHITECTURE.md) · [Aislamiento de la vista previa y seguridad](../SECURITY.md) · [Límites del alojamiento](../src/content/publish-skill.md)
+- **Contribuir** · [Desarrollo y firma DCO](../CONTRIBUTING.md) · [Historial de cambios](../CHANGELOG.md) · [Informar de un problema](https://github.com/eastdogzhou/verygist/issues)
 
-<details>
-<summary>¿No tienes un archivo para probar? Crea una página de ejemplo</summary>
+## Licencia y créditos
 
-```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
-```
-
-Suelta `hello.html` en la página de inicio (o elige **Upload**). Deberías ver «Hello, verygist!». Copia un enlace desde los ajustes de compartir; los enlaces de un despliegue local solo se abren en la misma máquina.
-
-</details>
-
-## Conectar un agente de programación
-
-Elige el punto de entrada adecuado para tu agente:
-
-- **Skill**: `npx skills add eastdogzhou/verygist` — instala el [skill para agentes](../skills/verygist/SKILL.md) e indica al agente la URL de tu servidor.
-- **CLI**: `npm install -g @verygist/cli` — requiere Node 24+; consulta los comandos de ejemplo a continuación.
-- **MCP**: `https://your-server/mcp` — conecta ChatGPT, Claude u otro cliente MCP mediante el inicio de sesión OAuth del servidor; no necesitas instalar la CLI. Un cliente que solo inicia servidores MCP locales puede usar `verygist mcp` de la CLI en su lugar.
-
-**CLI y MCP crean obras privadas por defecto, sin enlaces independientes.** Para compartir el enlace principal, usa `verygist visibility <slug> unlisted` o MCP `artifact_site_set_visibility`.
-
-Dale esta instrucción a Claude Code, Cursor, Codex u otro agente de programación capaz de leer URL, con una dirección de servidor a la que pueda llegar. La página de inicio también ofrece un botón de copiar con la dirección de tu servidor ya rellenada:
-
-```text
-Publica la salida de este proyecto en verygist. Guía de publicación: https://your-server/for-agents.md
-```
-
-Ejemplos de CLI (`login` requiere OIDC):
-
-```bash
-verygist login --base https://your-server        # inicio de sesión de dispositivo, una sola vez
-verygist publish dist/ --title "Q3 dashboard"    # publicar y devolver enlaces
-verygist find "quota"                           # buscar por contenido
-verygist read YOUR_SITE_SLUG                    # sustituye por el slug de un sitio para leer su texto
-```
-
-<details>
-<summary>Detalles de autenticación</summary>
-
-Abre **Agent guide** (la guía para agentes) en tu despliegue para elegir la vía del prompt, la CLI o MCP. `/for-agents#cli` y `/for-agents#mcp` ofrecen comandos específicos del servidor, pasos de autenticación y configuración de clientes. El MCP remoto autentica cada petición: ChatGPT, Claude y otros clientes compatibles con OAuth inician sesión en la página de consentimiento del propio servidor, y el resto de clientes lleva un token personal.  La creación es privada por defecto; el acceso del enlace principal se modifica explícitamente. Los enlaces independientes son una función avanzada.
-
-Los despliegues de equipo con OIDC admiten la aprobación de inicio de sesión de dispositivo; la instalación local anónima anterior no la necesita. El agente sigue la guía y la política de publicación del servidor para elegir la autenticación. Un agente en la nube no puede llegar directamente a `127.0.0.1` en tu ordenador.
-
-El ejemplo de inicio de sesión requiere OIDC. El MCP remoto es un punto de entrada independiente y completo en `https://your-server/mcp`: no hace falta instalar la CLI. ChatGPT, Claude y cualquier cliente que implemente la autorización de MCP se conectan solo con la dirección e inician sesión en la página de consentimiento OAuth del servidor; para los demás clientes, la página `/for-agents#mcp` del despliegue crea un token personal y copia la configuración autenticada. Admite publicación, actualización, búsqueda, lectura, compartir, versiones, exportación y eliminación, incluidos archivos binarios y subida de directorios mediante las herramientas MCP.
-
-Consulta los [comandos de la CLI](../cli/README.md) y la [configuración y herramientas del MCP remoto](MCP.md).
-
-</details>
-
-## Despliegue para tu equipo
-
-Parte de [.env.example](../.env.example) y sigue [SELFHOST.md](../SELFHOST.md) para un despliegue en producción. Usa una dirección pública estable en `ARTIFACT_PUBLIC_URL`: de ella derivan las devoluciones de llamada del inicio de sesión, las comprobaciones de origen de las peticiones y la dirección que se entrega a los agentes:
-
-- Define una `ARTIFACT_PUBLIC_URL` accesible y configura un proxy inverso, o define `ARTIFACT_WITH_CADDY=on` junto con `ARTIFACT_DOMAIN` para activar Caddy y los certificados automáticos.
-- Elige una política de publicación. `login` requiere OIDC; `token` atiende a scripts o agentes con un token Bearer; `open` permite publicar a cualquiera que llegue al servicio y es adecuada para redes internas de confianza. La publicación anónima admite cuotas y caducidad propias.
-- Conecta Google o un proveedor OIDC como Keycloak, Logto, Authentik, Okta o Auth0. Las cuentas son propietarias de sitios y carpetas; los agentes pueden recibir tokens de larga duración mediante el inicio de sesión de dispositivo. El valor por defecto `ARTIFACT_ENFORCE_OWNERSHIP=on` activa el control de acceso por cuenta en cuanto OIDC está configurado. Añade los correos de inicio de sesión verificados de los administradores a `ARTIFACT_ADMIN_EMAILS` para activar la consola de administración.
-- Activa la vista previa de Office con `ARTIFACT_WITH_GOTENBERG=on`. La consola de administración gestiona retiradas, cuotas, caducidad de sitios anónimos e interruptores de política. Elige la visibilidad por defecto y programa las copias de seguridad.
-
-La aplicación se distribuye como una sola imagen Docker, con Postgres incluido en la configuración de un solo host. Para usar una imagen preconstruida disponible, define `ARTIFACT_IMAGE` y ejecuta `make pull`. `make doctor` comprueba la configuración; `make backup` y `make restore` se encargan de las copias de seguridad y la recuperación. Para varias réplicas, Postgres externo y almacenamiento compatible con S3, consulta [DEPLOY.md](../DEPLOY.md).
-
-## Cómo funciona
-
-- **Aplicación y almacenamiento.** Next.js sirve la interfaz y la API, Postgres guarda los metadatos y los archivos residen en el disco local o en un almacenamiento compatible con S3. Una base de datos y un almacenamiento de objetos externos permiten varias réplicas de la aplicación.
-- **Versiones inmutables.** Cada subida o edición escribe una nueva versión del archivo y conserva el contenido anterior. El bloqueo optimista (`expected_version`) detecta conflictos entre actualizaciones simultáneas.
-- **Aislamiento del contenido.** Las vistas previas usan iframes aislados sin `allow-same-origin` y una CSP restrictiva para separar el contenido subido de la plataforma. Las comprobaciones de rutas y los límites de descompresión protegen frente al path traversal y las bombas ZIP.
-
-Consulta [ARCHITECTURE.md](../ARCHITECTURE.md) para la arquitectura, el modelo de datos y los flujos de peticiones.
-
-## Documentación
-
-| Documento | Qué cubre |
-| --- | --- |
-| [SELFHOST.md](../SELFHOST.md) | Despliegue en una sola máquina con `make up`, copias de seguridad, actualizaciones, preguntas frecuentes |
-| [DEPLOY.md](../DEPLOY.md) | Despliegue con varias réplicas: Postgres externo, almacenamiento de objetos, OIDC |
-| [.env.example](../.env.example) | Todos los ajustes, agrupados y explicados |
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | Forma del sistema, modelo de datos, rutas de las peticiones, el entorno aislado |
-| [SECURITY.md](../SECURITY.md) | Modelo de amenazas y cómo informar de una vulnerabilidad |
-| [cli/README.md](../cli/README.md) | La CLI |
-| [src/content/publish-skill.md](../src/content/publish-skill.md) | El contrato de la API y los límites de alojamiento, tal como se sirven a los agentes |
-| [ROADMAP.md](../ROADMAP.md) | Lo que viene: búsqueda semántica, comentarios en los sitios y más |
-| [CHANGELOG.md](../CHANGELOG.md) | Qué ha cambiado, versión a versión |
-
-## Contribuir
-
-El desarrollo local requiere Node 24+ y Docker:
-
-```bash
-npm install
-make dev          # arrancar un Postgres desechable y el servidor de desarrollo
-npm test          # pruebas unitarias, sin servicios externos
-```
-
-Consulta [CONTRIBUTING.md](../CONTRIBUTING.md) para el proceso de contribución, la firma DCO y los requisitos de CI. Informa de errores e ideas en [issues](https://github.com/eastdogzhou/verygist/issues); plantea tus preguntas en [discussions](https://github.com/eastdogzhou/verygist/discussions).
-
-Si verygist te resulta útil, una ⭐ ayuda a que otros lo descubran. ¿Lo usa tu equipo? Saluda en [Discussions](https://github.com/eastdogzhou/verygist/discussions): nos encantaría incluirte entre los usuarios.
-
-## Licencia
-
-Licenciado bajo la licencia Apache, versión 2.0 ([LICENSE](../LICENSE)).
-
-Salvo que indiques expresamente lo contrario, cualquier contribución que envíes intencionadamente para su inclusión en este proyecto quedará bajo la licencia Apache-2.0, sin términos ni condiciones adicionales.
-
-© 2026 Victor Zhou. Basado en [artifact-site](https://github.com/lexmount/artifact-site) (© 2025–2026 LexMount, Apache-2.0). Los componentes de terceros y avisos se enumeran en [NOTICE](../NOTICE).
-
-### Paquetes de archivos
-
-Las carpetas y los archivos ZIP/RAR/7z/TAR/TAR.GZ/TGZ muestran un directorio de archivos. Al pulsar un HTML/HTM, se renderiza en el entorno aislado. El límite predeterminado del archivo comprimido es de 50 MiB; se conservan los bytes originales para usuarios con permiso de exportación de fuentes. Los lectores normales no pueden descargar el paquete. Las carpetas se descargan como ZIP, incluidos los directorios vacíos si el cliente puede enumerarlos. Las versiones existentes y los modos API anteriores mantienen su comportamiento.
-
-[Detalles de despliegue y procesamiento de archivos](../SELFHOST.md#file-packages-and-the-archive-reader).
+© 2026 Victor Zhou. Distribuido bajo la licencia [Apache-2.0](../LICENSE). Basado en artifact-site, © 2025–2026 LexMount. Los créditos del proyecto original y de los componentes de terceros figuran en [NOTICE](../NOTICE).

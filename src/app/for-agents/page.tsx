@@ -1,6 +1,4 @@
-// /for-agents — the human-facing page for the agent route. First screen: one sentence, the line
-// to hand to an agent, three steps. Below the fold: the machine guide (/for-agents.md) rendered
-// in full, and the skill metadata, so nothing that was here before is gone.
+// Connection instructions and links to this deployment’s machine-readable reference.
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -21,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
     base: resolvePublicBase(h),
     path: "/for-agents",
     locale,
-    title: t("Publish skill — for AI / agents"),
-    description: t("Send one address to your AI and it can publish front-end output as a link you can share and edit in place."),
+    title: t("Connect your AI | verygist"),
+    description: t("Connect an AI tool to save reports to your library, retrieve earlier work and revise a draft from review comments."),
   });
 }
 
@@ -33,12 +31,12 @@ export default async function PublishGuide() {
   return (
     <AppShell>
       <div className="guide">
-        <h1>{t("Let agents publish, find and update work")}</h1>
-        <p className="intro">{t("Connect Workbuddy, Codex Desktop, Claude, Cursor, or ChatGPT with zero terminal setup. Your AI publishes pages, Markdown notes, and documents straight to your library.")}</p>
+        <h1>{t("Connect your AI to your library")}</h1>
+        <p className="intro">{t("Save a report from your desktop AI. In another conversation, ask a connected tool to find the report and revise it using the comments.")}</p>
         <div className="guide-web-fallback" role="note">
           <div>
-            <strong>{t("Prefer not to configure MCP or CLI?")}</strong>
-            <p>{t("Drop any HTML, Markdown (.md), PDF, Office file, or folder directly on the home page to publish instantly.")}</p>
+            <strong>{t("Have a file ready?")}</strong>
+            <p>{t("Upload an HTML page, Markdown report, PDF, Office document or folder from your browser.")}</p>
           </div>
           <Link className="btn" href="/">{t("Upload in browser")} →</Link>
         </div>

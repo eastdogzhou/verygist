@@ -1,3 +1,4 @@
+import { mkdir } from "node:fs/promises";
 import { mcpTools } from "@/lib/mcp-tools";
 // Final-image acceptance. Uses the same disposable server and Chrome as document-viewer E2E.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -6,6 +7,7 @@ const base = process.env.VIEWER_E2E_URL;
 let browser: Browser;
 describe.skipIf(!base)("agent connection guide", () => {
   beforeAll(async () => {
+    await mkdir("test-results", { recursive: true });
     const { default: puppeteer } = await import("puppeteer-core");
     browser = await puppeteer.launch({ executablePath: process.env.E2E_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: process.env.CI ? ["--no-sandbox"] : [] });
   });
@@ -54,6 +56,7 @@ describe.skipIf(!base)("agent connection guide", () => {
     await page.close();
   });
   it("fits mobile layouts in both languages and exposes the home entry", async () => {
+    const headings: Record<string, string> = {};
     for (const language of ["en-US", "zh-CN"]) {
       const page = await browser.newPage(); await page.setViewport({ width: 390, height: 844 });
       await page.setExtraHTTPHeaders({ "accept-language": language });
@@ -65,11 +68,14 @@ describe.skipIf(!base)("agent connection guide", () => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         expect(await page.$eval(`#${mode}`, (el) => el.getBoundingClientRect().width)).toBeGreaterThan(300);
       }
-      expect(await page.$eval("h1", (el) => el.textContent)).toContain(language === "zh-CN" ? "发布" : "publish");
+      expect(await page.$eval("html", (el) => el.lang)).toBe(language === "zh-CN" ? "zh-CN" : "en");
+      headings[language] = (await page.$eval("h1", (el) => el.textContent))?.trim() ?? "";
+      expect(headings[language]).toMatch(language === "zh-CN" ? /\p{Script=Han}/u : /[A-Za-z]/);
       await page.goto(`${base}/`, { waitUntil: "networkidle0" });
       expect(await page.$('a[href="/for-agents#cli"]')).not.toBeNull();
       await page.close();
     }
+    expect(headings["zh-CN"]).not.toBe(headings["en-US"]);
   });
   it("creates a named credential, copies authenticated config, and forgets plaintext after reload", async () => {
     const page = await browser.newPage();

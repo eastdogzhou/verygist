@@ -1,202 +1,51 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/verygist-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/verygist-banner.png">
-    <img src="assets/verygist-banner.png" alt="verygist — AI が生成したページやドキュメントを、自分のサーバー上でまとめて管理する場所。オープンソース、セルフホスト、エージェント対応。" width="1000">
-  </picture>
-</p>
+<p align="center"><img src="../src/app/icon.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">verygist</h1>
+# verygist
 
-<p align="center">
-  <a href="../README.md">English</a> |
-  <a href="README.zh-CN.md">简体中文</a> |
-  <strong>日本語</strong> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.es.md">Español</a>
-</p>
+[简体中文](README.zh-CN.md) · [English](../README.md) · 日本語 · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-<p align="center">
-  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#ライセンス"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="ライセンス: Apache-2.0"></a>
-  <a href="../.nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
-  <a href="../ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="ロードマップ"></a>
-  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
-  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
-</p>
+**AI と作ったものを集めておける、自分だけのライブラリ。** 通学中にノートを読み返したり、山歩きの記録を友人に送ったり、先月作った試作品の続きを別の AI に頼んだりできます。
 
-<p align="center"><sub>この文書は<a href="../README.md">英語版</a>と同期して更新しています。内容に相違がある場合は英語版が優先します。</sub></p>
+できあがったファイルをそのまま入れるか、接続済みのアシスタントに保存を頼みます。パソコンを離れた後は、スマートフォンで続きを読めます。友人からのコメントを AI に渡せば、最初の版と一緒に改訂版も保存できます。
 
-今では多くの AI エージェントを選べますが、成果物はパソコン、チャット履歴、各プラットフォームのクラウドに散らばり、まとめて管理・共有したり、振り返ったりするのが難しくなっています。
+**公式オンライン版を準備しています。** サーバーを用意せずに使える個人向けサービスです。無料の利用枠と、保存できる作品数や容量を増やせる有料プランを予定しています。一般登録は準備中です。稼働中のインスタンスでは `/welcome` で作例を読んだり、アシスタントを接続する手順をコピーしたりできます。[ロードマップ](../ROADMAP.md) · [製品概要](../PRODUCT.md)
 
-**verygist は、Claude Artifacts や OpenAI Sites に似た、個人・チーム向けのセルフホスト型ワークスペースです。** さまざまなエージェントが作成を担当し、verygist が成果物を一元管理します。ページやドキュメントをリンクにして、共有、コメントやフィードバック、アクセス制御、バージョン管理を容易にします。使い慣れたエージェントも CLI や MCP を通じて、編集・公開・検索・更新を続けられます。
+## 山歩きの記録を、下書きから次の計画まで
 
-## verygist を選ぶ理由
+1. **帰りの電車で読む。** 山で取ったメモを AI に頼んで記事にします。Markdown ファイルをドロップするか、接続済みのアシスタントに保存を頼みます。スマートフォンで **Unread (Read later)** を開くと、帰り道に下書きを読めます。
+2. **一緒に歩いた友人に読んでもらう。** コメントを許可したリンクをリンに送ります。限定公開のリンクはアカウントがなくても開けます。リンはログインすると、山頂について書いた一文を選んで「標高は何メートルだった？」と質問できます。
+3. **使い慣れた AI で書き直す。** リンの質問を別の AI に貼り付けるか、接続済みのアシスタントにコメントを取得してもらいます。標高を書き足した版に **Official** の印を付け、その版に固定したリンクを登山仲間に送ります。その後に書き直しても、仲間は同じ版を読めます。
+4. **次の山歩きにも生かす。** 尾根の名前で前回の記録を検索し、現在の版をコピーして次のルートを考えます。友人に渡した元のリンクからは、引き続き前回の記録を読めます。
 
-- **成果物を一か所に。** ページやドキュメントをフォルダーで整理し、全文検索（中国語にも対応）で探せます。チームメンバーもエージェントも、権限のある成果物を見つけられます。
-- **ドロップするだけで共有。** HTML、ビルドフォルダー、ZIP、ドキュメントをアップロードするとリンクが得られます。大きなサイトは分割してアップロードされます。全員、サインイン済みユーザー、指定した人、アクセスコードを持つ人に共有できます。
-- **公開後も改善を続けられる。** ブラウザー上で HTML のテキストやソースを編集するか、エージェントにサイト全体を更新させます。変更のたびにバージョンが残り、ロールバックやコピーの保存もできます。
-- **エージェントが続きから作業できる。** ガイド、CLI、MCP から公開・更新し、内容で検索して抽出可能なテキストを読み取ります。たとえば以前のレポートを見つけ、同じアドレスで更新して、チームに新しい版を見てもらえます。
+## ファイルを持ち込む、AI を接続する
 
-## ホスティング製品との比較
-
-| チームの検討事項 | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites（OpenAI） | verygist |
-| --- | --- | --- | --- |
-| ホスティング | Anthropic が管理 | OpenAI が管理 | **自分のサーバー**。ファイルはローカルまたは S3 互換ストレージに保存 |
-| 公開方法 | Claude / Claude Code 内 | ChatGPT Sites 内 | ファイルアップロード、CLI、リモート MCP で**任意のツール**から |
-| 主なコンテンツ | インタラクティブな成果物 | ホストされた Web サイトやアプリ | 静的 HTML、ビルドフォルダー、ZIP、PDF、Office ドキュメント¹ |
-| 認証基盤 | Claude アカウント | ChatGPT アカウント | Google、Keycloak、Okta などの**自分の OIDC プロバイダー** |
-
-¹ Office のオンラインプレビューには Gotenberg が必要です。verygist は完成したファイルをホストし、アプリのバックエンドやビルド処理は実行しません。
-
-Claude Artifacts と ChatGPT Sites は、作成とホスティングによる共有を組み合わせています。verygist はこれらのワークフローを補完し、さまざまなツールで作ったページやドキュメントを、自分のインフラ上の共有スペースに集めます。
-
-製品の機能や共有方法はプランによって異なり、変更されます。公式の [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) と [ChatGPT Sites](https://learn.chatgpt.com/docs/sites) のガイドを参照してください。
-
-## 目次
-
-- [公開できるもの](#公開できるもの)
-- [クイックスタート（ローカル環境）](#クイックスタートローカル環境)
-- [コーディングエージェントとの連携](#コーディングエージェントとの連携)
-- [チームへの展開](#チームへの展開)
-- [仕組み](#仕組み)
-- [ドキュメント](#ドキュメント)
-- [コントリビューション](#コントリビューション)
-- [ライセンス](#ライセンス)
-
-## 公開できるもの
-
-| コンテンツ | できること |
+| 手元にあるもの | 読む人ができること |
 | --- | --- |
-| HTML、静的サイトのフォルダー、ZIP | 単一ページまたは複数ページのサイトをアップロードしてプレビューします。`dist/` などのビルド出力にも対応。HTML ページはビジュアルなテキスト編集とソース編集ができます。 |
-| PDF | オンラインで閲覧し、検索し、テキストを抽出します。 |
-| Office 文書（PPTX、DOCX など） | 原本を保存・ダウンロードします。Gotenberg を有効にするとオンラインでプレビューできます。 |
+| Markdown レポート | 整形された本文を読めます。スマートフォンでもパソコンでも、目次から読みたい節に移動できます。 |
+| HTML のダッシュボードやプロトタイプ | ページを開いて操作できます。フォルダーやアーカイブを登録した場合は、中のファイルを一覧から選んで HTML ページを開けます。Web プロジェクトは事前に静的ファイルにビルドしてください。 |
+| PDF や Office 文書 | ブラウザーで PDF を読めます。Office 文書は原本が保存され、Gotenberg が有効な環境ではオンラインプレビューも利用できます。 |
 
-Web プロジェクトはアップロード前に静的ファイルへビルドしてください。プラットフォームはアプリケーションのバックエンドやビルドジョブを実行しません。PDF と Office 文書はビジュアルな HTML 編集に対応せず、スキャン画像は自動で OCR されません。
+稼働中の verygist にファイルをドロップできます。AI を接続するには `/welcome#connect` で **WorkBuddy** または **Codex** を選び、指示をチャットに貼り付け、案内に従って自分のアカウントを連携します。接続できたら「このレポートをライブラリに保存して」と頼んでみてください。ほかのアシスタントは `/mcp` でリモート MCP に接続するか、`/for-agents.md` を参照できます。作品は初期設定では非公開です。リンクを送る前に共有範囲を選んでください。[接続ガイド](MCP.md) · [エージェントスキル](../skills/verygist/SKILL.md) · [CLI](../cli/README.md)
 
-ホストされたページはサンドボックス内で動作し、プラットフォームのログインセッションを使えません。外部 API への接続にはオリジンの許可リストが必要です。[実行時の制限](../src/content/publish-skill.md)と[セキュリティ設計](../SECURITY.md)を参照してください。
+## オープンソースプロジェクト
 
-## クイックスタート（ローカル環境）
+verygist の基盤は [artifact-site](https://github.com/lexmount/artifact-site) です。完成したファイルを公開し、リンクで共有しながら過去の版を残せる仕組みを受け継いでいます。このリポジトリでは、公式オンライン版の基盤となるライブラリ、閲覧・コメント機能、外部ツールとの連携機能のソースコードを公開しています。作品の保存・共有の仕組みを調べたり、ご自身のツールを接続したり、修正を提案したりできます。Apache-2.0 ライセンスのもとでセルフホストも可能です。
 
-ローカルにデプロイするには、以下の 3 コマンドを実行します。Git、Make、Bash、Docker 24 以上、Compose プラグイン 2.24 以上が必要です。macOS では Docker Desktop を、Windows では Docker Desktop の WSL 連携を有効にした WSL2 を使って実行してください。Node、ドメイン、認証プロバイダーの設定は不要です。
+**ローカルで試す。** Git、Make、Bash、Docker 24 以上、Compose 2.24 以上を用意し、次のコマンドを実行します。Windows では Docker と連携した WSL2 を使用してください。
 
 ```bash
-git clone https://github.com/eastdogzhou/verygist.git && cd verygist
+git clone https://github.com/eastdogzhou/verygist.git
+cd verygist
 cp .env.example .env
 make build up
 ```
 
-起動したら **http://127.0.0.1:4300** を開き、HTML、静的サイトのフォルダー、PDF をドロップして成果物を表示します。新しいサイトはデフォルトで非公開です。誰かに送る前に、共有設定（Sharing）で必要なアクセス権を持つリンクを作成してください。
+**http://127.0.0.1:4300** を開き、レポートをドロップします。このアドレスを使えるのは verygist を起動したパソコン上です。スマートフォンで読む場合、友人に送る場合、クラウド上の AI から接続する場合は、セルフホストのガイドに沿って、各端末からアクセスできるアドレスと共有範囲を設定してください。
 
-初回の実行では依存関係のダウンロードとイメージのビルドを行い、その後アプリと Postgres を起動します。これらのコマンドは新しくクローンした直後の状態で使ってください。サービスはデフォルトでローカル専用です。`make down` で停止し、データは保持されます。チームからアクセスできるようにするには、[チームへの展開](#チームへの展開)に従ってください。
+- **インスタンスを運用する** · [単一ホストでの構築とバックアップ](../SELFHOST.md) · [複数レプリカでのデプロイ](../DEPLOY.md) · [設定項目](../.env.example)
+- **実装を理解する** · [アーキテクチャ](../ARCHITECTURE.md) · [プレビューの分離とセキュリティ](../SECURITY.md) · [ホスティングの制限](../src/content/publish-skill.md)
+- **開発に参加する** · [開発手順と DCO サインオフ](../CONTRIBUTING.md) · [変更履歴](../CHANGELOG.md) · [問題を報告する](https://github.com/eastdogzhou/verygist/issues)
 
-<details>
-<summary>試すファイルがない場合は、サンプルページを作成します</summary>
+## ライセンスとクレジット
 
-```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
-```
-
-`hello.html` をホームページにドロップ（または **Upload** を選択）します。「Hello, verygist!」が表示されるはずです。共有設定からリンクをコピーしてください。ローカル環境のリンクは同じマシンでしか開けません。
-
-</details>
-
-## コーディングエージェントとの連携
-
-エージェントに合った入口を選んでください。
-
-- **Skill**: `npx skills add eastdogzhou/verygist` — [エージェントスキル](../skills/verygist/SKILL.md)をインストールし、サーバーの URL をエージェントに伝えます。
-- **CLI**: `npm install -g @verygist/cli` — Node 24 以上が必要です。コマンド例は以下をご覧ください。
-- **MCP**: `https://your-server/mcp` — ChatGPT、Claude などの MCP クライアントから、サーバーの OAuth サインインで接続します。CLI のインストールは不要です。ローカル MCP サーバーしか起動できないクライアントは、代わりに CLI の `verygist mcp` を使えます。
-
-**CLI と MCP はデフォルトで非公開の作品を作成し、独立した共有リンクを自動生成しません。** 共有を依頼された場合は `verygist visibility <slug> unlisted` または MCP `artifact_site_set_visibility` を使います。
-
-次の指示を Claude Code、Cursor、Codex など URL を読めるコーディングエージェントに渡します。サーバーのアドレスは、エージェントが到達できるものに置き換えてください。ホームページには、サーバーのアドレスを埋めた状態でコピーできるボタンもあります。
-
-```text
-このプロジェクトの成果物を verygist に公開してください。公開ガイド: https://your-server/for-agents.md
-```
-
-CLI の例（`login` には OIDC が必要です）：
-
-```bash
-verygist login --base https://your-server        # 一度きりのデバイスサインイン
-verygist publish dist/ --title "Q3 dashboard"    # 公開してリンクを返す
-verygist find "quota"                           # 内容で検索
-verygist read YOUR_SITE_SLUG                    # サイトのスラッグに置き換えてテキストを読む
-```
-
-<details>
-<summary>認証の詳細</summary>
-
-デプロイ先で **Agent guide**（エージェントガイド）を開き、プロンプト、CLI、MCP のいずれかの方法を選びます。`/for-agents#cli` と `/for-agents#mcp` に、サーバー固有のコマンド、認証手順、クライアント設定があります。リモート MCP はすべてのリクエストを認証します。ChatGPT、Claude など OAuth に対応したクライアントはサーバー自身の同意ページからサインインし、その他のクライアントは個人トークンを持たせます。 公開直後は非公開です。メインリンクのアクセス範囲を明示的に変更してください。独立共有は高度な機能です。
-
-OIDC を設定したチーム向けのデプロイでは、デバイスサインインの承認に対応しています。上記の匿名ローカル環境では不要です。エージェントはガイドとサーバーの公開ポリシーに従って認証方法を選びます。クラウド上のエージェントは、あなたのコンピューターの `127.0.0.1` に直接アクセスできません。
-
-上記のログイン例には OIDC が必要です。リモート MCP は `https://your-server/mcp` にある独立した完全な入口で、CLI のインストールは不要です。ChatGPT、Claude をはじめ MCP の認可仕様を実装したクライアントは、このアドレスだけで接続し、サーバーの OAuth 同意ページでサインインします。その他のクライアントは、デプロイ先の `/for-agents#mcp` ページで個人トークンを作成し、認証済みの設定をコピーします。公開、更新、検索、読み取り、共有、バージョン管理、エクスポート、削除に対応し、バイナリファイルやディレクトリのアップロードも MCP ツールから行えます。
-
-[CLI コマンド](../cli/README.md)と[リモート MCP の設定とツール](MCP.md)を参照してください。
-
-</details>
-
-## チームへの展開
-
-[.env.example](../.env.example) から始め、本番環境のデプロイは [SELFHOST.md](../SELFHOST.md) に従ってください。`ARTIFACT_PUBLIC_URL` には安定した公開アドレスを使います。サインインのコールバック、リクエスト元の検証、エージェントに渡すアドレスは、この値から導かれます。
-
-- 到達可能な `ARTIFACT_PUBLIC_URL` を設定してリバースプロキシを構成するか、`ARTIFACT_WITH_CADDY=on` と `ARTIFACT_DOMAIN` を設定して Caddy と自動証明書を有効にします。
-- 公開ポリシーを選びます。`login` には OIDC が必要です。`token` は Bearer トークンを持つスクリプトやエージェント向けです。`open` はサービスに到達できる誰でも公開でき、信頼できる社内ネットワークに向いています。匿名公開には個別のクォータと有効期限を設定できます。
-- Google、または Keycloak、Logto、Authentik、Okta、Auth0 などの OIDC プロバイダーを接続します。サイトとフォルダーはアカウントに帰属し、エージェントはデバイスサインインで長期トークンを受け取れます。デフォルトの `ARTIFACT_ENFORCE_OWNERSHIP=on` は、OIDC を設定するとアカウントに基づくアクセス制御を有効にします。管理者の検証済みサインインメールアドレスを `ARTIFACT_ADMIN_EMAILS` に追加すると、管理コンソールが有効になります。
-- `ARTIFACT_WITH_GOTENBERG=on` で Office のプレビューを有効にします。管理コンソールでは、サイトの取り下げ、クォータ、匿名サイトの有効期限、ポリシーの切り替えを管理できます。デフォルトの公開範囲を決め、バックアップをスケジュールしてください。
-
-アプリは 1 つの Docker イメージとして提供され、単一ホスト構成では Postgres が同梱されます。用意されたビルド済みイメージを使うには、`ARTIFACT_IMAGE` を設定して `make pull` を実行します。`make doctor` は設定を確認し、`make backup` と `make restore` はバックアップと復元を担います。複数レプリカ、外部の Postgres、S3 互換ストレージについては [DEPLOY.md](../DEPLOY.md) を参照してください。
-
-## 仕組み
-
-- **アプリケーションとストレージ。** Next.js が UI と API を提供し、Postgres がメタデータを保存し、ファイルはローカルディスクまたは S3 互換ストレージに置かれます。外部データベースとオブジェクトストレージを使えば、複数のアプリレプリカを動かせます。
-- **不変のバージョン。** アップロードや編集のたびに新しいファイルバージョンを書き込み、過去の内容を保持します。楽観的ロック（`expected_version`）で同時更新の競合を検出します。
-- **コンテンツの分離。** プレビューは `allow-same-origin` を付けないサンドボックス化された iframe と厳格な CSP を使い、アップロードされた内容をプラットフォームから隔離します。パスの検査と展開サイズの上限で、パストラバーサルと ZIP 爆弾を防ぎます。
-
-アーキテクチャ、データモデル、リクエストの流れは [ARCHITECTURE.md](../ARCHITECTURE.md) を参照してください。
-
-## ドキュメント
-
-| ドキュメント | 内容 |
-| --- | --- |
-| [SELFHOST.md](../SELFHOST.md) | `make up` による単一マシンへのデプロイ、バックアップ、アップグレード、FAQ |
-| [DEPLOY.md](../DEPLOY.md) | 複数レプリカのデプロイ: 外部 Postgres、オブジェクトストレージ、OIDC |
-| [.env.example](../.env.example) | すべての設定項目を分類して解説 |
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | システム構成、データモデル、リクエストの経路、サンドボックス |
-| [SECURITY.md](../SECURITY.md) | 脅威モデルと脆弱性の報告方法 |
-| [cli/README.md](../cli/README.md) | CLI |
-| [src/content/publish-skill.md](../src/content/publish-skill.md) | エージェントに配信される API 契約とホスティングの制限 |
-| [ROADMAP.md](../ROADMAP.md) | 今後の予定: セマンティック検索、サイトへのコメントなど |
-| [CHANGELOG.md](../CHANGELOG.md) | リリースごとの変更内容 |
-
-## コントリビューション
-
-ローカル開発には Node 24 以上と Docker が必要です。
-
-```bash
-npm install
-make dev          # 使い捨ての Postgres と開発サーバーを起動
-npm test          # ユニットテスト。外部サービスは不要
-```
-
-コントリビューションの流れ、DCO の署名、CI の要件は [CONTRIBUTING.md](../CONTRIBUTING.md) を参照してください。バグや提案は [issues](https://github.com/eastdogzhou/verygist/issues) へ、質問は [discussions](https://github.com/eastdogzhou/verygist/discussions) へお寄せください。
-
-verygist が役に立ったら、⭐ でほかの人にも見つけてもらえます。チームで利用中ですか？ [Discussions](https://github.com/eastdogzhou/verygist/discussions) でお知らせください。利用チームとしてぜひ紹介させてください。
-
-## ライセンス
-
-Apache License, Version 2.0（[LICENSE](../LICENSE)）の下でライセンスされています。
-
-明示的に別段の記載がない限り、本プロジェクトへの包含を意図して提出された貢献は、追加条件なしで Apache-2.0 の下でライセンスされます。
-
-© 2026 Victor Zhou. [artifact-site](https://github.com/lexmount/artifact-site)（© 2025–2026 LexMount, Apache-2.0）に基づく派生物です。サードパーティコンポーネントと帰属表示は [NOTICE](../NOTICE) に記載されています。
-
-### ファイルパッケージ
-
-フォルダーおよび ZIP/RAR/7z/TAR/TAR.GZ/TGZ のアップロードはファイル一覧を表示し、HTML/HTM をクリックするとサンドボックス内で描画します。圧縮ファイルの既定上限は 50 MiB で、元のバイト列を保持します。ダウンロードにはソースのエクスポート権限が必要で、一般の閲覧者はダウンロードできません。フォルダーは ZIP としてダウンロードし、クライアントが列挙できる空ディレクトリも保持します。既存のサイトバージョンと従来の API モードは変わりません。
-
-[デプロイとアーカイブ処理の詳細](../SELFHOST.md#file-packages-and-the-archive-reader).
+© 2026 Victor Zhou. [Apache-2.0](../LICENSE) ライセンスで提供しています。原作は artifact-site（© 2025–2026 LexMount）です。上流プロジェクトとサードパーティーに関する表記は [NOTICE](../NOTICE) をご覧ください。

@@ -120,10 +120,17 @@ describe.skipIf(!base)("agent-first home", () => {
     await page.close();
   });
 
-  it("publishes pasted HTML through confirmation with the configured default visibility", async () => {
+  it("opens the workspace from the tour and publishes a private-by-default prototype", async () => {
     const context = await browser.createBrowserContext();
     const page = await context.newPage();
-    await page.goto(`${base}/?lang=en`, { waitUntil: "networkidle0" });
+    await page.goto(`${base}/welcome?lang=en`, { waitUntil: "networkidle0" });
+    await page.click('nav a[href="#stories"]');
+    expect(await page.$$eval("#stories h3", headings => headings.map(node => node.textContent))).toEqual([
+      expect.stringContaining("train"), expect.stringContaining("record"), expect.stringContaining("prototype"),
+    ]);
+    await page.click('#hosting a[href$="/"]');
+    await page.waitForSelector(".home-publish-actions");
+    expect(await page.evaluate(() => scrollY)).toBe(0);
     await page.click('button[aria-label="More upload options"]');
     await page.click('::-p-text(Paste HTML)');
     await page.type("#paste-title", "Homepage upload acceptance");

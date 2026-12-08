@@ -14,9 +14,13 @@ get wrong.
   an environment variable (see `test/*.integration.test.ts`).
 - **Never render uploaded content outside the sandboxed preview iframe**, and never relax the
   preview CSP. Route every user-supplied path through `safeRelativePath`.
-- **Tests:** `npm test` (unit, no services); `make test-pg` (Postgres);
-  `VIEWER_E2E_URL=… npx vitest run test/document-viewer.e2e.test.ts` and
-  `GOTENBERG_URL=… npx vitest run test/document-convert.integration.test.ts` (gated).
+- **Tests:** `npm test` (unit only — it skips gated Postgres and browser E2E files); `make test-pg`
+  (Postgres); `make test-e2e` (all CI browser E2E suites locally via native Postgres or Docker +
+  Chrome; pass `FILES="test/foo.e2e.test.ts"` for targeted runs); `GOTENBERG_URL=… npx vitest run
+  test/document-convert.integration.test.ts` (gated). Whenever you change UI copy, routes, or CSS
+  classes, search `test/*.e2e.test.ts` for affected assertions and run the matching `make test-e2e`
+  files before opening a PR. Register new `VIEWER`/`SHARING`/`RBAC` E2E files in
+  `scripts/e2e-suites.sh` (`test/e2e-manifest.test.ts` enforces this).
 - **Hosted-artifact runtime limits** (sandbox, paths, API reachability) are documented for agents
   in `src/content/publish-skill.md`, served at `/for-agents.md`.
 - Notes about any one company's own deployment do not belong in this repository; keep them with

@@ -65,13 +65,15 @@
     "type": "git",
     "url": "https://github.com/eastdogzhou/verygist.git"
   },
-  "description": "Self-hosted platform for publishing and sharing front-end artifacts and documents: drop an HTML file, a build directory, a zip or a PDF/Office file and get a sandboxed, versioned, shareable link",
+  "description": "Open-source core of verygist, a library for reading, reviewing and reusing work made with AI tools.",
   "homepage": "https://github.com/eastdogzhou/verygist#readme",
   "bugs": {
     "url": "https://github.com/eastdogzhou/verygist/issues"
   },
   "keywords": [
     "artifacts",
+    "read-later",
+    "document-review",
     "static-hosting",
     "self-hosted",
     "sandbox",

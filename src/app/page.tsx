@@ -1,6 +1,6 @@
-// Home introduces agent publishing and collaboration, then shows the viewer's recent work.
+// Home introduces the AI work library and shows the viewer’s recent work.
 //
-// `listSites()` is every site this VIEWER may see listed, not "mine" — the browser derives
+// `listSites()` is every site this VIEWER may see in the directory. The browser derives
 // "recently viewed" FROM this list. Why the viewer is resolved here at all: the list hides
 // unlisted sites, and handing down the bare public directory would hide your own unlisted site
 // from your own recent shelf. So the query gets the viewer, and the exception stays server-side.
@@ -48,8 +48,8 @@ export default async function Home() {
     <AppShell>
       <section className="hero">
         <div className="hero-copy">
-          <h1>{t("Manage your agent’s work,")}<br /><span className="hl">{t("build a bridge to collaboration.")}</span></h1>
-          <p className="deck">{t("Share pages, reports and documents with one link.")}<br />{t("Discuss together, then let an agent keep improving it.")}</p>
+          <h1>{t("One library for the work")}<br /><span className="hl">{t("you make with AI.")}</span></h1>
+          <p className="deck">{t("Read reports on your phone. Share a prototype for review.")}<br />{t("Ask your AI to revise it using the feedback.")}</p>
           <HomePublishActions base={base} />
         </div>
         <HeroMotion />

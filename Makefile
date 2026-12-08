@@ -15,7 +15,7 @@ PLATFORM ?= linux/amd64
 DIST    := dist
 TARBALL  = $(DIST)/$(subst /,_,$(subst :,-,$(IMAGE))).tar.gz
 
-.PHONY: help doctor up down restart logs ps build image load pull upgrade upgradecn backup restore psql dev test test-pg
+.PHONY: help doctor up down restart logs ps build image load pull upgrade upgradecn backup restore psql dev test test-pg test-e2e
 
 help: ## List all targets
 	@awk 'BEGIN{FS=":.*##"} /^[a-zA-Z_-]+:.*##/{printf "  \033[36m%-10s\033[0m %s\n",$$1,$$2}' $(MAKEFILE_LIST)
@@ -104,3 +104,6 @@ test-pg: ## Run the integration tests against a real Postgres (throwaway contain
 	  for i in $$(seq 1 30); do docker exec $$name pg_isready -U t -d t >/dev/null 2>&1 && break; sleep 1; done; \
 	  ARTIFACT_DATABASE_URL=postgres://t:t@127.0.0.1:$$port/t?sslmode=disable npx vitest run test/db-postgres.integration.test.ts; \
 	  ARTIFACT_DB_DRIVER=postgres ARTIFACT_DATABASE_URL=postgres://t:t@127.0.0.1:$$port/t?sslmode=disable npm run test:pg:rbac
+
+test-e2e: ## Run browser E2E suites locally (native Postgres or Docker + next start + Chrome); pass FILES="test/foo.e2e.test.ts" to target
+	@bash scripts/test-e2e-local.sh $(FILES)

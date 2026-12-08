@@ -1,6 +1,6 @@
 ---
 name: verygist
-description: Publish, find, update and share HTML pages, static sites, PDFs and Office documents on verygist. Use for work in the user's remote library and revisions at the same link.
+description: Save reports, prototypes and documents to the user's verygist library. Use it to find earlier work, read review comments, publish revisions at the same link or share a specific version.
 metadata:
   version: "1.0.0"
 ---

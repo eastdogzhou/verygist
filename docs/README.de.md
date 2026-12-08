@@ -1,202 +1,51 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/verygist-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/verygist-banner.png">
-    <img src="assets/verygist-banner.png" alt="verygist — Ein gemeinsamer Ort für KI-generierte Seiten und Dokumente, auf Ihrem eigenen Server. Open Source, selbst gehostet, bereit für Agenten." width="1000">
-  </picture>
-</p>
+<p align="center"><img src="../src/app/icon.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">verygist</h1>
+# verygist
 
-<p align="center">
-  <a href="../README.md">English</a> |
-  <a href="README.zh-CN.md">简体中文</a> |
-  <a href="README.ja.md">日本語</a> |
-  <strong>Deutsch</strong> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.es.md">Español</a>
-</p>
+[简体中文](README.zh-CN.md) · [English](../README.md) · [日本語](README.ja.md) · Deutsch · [Français](README.fr.md) · [Español](README.es.md)
 
-<p align="center">
-  <a href="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml"><img src="https://github.com/eastdogzhou/verygist/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#lizenz"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Lizenz: Apache-2.0"></a>
-  <a href="../.nvmrc"><img src="https://img.shields.io/badge/node-%E2%89%A5%2024-brightgreen.svg" alt="Node 24"></a>
-  <a href="../ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-what's%20next-8a5a2b.svg" alt="Roadmap"></a>
-  <a href="https://www.npmjs.com/package/@verygist/cli"><img src="https://img.shields.io/npm/v/@verygist/cli" alt="npm"></a>
-  <a href="https://github.com/eastdogzhou/verygist/releases/latest"><img src="https://img.shields.io/github/v/release/eastdogzhou/verygist" alt="GitHub Release"></a>
-</p>
+**Eine persönliche Bibliothek für alles, was Sie mit KI erstellen.** Lesen Sie Ihre Lernnotizen im Zug, teilen Sie einen Wanderbericht mit Freunden oder arbeiten Sie mit einem anderen Assistenten am Prototyp vom letzten Monat weiter.
 
-<p align="center"><sub>Diese Übersetzung wird zusammen mit der <a href="../README.md">englischen Fassung</a> gepflegt; bei Abweichungen gilt das Englische.</sub></p>
+Ziehen Sie eine fertige Datei in die Bibliothek oder bitten Sie einen verbundenen Assistenten, sie zu speichern. Unterwegs lesen Sie auf dem Smartphone weiter. Wenn jemand eine Änderung vorschlägt, geben Sie den Kommentar an Ihre KI weiter und speichern die neue Fassung neben der ersten.
 
-Heute stehen unzählige KI-Agenten zur Auswahl, doch ihre Ergebnisse verteilen sich auf Ihren Computer, Chat-Verläufe und die Clouds verschiedener Plattformen. Das erschwert es, sie gemeinsam zu verwalten, zu teilen und später wiederzufinden.
+**Die offizielle Onlineversion ist in Entwicklung.** Sie werden Ihre Bibliothek ohne eigenen Server nutzen können. Geplant sind ein kostenloses Kontingent und kostenpflichtige Tarife für mehr aktive Werke und Speicherplatz. Die öffentliche Registrierung ist noch nicht geöffnet. Auf einer laufenden Instanz finden Sie unter `/welcome` eine interaktive Einführung und Anleitungen zum Verbinden eines Assistenten. [Roadmap](../ROADMAP.md) · [Produktkonzept](../PRODUCT.md)
 
-**verygist ist ein selbst gehosteter Arbeitsbereich für Einzelpersonen und Teams, ähnlich wie Claude Artifacts oder OpenAI Sites.** Ihre verschiedenen Agenten erstellen die Inhalte; verygist verwaltet sie zentral: Seiten und Dokumente werden zu Links, mit Freigaben, Kommentaren und Feedback, Zugriffskontrolle und Versionsverlauf. Ihre bisherigen Agenten können die Arbeit über die CLI oder MCP weiter bearbeiten, veröffentlichen, durchsuchen und aktualisieren.
+## Ein Wanderbericht, vom ersten Entwurf bis zur nächsten Tour
 
-## Warum verygist
+1. **Auf dem Heimweg lesen.** Lassen Sie Ihre KI aus den Notizen zur Wanderung einen Bericht erstellen. Ziehen Sie die Markdown-Datei in verygist oder bitten Sie einen verbundenen Assistenten, sie zu speichern. Im Zug öffnen Sie den Entwurf auf dem Smartphone unter **Unread (Read later)**.
+2. **Eine Freundin mitlesen lassen.** Schicken Sie Ihrer Wanderfreundin Lin einen Link und erlauben Sie Kommentare. Den nicht gelisteten Link kann sie ohne Konto öffnen. Nach der Anmeldung kann sie die Stelle zum Gipfel markieren und fragen, wie hoch er war.
+3. **Mit der KI Ihrer Wahl überarbeiten.** Kopieren Sie Lins Frage in einen anderen Assistenten oder lassen Sie den Kommentar von einem verbundenen Assistenten abrufen. Ergänzen Sie die Gipfelhöhe und markieren Sie die überarbeitete Fassung als **Official**. Mit einem auf diese Version festgelegten Link liest Ihre Wandergruppe auch nach weiteren Änderungen genau diese Fassung.
+4. **Die nächste Tour planen.** Suchen Sie nach dem Namen des Bergkamms, kopieren Sie die aktuelle Fassung und planen Sie darin eine neue Route. Ihre Freunde erreichen den ersten Bericht weiter über den ursprünglichen Link.
 
-- **Arbeit an einem Ort behalten.** Ordnen Sie Seiten und Dokumente in Ordnern und finden Sie sie per Volltextsuche, auch auf Chinesisch. Teammitglieder und Agenten finden die Arbeit, auf die sie Zugriff haben.
-- **Ablegen und teilen.** Laden Sie HTML, einen Build-Ordner, ein ZIP oder ein Dokument hoch und erhalten Sie einen Link. Große Websites werden in Teilen hochgeladen. Teilen Sie mit allen, mit angemeldeten Benutzern, mit bestimmten Personen oder mit Inhabern eines Zugangscodes.
-- **Veröffentlichte Arbeit weiter verbessern.** Bearbeiten Sie HTML-Text oder -Quelltext im Browser, oder lassen Sie einen Agenten die ganze Website aktualisieren. Jede Änderung behält eine Version, mit Rollback und der Möglichkeit, eine Kopie zu speichern.
-- **Agenten dort weitermachen lassen, wo sie aufgehört haben.** Veröffentlichen und aktualisieren Sie über den Leitfaden, die CLI oder MCP, suchen Sie dann nach Inhalt und lesen Sie extrahierbaren Text. Finden Sie zum Beispiel einen früheren Bericht und aktualisieren Sie ihn unter derselben Adresse, damit Ihr Team ihn ansehen kann.
+## Eine Datei hochladen oder Ihre KI verbinden
 
-## Vergleich mit gehosteten Produkten
-
-| Für Ihr Team | Claude Artifacts / Claude Code Artifacts | ChatGPT Sites (OpenAI) | verygist |
-| --- | --- | --- | --- |
-| Hosting | Von Anthropic verwaltet | Von OpenAI verwaltet | **Ihr Server**, mit lokalem oder S3-kompatiblem Dateispeicher |
-| Veröffentlichung | In Claude / Claude Code | In ChatGPT Sites | **Beliebige Tools** über Datei-Upload, CLI oder Remote-MCP |
-| Inhalte im Fokus | Interaktive Artefakte | Gehostete Websites und Apps | Statisches HTML, Build-Ordner, ZIPs, PDF und Office-Dokumente¹ |
-| Identität | Claude-Konten | ChatGPT-Konten | **Ihr OIDC-Anbieter**, etwa Google, Keycloak oder Okta |
-
-¹ Die Online-Vorschau von Office-Dokumenten benötigt Gotenberg. verygist hostet fertige Dateien und führt weder Anwendungs-Backends noch Build-Jobs aus.
-
-Claude Artifacts und ChatGPT Sites verbinden die Erstellung mit gehosteter Freigabe. verygist ergänzt diese Abläufe um einen gemeinsamen Ort auf Ihrer eigenen Infrastruktur für Seiten und Dokumente aus verschiedenen Tools.
-
-Funktionsumfang und Freigaben hängen vom Tarif ab und entwickeln sich weiter; siehe die offiziellen Leitfäden zu [Claude Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) und [ChatGPT Sites](https://learn.chatgpt.com/docs/sites).
-
-## Inhalt
-
-- [Was Sie veröffentlichen können](#was-sie-veröffentlichen-können)
-- [Schnellstart (lokale Installation)](#schnellstart-lokale-installation)
-- [Einen Coding-Agenten anbinden](#einen-coding-agenten-anbinden)
-- [Für Ihr Team bereitstellen](#für-ihr-team-bereitstellen)
-- [So funktioniert es](#so-funktioniert-es)
-- [Dokumentation](#dokumentation)
-- [Mitwirken](#mitwirken)
-- [Lizenz](#lizenz)
-
-## Was Sie veröffentlichen können
-
-| Inhalt | Was Sie damit tun können |
+| Was Sie mitbringen | Was sich damit lesen oder ausprobieren lässt |
 | --- | --- |
-| HTML, Ordner statischer Websites, ZIPs | Ein- oder mehrseitige Websites hochladen und in der Vorschau ansehen, einschließlich Build-Ausgaben wie `dist/`. HTML-Seiten unterstützen visuelle Textbearbeitung und Quelltextbearbeitung. |
-| PDF | Online lesen, durchsuchen und Text extrahieren. |
-| Office-Dokumente wie PPTX und DOCX | Originale speichern und herunterladen; Gotenberg für die Online-Vorschau aktivieren. |
+| Einen Markdown-Bericht | Eine formatierte Leseansicht mit Inhaltsverzeichnis, über das Sie auf dem Smartphone oder am Computer zu einzelnen Abschnitten springen können. |
+| Ein HTML-Dashboard oder einen Prototyp | Eine interaktive Seite. Bei Ordnern und Archiven können Sie die enthaltenen Dateien durchsehen und HTML-Seiten öffnen. Erzeugen Sie bei Webprojekten vor dem Hochladen die statischen Dateien. |
+| Ein PDF- oder Office-Dokument | Einen PDF-Reader im Browser. Office-Dateien bleiben im Original erhalten. Ist Gotenberg aktiviert, gibt es auch für sie eine Online-Vorschau. |
 
-Bauen Sie Webprojekte vor dem Hochladen zu statischen Dateien; die Plattform führt keine Anwendungs-Backends oder Build-Jobs aus. PDF- und Office-Dokumente unterstützen keine visuelle HTML-Bearbeitung, und gescannte Bilder werden nicht automatisch per OCR erfasst.
+Auf einer laufenden Instanz können Sie eine Datei im Browser ablegen. Um Ihre KI zu verbinden, wählen Sie unter `/welcome#connect` **WorkBuddy** oder **Codex**, kopieren die Anleitung in Ihren Chat und folgen den Schritten zur Autorisierung Ihres Kontos. Bitten Sie anschließend den Assistenten, einen Bericht in Ihrer Bibliothek zu speichern. Andere Assistenten können sich über Remote-MCP mit `/mcp` verbinden oder `/for-agents.md` lesen. Neue Werke sind zunächst privat. Wählen Sie vor dem Teilen, wer sie öffnen darf. [MCP einrichten](MCP.md) · [Agenten-Skill](../skills/verygist/SKILL.md) · [CLI](../cli/README.md)
 
-Gehostete Seiten laufen in einer Sandbox und können die Anmeldesitzung der Plattform nicht verwenden. Verbindungen zu externen APIs erfordern eine Origin-Allowlist. Siehe [Laufzeitgrenzen](../src/content/publish-skill.md) und [Sicherheitsdesign](../SECURITY.md).
+## Das Open-Source-Projekt
 
-## Schnellstart (lokale Installation)
+verygist baut auf [artifact-site](https://github.com/lexmount/artifact-site) auf. Damit ließen sich fertige Dateien einfach veröffentlichen, per Link teilen und in mehreren Versionen aufbewahren. In diesem Repository stehen die Bibliothek, die Leseansichten, die Kommentarfunktionen und die Integrationen, die auch der offiziellen Onlineversion zugrunde liegen. Sie können nachvollziehen, wie Ihre Werke gespeichert und geteilt werden, eigene Werkzeuge anbinden, eine Korrektur beitragen oder die Software unter Apache-2.0 selbst betreiben.
 
-Für eine lokale Installation führen Sie die folgenden drei Befehle aus. Sie benötigen Git, Make, Bash, Docker 24+ und das Compose-Plugin 2.24+. Unter macOS nutzen Sie Docker Desktop; unter Windows führen Sie die Befehle in WSL2 mit aktivierter WSL-Integration von Docker Desktop aus. Node, eine Domain oder ein Identitätsanbieter sind nicht erforderlich.
+**Lokal ausprobieren.** Installieren Sie Git, Make, Bash, Docker ab Version 24 und Compose ab Version 2.24 und führen Sie die folgenden Befehle aus. Unter Windows verwenden Sie WSL2 mit aktivierter Docker-Integration.
 
 ```bash
-git clone https://github.com/eastdogzhou/verygist.git && cd verygist
+git clone https://github.com/eastdogzhou/verygist.git
+cd verygist
 cp .env.example .env
 make build up
 ```
 
-Öffnen Sie nach dem Start **http://127.0.0.1:4300** und legen Sie HTML, einen Ordner mit einer statischen Website oder ein PDF ab, um Ihre Arbeit anzusehen. Neue Websites sind standardmäßig privat; erstellen Sie in der Freigabe (Sharing) einen Link mit dem gewünschten Zugriff, bevor Sie ihn an jemanden weitergeben.
+Öffnen Sie **http://127.0.0.1:4300** und ziehen Sie einen Bericht auf die Seite. Diese Adresse funktioniert auf dem Rechner, auf dem verygist läuft. Um den Bericht auf dem Smartphone zu lesen, einen Link mit Freunden zu teilen oder einen Cloud-Assistenten anzubinden, richten Sie gemäß der Anleitung für den Eigenbetrieb eine erreichbare Adresse und die passenden Zugriffsrechte ein.
 
-Der erste Lauf lädt Abhängigkeiten herunter und baut das Image, dann startet er die App und Postgres. Verwenden Sie diese Befehle in einem frischen Klon. Der Dienst ist standardmäßig nur lokal erreichbar; `make down` stoppt ihn und behält die Daten. Um ihn für Ihr Team erreichbar zu machen, folgen Sie [Für Ihr Team bereitstellen](#für-ihr-team-bereitstellen).
+- **Eine Instanz betreiben** · [Einzelserver und Backups](../SELFHOST.md) · [Betrieb mit mehreren Replikaten](../DEPLOY.md) · [Konfiguration](../.env.example)
+- **Die Implementierung verstehen** · [Architektur](../ARCHITECTURE.md) · [Isolierung der Vorschau und Sicherheit](../SECURITY.md) · [Laufzeitgrenzen](../src/content/publish-skill.md)
+- **Mitwirken** · [Entwicklung und DCO-Sign-off](../CONTRIBUTING.md) · [Änderungsprotokoll](../CHANGELOG.md) · [Problem melden](https://github.com/eastdogzhou/verygist/issues)
 
-<details>
-<summary>Keine Datei zum Ausprobieren? Erstellen Sie eine Beispielseite</summary>
+## Lizenz und Herkunft
 
-```bash
-printf '<!doctype html><meta charset="utf-8"><title>Hello</title><h1>Hello, verygist!</h1>' > hello.html
-```
-
-Ziehen Sie `hello.html` auf die Startseite (oder wählen Sie **Upload**). Sie sollten „Hello, verygist!“ sehen. Kopieren Sie einen Link aus den Freigabeeinstellungen; Links einer lokalen Installation lassen sich nur auf derselben Maschine öffnen.
-
-</details>
-
-## Einen Coding-Agenten anbinden
-
-Wählen Sie den passenden Zugang für Ihren Agenten:
-
-- **Skill**: `npx skills add eastdogzhou/verygist` — installieren Sie den [Agenten-Skill](../skills/verygist/SKILL.md) und geben Sie Ihrem Agenten die Server-URL.
-- **CLI**: `npm install -g @verygist/cli` — erfordert Node 24+; Befehlsbeispiele finden Sie unten.
-- **MCP**: `https://your-server/mcp` — verbinden Sie ChatGPT, Claude oder einen anderen MCP-Client über die OAuth-Anmeldung des Servers; keine CLI-Installation nötig. Ein Client, der nur lokale MCP-Server startet, kann stattdessen `verygist mcp` aus der CLI verwenden.
-
-**CLI und MCP erstellen standardmäßig private Werke ohne separate Freigabelinks.** Auf Wunsch öffnet `verygist visibility <slug> unlisted` oder MCP `artifact_site_set_visibility` den Hauptlink.
-
-Geben Sie diese Anweisung an Claude Code, Cursor, Codex oder einen anderen Coding-Agenten, der URLs lesen kann, mit einer Serveradresse, die er erreichen kann. Die Startseite bietet außerdem einen Kopieren-Button mit bereits eingesetzter Serveradresse:
-
-```text
-Veröffentliche die Ausgabe dieses Projekts auf verygist. Anleitung zum Veröffentlichen: https://your-server/for-agents.md
-```
-
-CLI-Beispiele (`login` erfordert OIDC):
-
-```bash
-verygist login --base https://your-server        # einmalige Geräteanmeldung
-verygist publish dist/ --title "Q3 dashboard"    # veröffentlichen und Links zurückgeben
-verygist find "quota"                           # nach Inhalt suchen
-verygist read YOUR_SITE_SLUG                    # durch einen Site-Slug ersetzen, um dessen Text zu lesen
-```
-
-<details>
-<summary>Details zur Authentifizierung</summary>
-
-Öffnen Sie in Ihrer Installation **Agent guide** (den Agenten-Leitfaden), um zwischen Prompt, CLI und MCP zu wählen. `/for-agents#cli` und `/for-agents#mcp` liefern serverspezifische Befehle, Authentifizierungsschritte und Client-Konfigurationen. Remote-MCP authentifiziert jede Anfrage: ChatGPT, Claude und andere OAuth-fähige Clients melden sich über die Zustimmungsseite des Servers an, andere Clients führen ein persönliches Token mit.  Neue Werke sind standardmäßig privat. Der Zugriff über den Hauptlink wird ausdrücklich geändert; separate Freigaben sind eine erweiterte Funktion.
-
-Team-Installationen mit OIDC unterstützen die Bestätigung einer Geräteanmeldung; die anonyme lokale Installation oben braucht das nicht. Der Agent folgt dem Leitfaden und der Veröffentlichungsrichtlinie des Servers, um die Authentifizierung zu wählen. Ein Cloud-Agent kann `127.0.0.1` auf Ihrem Computer nicht direkt erreichen.
-
-Das Anmeldebeispiel erfordert OIDC. Remote-MCP ist ein eigener, vollständiger Zugang unter `https://your-server/mcp`: Eine CLI-Installation ist nicht nötig. ChatGPT, Claude und jeder Client, der die MCP-Autorisierung implementiert, verbinden sich allein mit der Adresse und melden sich über die OAuth-Zustimmungsseite des Servers an; für andere Clients erstellt die Seite `/for-agents#mcp` der Installation ein persönliches Token und kopiert die authentifizierte Konfiguration. Unterstützt werden Veröffentlichen, Aktualisieren, Suchen, Lesen, Teilen, Versionen, Export und Löschen, einschließlich Binärdateien und Verzeichnis-Uploads über MCP-Tools.
-
-Siehe [CLI-Befehle](../cli/README.md) und [Einrichtung und Tools für Remote-MCP](MCP.md).
-
-</details>
-
-## Für Ihr Team bereitstellen
-
-Beginnen Sie mit [.env.example](../.env.example) und folgen Sie [SELFHOST.md](../SELFHOST.md) für eine Produktionsinstallation. Verwenden Sie für `ARTIFACT_PUBLIC_URL` eine stabile öffentliche Adresse: Anmelde-Callbacks, Prüfungen des Anfrage-Origins und die an Agenten übergebene Adresse leiten sich daraus ab:
-
-- Setzen Sie eine erreichbare `ARTIFACT_PUBLIC_URL` und richten Sie einen Reverse-Proxy ein, oder setzen Sie `ARTIFACT_WITH_CADDY=on` mit `ARTIFACT_DOMAIN`, um Caddy und automatische Zertifikate zu aktivieren.
-- Wählen Sie eine Veröffentlichungsrichtlinie. `login` erfordert OIDC; `token` bedient Skripte oder Agenten mit einem Bearer-Token; `open` erlaubt jedem, der den Dienst erreicht, das Veröffentlichen und eignet sich für vertrauenswürdige interne Netze. Anonymes Veröffentlichen unterstützt eigene Kontingente und Ablauffristen.
-- Binden Sie Google oder einen OIDC-Provider wie Keycloak, Logto, Authentik, Okta oder Auth0 an. Konten besitzen Websites und Ordner; Agenten können per Geräteanmeldung langlebige Tokens erhalten. Das Standard-`ARTIFACT_ENFORCE_OWNERSHIP=on` aktiviert die kontobasierte Zugriffskontrolle, sobald OIDC konfiguriert ist. Tragen Sie die verifizierten Anmelde-E-Mail-Adressen der Administratoren in `ARTIFACT_ADMIN_EMAILS` ein, um die Admin-Konsole zu aktivieren.
-- Aktivieren Sie die Office-Vorschau mit `ARTIFACT_WITH_GOTENBERG=on`. Die Admin-Konsole verwaltet Sperrungen, Kontingente, den Ablauf anonymer Websites und Richtlinienschalter. Legen Sie die Standard-Sichtbarkeit fest und planen Sie Backups.
-
-Die App wird als ein Docker-Image ausgeliefert, im Einzelhost-Setup mit gebündeltem Postgres. Um ein verfügbares vorgefertigtes Image zu verwenden, setzen Sie `ARTIFACT_IMAGE` und führen `make pull` aus. `make doctor` prüft die Konfiguration; `make backup` und `make restore` übernehmen Sicherung und Wiederherstellung. Für mehrere Replikate, externes Postgres und S3-kompatiblen Speicher siehe [DEPLOY.md](../DEPLOY.md).
-
-## So funktioniert es
-
-- **Anwendung und Speicher.** Next.js liefert UI und API, Postgres speichert Metadaten, und Dateien liegen auf der lokalen Festplatte oder in S3-kompatiblem Speicher. Externe Datenbank und Objektspeicher ermöglichen mehrere App-Replikate.
-- **Unveränderliche Versionen.** Jeder Upload und jede Bearbeitung schreibt eine neue Dateiversion und bewahrt frühere Inhalte. Optimistisches Sperren (`expected_version`) erkennt Konflikte bei gleichzeitigen Aktualisierungen.
-- **Isolation der Inhalte.** Vorschauen verwenden Sandbox-iframes ohne `allow-same-origin` und eine restriktive CSP, um hochgeladene Inhalte von der Plattform zu isolieren. Pfadprüfungen und Entpackgrenzen schützen vor Path Traversal und ZIP-Bomben.
-
-Architektur, Datenmodell und Anfrageabläufe finden Sie in [ARCHITECTURE.md](../ARCHITECTURE.md).
-
-## Dokumentation
-
-| Dokument | Inhalt |
-| --- | --- |
-| [SELFHOST.md](../SELFHOST.md) | Installation auf einer einzelnen Maschine mit `make up`, Backups, Upgrades, FAQ |
-| [DEPLOY.md](../DEPLOY.md) | Installation mit mehreren Replikaten: externes Postgres, Objektspeicher, OIDC |
-| [.env.example](../.env.example) | Jede Einstellung, gruppiert und erklärt |
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | Systemaufbau, Datenmodell, Anfragepfade, die Sandbox |
-| [SECURITY.md](../SECURITY.md) | Bedrohungsmodell und wie man eine Schwachstelle meldet |
-| [cli/README.md](../cli/README.md) | Die CLI |
-| [src/content/publish-skill.md](../src/content/publish-skill.md) | Der API-Vertrag und die Hosting-Grenzen, wie sie Agenten ausgeliefert werden |
-| [ROADMAP.md](../ROADMAP.md) | Was als Nächstes kommt: semantische Suche, Kommentare zu Websites und mehr |
-| [CHANGELOG.md](../CHANGELOG.md) | Was sich geändert hat, Release für Release |
-
-## Mitwirken
-
-Die lokale Entwicklung erfordert Node 24+ und Docker:
-
-```bash
-npm install
-make dev          # ein temporäres Postgres und den Entwicklungsserver starten
-npm test          # Unit-Tests, keine externen Dienste nötig
-```
-
-Siehe [CONTRIBUTING.md](../CONTRIBUTING.md) für den Beitragsprozess, das DCO-Sign-off und die CI-Anforderungen. Melden Sie Fehler und Ideen in den [Issues](https://github.com/eastdogzhou/verygist/issues); stellen Sie Fragen in den [Discussions](https://github.com/eastdogzhou/verygist/discussions).
-
-Wenn verygist Ihnen hilft, macht ein ⭐ es für andere leichter auffindbar. Ihr Team nutzt es bereits? Melden Sie sich in den [Discussions](https://github.com/eastdogzhou/verygist/discussions) — wir würden Sie gern als Nutzer aufführen.
-
-## Lizenz
-
-Lizenziert unter der Apache License, Version 2.0 ([LICENSE](../LICENSE)).
-
-Sofern nicht ausdrücklich anders angegeben, unterliegt jeder Beitrag, den du absichtlich zur Aufnahme in dieses Projekt einreichst, ohne zusätzliche Bedingungen der Apache-2.0-Lizenz.
-
-© 2026 Victor Zhou. Basiert auf [artifact-site](https://github.com/lexmount/artifact-site) (© 2025–2026 LexMount, Apache-2.0). Drittanbieterkomponenten und Hinweise sind in [NOTICE](../NOTICE) aufgeführt.
-
-### Dateipakete
-
-Ordner- und ZIP/RAR/7z/TAR/TAR.GZ/TGZ-Uploads öffnen ein Dateiverzeichnis. HTML/HTM-Dateien werden per Klick in der Sandbox dargestellt. Archive sind standardmäßig auf 50 MiB komprimierte Größe begrenzt; die Originalbytes bleiben für Benutzer mit Quellcode-Exportberechtigung zum Download erhalten. Reine Leser dürfen das Paket nicht herunterladen. Ordner werden als ZIP exportiert, einschließlich leerer Verzeichnisse, sofern der Upload-Client sie erfassen kann. Bestehende Website-Versionen und ältere API-Modi behalten ihr Verhalten.
-
-[Details zu Bereitstellung und Archivlaufzeit](../SELFHOST.md#file-packages-and-the-archive-reader).
+© 2026 Victor Zhou. Lizenziert unter [Apache-2.0](../LICENSE). Basiert auf artifact-site, © 2025–2026 LexMount. Hinweise zum Ursprungsprojekt und zu Komponenten Dritter finden Sie in [NOTICE](../NOTICE).

@@ -1,3 +1,7 @@
+import { landing } from "./landing";
+import { landingConnect } from "./landing-connect";
+import { landingReport } from "./landing-report";
+import { landingStories } from "./landing-stories";
 import { sharingDefaults } from "./sharing-defaults";
 import { tenants } from "./tenants";
 // Simplified Chinese. Keys are the English source strings exactly as written in code.
@@ -25,4 +29,8 @@ export const zhCN: Messages = {
   ...admin,
   ...agentGuide,
   ...tenants,
+  ...landing,
+  ...landingConnect,
+  ...landingReport,
+  ...landingStories,
 };

@@ -2,9 +2,10 @@ import type { Messages } from "@/lib/i18n";
 
 /** Shared chrome: app title, navigation, generic buttons. Feature areas keep their own files. */
 export const common: Messages = {
+  "About verygist": "了解 verygist",
   "My artifacts": "我的作品",
-  "verygist — manage your agent’s work and collaborate": "verygist — 管理 Agent 的作品，让它成为协作的桥梁",
-  "Manage your agent’s pages, reports and documents. Share a link, discuss with your collaborators, and let an agent keep improving the work.": "管理 Agent 生成的网页、报告和文档。用一个链接分享，和小伙伴一起讨论，让 Agent 接着完善。",
+  "verygist | A library for your AI work": "非常吉思特 verygist｜你的 AI 作品库",
+  "Keep notes, reports and prototypes from different AI tools together. Read them on your phone, share a version with a friend and return to it for your next idea.": "把不同 AI 做的笔记、报告和原型收进同一个作品库。在手机上接着读，发给朋友看，下次有了新想法还能找回来。",
 
   // Counts (countText): Chinese has no plural, so both keys share one value.
   "{n} version": "{n} 个版本",

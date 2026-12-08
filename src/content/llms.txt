@@ -1,7 +1,8 @@
 # verygist
 
-> Publish, version, and share HTML websites, PDFs, and Office documents.
-> Manage access and collaborate around a stable artifact URL.
+> verygist is a library for work made with AI tools. Save reports and prototypes,
+> find them across conversations and publish revisions at the same main URL.
+> Review comments and share a specific version using the access the user chooses.
 
 Canonical service URL: {{BASE_URL}}
 

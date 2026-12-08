@@ -6,7 +6,7 @@ body:
     id: problem
     attributes:
       label: What are you trying to do?
-      description: The situation, not the solution. Who is publishing what, for whom, and where it gets stuck today.
+      description: What are you making or reviewing, who needs it, and where do you get stuck? For example, are you trying to read a report on your phone, collect client feedback or find an earlier project?
     validations:
       required: true
   - type: textarea

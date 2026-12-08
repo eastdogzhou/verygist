@@ -4,16 +4,16 @@ import type { Messages } from "@/lib/i18n";
  *  /s/[slug]/edit, /v/[token]). Keys are the English source strings exactly as written in code. */
 export const pages: Messages = {
   // Agent-first homepage and shared entry prompt.
-  "Manage your agent’s work,": "管理 Agent 的作品，",
-  "build a bridge to collaboration.": "让它成为协作的桥梁。",
-  "Share pages, reports and documents with one link.": "网页、报告和文档，一个链接就能分享。",
-  "Discuss together, then let an agent keep improving it.": "和小伙伴一起讨论，让 Agent 接着完善。",
-  "Copy prompt for agent": "复制提示词给 Agent",
+  "One library for the work": "把不同 AI 做的作品",
+  "you make with AI.": "收进同一个作品库。",
+  "Read reports on your phone. Share a prototype for review.": "在手机上读报告，把可点击的原型发给朋友一起看。",
+  "Ask your AI to revise it using the feedback.": "请 AI 按批注改稿，沿用同一个链接。",
+  "Copy instructions for your AI": "复制给 AI 的指令",
   "Or": "或",
   "upload an artifact": "上传作品",
-  "Copy, then paste into the agent you already use.": "复制后，粘贴给你正在使用的 Agent",
+  "Paste them into the AI chat where you made this work.": "粘贴到你做这份作品的 AI 对话中。",
   "Could not copy automatically. Select the prompt below and copy it manually.": "未能自动复制，请选中下方提示词并手动复制。",
-  "Ask your agent to host something, or upload an artifact above.": "让 Agent 帮你托管产物，或从上方上传作品。",
+  "Upload your first report or ask your AI to save it here.": "上传第一份报告，也可以让 AI 帮你存到这里。",
 
   // /oauth/authorize — the consent page (titles and messages come from lib/oauth)
   "Connect an application": "连接应用",
@@ -110,9 +110,8 @@ export const pages: Messages = {
     "把一个按钮拖到书签栏，之后任何页面（含本地 file:// 文件）都能一键发布成可分享的链接。",
 
   // /for-agents
-  "Publish skill — for AI / agents": "发布技能 — 给 AI / Agent",
-  "Send one address to your AI and it can publish front-end output as a link you can share and edit in place.":
-    "把一个地址发给你的 AI，它就能把前端产物发布成可分享、可在线编辑的链接。",
+  "Connect your AI | verygist": "连接你的 AI｜非常吉思特",
+  "Connect an AI tool to save reports to your library, retrieve earlier work and revise a draft from review comments.": "连接 AI 工具，保存报告，找回以前的作品，按批注更新原稿。",
 
   // /s/[slug]/edit
   "Edit {title} — verygist": "编辑 {title} — verygist",

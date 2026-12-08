@@ -23,8 +23,9 @@ export function marketingMetadata({
   title: string;
   description: string;
 }): Metadata {
-  const url = new URL(path, `${base}/`).toString();
-  const image = new URL(SOCIAL_IMAGE_PATH, `${base}/`).toString();
+  const root = base.replace(/\/$/, "");
+  const url = root + path;
+  const image = root + SOCIAL_IMAGE_PATH;
 
   return {
     title,
