@@ -229,6 +229,8 @@ To deploy automatically to a single-host Docker Compose server:
 
 When `DEPLOY_HOST`, `DEPLOY_USER`, and `DEPLOY_SSH_KEY` are not set, the workflow still builds and publishes the `:main` image to GHCR and skips the SSH step cleanly.
 
+For a complete Chinese step-by-step operator handbook covering fresh Linux server provisioning, Cloudflare DNS/TLS, `.env` templates, GitHub `production` environment setup, backups, and rollback, see [docs/DEPLOY-RUNBOOK.md](docs/DEPLOY-RUNBOOK.md).
+
 ## Backups
 
 `make backup` produces:
